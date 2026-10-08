@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-299.8076211353317 -214.99999999999886 354.24137786507214 355.00000000000017" width="400" height="400" style="background:#fff;">
+  <polygon points="-129.9,-75.0 -129.9,-25.0 -158.8,-25.0 -187.6,-75.0 -173.2,-100.0 -216.5,-125.0 -216.5,-175.0 -187.6,-175.0 -173.2,-150.0 -129.9,-175.0 -86.6,-150.0 -101.0,-125.0 -86.6,-100.0" fill="#f59e0b" stroke="#111827" stroke-width="8" stroke-linejoin="round" />
+  <text x="-152.1" y="-113.5" font-size="20" font-weight="bold" fill="#000" text-anchor="middle" dominant-baseline="middle">333 (c2)</text>
+  <polygon points="-43.3,-25.0 -0.0,-50.0 14.4,-25.0 -14.4,25.0 -43.3,25.0 -43.3,75.0 -86.6,100.0 -101.0,75.0 -86.6,50.0 -129.9,25.0 -129.9,-25.0 -101.0,-25.0 -86.6,-50.0" fill="#10b981" stroke="#111827" stroke-width="8" stroke-linejoin="round" />
+  <text x="-65.5" y="13.5" font-size="20" font-weight="bold" fill="#000" text-anchor="middle" dominant-baseline="middle">335 (c1)</text>
+  <polygon points="-43.3,-125.0 -43.3,-175.0 -72.2,-175.0 -101.0,-125.0 -86.6,-100.0 -129.9,-75.0 -129.9,-25.0 -101.0,-25.0 -86.6,-50.0 -43.3,-25.0 -0.0,-50.0 -14.4,-75.0 -0.0,-100.0" fill="#ef4444" stroke="#111827" stroke-width="8" stroke-linejoin="round" />
+  <text x="-65.5" y="-86.5" font-size="20" font-weight="bold" fill="#000" text-anchor="middle" dominant-baseline="middle">336 (c3)</text>
+  <polygon points="-129.9,25.0 -86.6,50.0 -101.0,75.0 -158.8,75.0 -173.2,50.0 -216.5,75.0 -259.8,50.0 -245.4,25.0 -216.5,25.0 -216.5,-25.0 -173.2,-50.0 -158.8,-25.0 -129.9,-25.0" fill="#2563eb" stroke="#111827" stroke-width="8" stroke-linejoin="round" />
+  <text x="-174.3" y="25.0" font-size="20" font-weight="bold" fill="#000" text-anchor="middle" dominant-baseline="middle">338 (c0)</text>
+</svg>

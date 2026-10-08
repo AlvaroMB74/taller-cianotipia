@@ -1,0 +1,831 @@
+/* ==========================================================================
+   Taller de Cianotipia Matemática - CPI Ponte Carreira
+   Estilos de la aplicación y maquetación de impresión A4
+   ========================================================================== */
+
+:root {
+  --bg-app: #12151b;
+  --bg-panel: #1a202c;
+  --bg-card: #232b3b;
+  --bg-card-hover: #2d3748;
+  --border-color: #323d52;
+  --text-primary: #f7fafc;
+  --text-secondary: #a0aec0;
+  --text-muted: #718096;
+  
+  --prussian-blue: #0b2545;
+  --prussian-cyan: #134074;
+  --prussian-light: #8da9c4;
+  --accent-blue: #3182ce;
+  --accent-gold: #d69e2e;
+  
+  --sheet-bg: #ffffff;
+  --sheet-ink: #000000;
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+/* Reseteo básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Encabezado superior
+   -------------------------------------------------------------------------- */
+.app-header {
+  height: 64px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+
+.logo-container img {
+  max-height: 46px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.logo-fallback {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--prussian-cyan);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.title-group h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.title-group .subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.view-toggle {
+  display: flex;
+  background: var(--bg-card);
+  padding: 3px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn.active {
+  background: var(--accent-blue);
+  color: #fff;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2b6cb0 0%, #1a4971 100%);
+  color: #fff;
+  border: 1px solid #3182ce;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #3182ce;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.header-actions .header-btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.header-actions .header-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent-blue);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.header-actions .header-btn:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Diseño de 2 columnas (Layout principal)
+   -------------------------------------------------------------------------- */
+.app-layout {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Panel Lateral Izquierdo (Controles) */
+.controls-panel {
+  width: 380px;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Selector Didáctico de Categorías (Diseño Simétrico y Artístico) */
+.category-nav {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.category-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.25rem 0.25rem 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.category-nav-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.category-nav-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  background: rgba(56, 189, 248, 0.12);
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.category-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cat-tab {
+  position: relative;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  width: 100%;
+}
+
+.cat-tab:hover {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #f8fafc;
+  transform: translateX(2px);
+}
+
+.cat-tab.active {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.85) 0%, rgba(13, 49, 83, 0.95) 100%);
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(13, 49, 83, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.cat-tab .tab-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.cat-tab.active .tab-num {
+  background: var(--accent-blue);
+  color: #0f172a;
+}
+
+.cat-tab .tab-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.cat-tab .tab-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.cat-tab .tab-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: inherit;
+  line-height: 1.2;
+}
+
+.cat-tab .tab-sublabel {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.1rem;
+}
+
+.cat-tab.active .tab-sublabel {
+  color: rgba(224, 242, 254, 0.85);
+}
+
+.cat-tab .tab-indicator {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: transparent;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.cat-tab.active .tab-indicator {
+  background: var(--accent-blue);
+  box-shadow: 0 0 8px var(--accent-blue);
+}
+
+/* Secciones del Panel */
+.panel-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.section-title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 0.6rem;
+}
+
+.custom-select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  outline: none;
+}
+
+.custom-select:focus {
+  border-color: var(--accent-blue);
+}
+
+.custom-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: rgba(0, 0, 0, 0.25);
+  border-color: var(--border-color);
+  color: var(--text-muted);
+}
+
+/* Tarjeta didáctica matemática */
+.math-card {
+  background: linear-gradient(145deg, #1d283a 0%, #151d2b 100%);
+  border-left: 3px solid var(--accent-gold);
+}
+
+.math-header {
+  margin-bottom: 0.4rem;
+}
+
+.math-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.math-desc {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+  margin-bottom: 0.5rem;
+}
+
+.math-formula {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
+  color: #e2e8f0;
+  border-left: 2px solid var(--accent-blue);
+}
+
+/* Grilla de Controles */
+.controls-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: relative;
+}
+
+.control-item label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+}
+
+.val-tag {
+  font-size: 0.78rem;
+  color: var(--accent-blue);
+  font-weight: 700;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-blue);
+  cursor: pointer;
+}
+
+.checkbox-item {
+  flex-direction: row;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.checkbox-item label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+/* Fila de controles de posición y encuadre */
+.pos-btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+/* Fila de botones de giro rápido */
+.rotation-btn-row {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+/* Paleta de colores interactiva */
+.palette-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.swatch-item label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.swatch-item input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  width: 100%;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.swatch-item input[type="color"]:hover {
+  transform: scale(1.05);
+  border-color: var(--accent-blue);
+}
+
+.swatch-item input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.swatch-item input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: calc(var(--radius-sm) - 1px);
+}
+
+.rotation-btn-row .btn-secondary {
+  flex: 1;
+  justify-content: center;
+  padding: 0.25rem 0.2rem;
+  font-size: 0.74rem;
+}
+
+.drag-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.btn-secondary {
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent-blue);
+  color: #fff;
+}
+
+/* Datos del Alumno */
+.student-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.student-inputs input {
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.student-inputs input:focus {
+  border-color: var(--accent-blue);
+}
+
+/* --------------------------------------------------------------------------
+   Área de Visualización y Hoja A4
+   -------------------------------------------------------------------------- */
+.canvas-viewport {
+  flex: 1;
+  background: #090c10;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Barra superior de animación paso a paso */
+.step-bar {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.step-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.step-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.step-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.step-slider-container input[type="range"] {
+  width: 200px;
+}
+
+.step-counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  min-width: 65px;
+  text-align: left;
+}
+
+.step-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: #fff;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+
+.step-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent-blue);
+}
+
+.anim-btn {
+  background: var(--prussian-cyan);
+  border-color: var(--accent-blue);
+  font-weight: 600;
+}
+
+/* Contenedor con Scroll de la lámina A4 */
+.sheet-container {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Lámina Proporción A4 (210mm x 297mm) */
+.sheet-a4 {
+  width: 595px;
+  height: 842px;
+  background: var(--sheet-bg);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  transition: background 0.3s ease, filter 0.3s ease;
+  user-select: none;
+}
+
+/* Vista simulador de Cianotipia */
+.sheet-a4.cyanotype-mode {
+  background: #eef4f8; /* papel antes de revelar o fondo blanco */
+  box-shadow: 0 15px 40px rgba(11, 37, 69, 0.4);
+}
+
+.sheet-a4.cyanotype-mode .sheet-meta {
+  color: #0b2545;
+}
+
+/* Metadatos en la hoja */
+.sheet-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #4a5568;
+  font-family: monospace;
+}
+
+.sheet-meta-top {
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+.sheet-school-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-mini-logo {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+}
+
+.sheet-meta-bottom {
+  margin-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 6px;
+}
+
+.meta-title {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Envoltorio del Canvas */
+.canvas-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#mathCanvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: grab;
+  touch-action: none;
+}
+
+#mathCanvas.is-dragging {
+  cursor: grabbing;
+}
+
+/* --------------------------------------------------------------------------
+   REGLAS DE IMPRESIÓN PARA ACETATO A4
+   -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .app-layout {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .canvas-viewport {
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .sheet-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .sheet-a4 {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 277mm !important; /* 297mm - 20mm márgenes */
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 10mm !important;
+    background: #ffffff !important;
+  }
+
+  .sheet-meta {
+    color: #000000 !important;
+    font-size: 9pt !important;
+  }
+
+  .sheet-meta-top, .sheet-meta-bottom {
+    border-color: #000000 !important;
+  }
+
+  .sheet-mini-logo {
+    filter: grayscale(100%) contrast(200%);
+    height: 18px !important;
+  }
+
+  #mathCanvas {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 245mm !important;
+  }
+}

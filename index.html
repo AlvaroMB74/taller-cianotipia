@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller de Cianotipia Matemática - CPI Ponte Carreira</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Barra de Encabezado -->
+  <header class="app-header no-print">
+    <div class="header-left">
+      <div class="logo-container" id="logoContainer">
+        <img src="assets/logo.png" alt="Logo CPI Ponte Carreira" id="schoolLogo">
+      </div>
+      <div class="title-group">
+        <h1>Taller de Cianotipia Matemática</h1>
+        <p class="subtitle">Patrones por autorrepetición • 1ª Sesión: Diseño del Negativo A4 <span style="display:inline-block; font-size:0.68rem; font-weight:700; background:rgba(37,99,235,0.12); color:#2563eb; padding:2px 7px; border-radius:10px; border:1px solid rgba(37,99,235,0.25); margin-left:6px;">v1.0</span></p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Selector de visualización en pantalla -->
+      <div class="view-toggle">
+        <button type="button" id="btnViewNegative" class="toggle-btn active" title="Negativo blanco/negro de alto contraste para acetato">
+          🖨️ Negativo B/N
+        </button>
+        <button type="button" id="btnViewPrussian" class="toggle-btn" title="Simular cómo quedará tras exponer al sol y lavar con agua">
+          🧪 Vista Cianotipia
+        </button>
+      </div>
+
+      <button type="button" id="btnDownload" class="btn-secondary header-btn" title="Descargar lámina en imagen PNG de alta resolución (300 DPI / 2480x3200 px)">
+        📥 Guardar PNG
+      </button>
+
+      <button type="button" id="btnPrint" class="btn-primary" title="Imprimir o guardar en PDF calibrado en A4 (Ctrl+P)">
+        🖨️ Imprimir en A4
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal de la Aplicación -->
+  <main class="app-layout">
+
+    <!-- Panel Lateral Izquierdo: Selección y Parámetros -->
+    <aside class="controls-panel no-print">
+      
+      <!-- Selector Didáctico de las 5 Categorías Matemáticas (Simétrico y Artístico) -->
+      <nav class="category-nav" aria-label="Categorías de Patrones">
+        <div class="category-nav-header">
+          <span class="category-nav-title">Categorías Matemáticas</span>
+          <span class="category-nav-count">5 bloques</span>
+        </div>
+        <div class="category-tabs" role="tablist">
+          <button class="cat-tab active" data-category="tessellation" title="1. Teselaciones del plano">
+            <span class="tab-num">1</span>
+            <span class="tab-icon">🧩</span>
+            <div class="tab-info">
+              <span class="tab-label">Teselaciones del Plano</span>
+              <span class="tab-sublabel">Kepler, Penrose & Monotile</span>
+            </div>
+            <span class="tab-indicator"></span>
+          </button>
+          <button class="cat-tab" data-category="polar" title="2. Espirógrafo y Curvas Polares">
+            <span class="tab-num">2</span>
+            <span class="tab-icon">🌀</span>
+            <div class="tab-info">
+              <span class="tab-label">Espirógrafo & Polares</span>
+              <span class="tab-sublabel">Trocoides, Girasol & Rosas</span>
+            </div>
+            <span class="tab-indicator"></span>
+          </button>
+          <button class="cat-tab" data-category="geometric" title="3. Fractales Geométricos">
+            <span class="tab-num">3</span>
+            <span class="tab-icon">❄️</span>
+            <div class="tab-info">
+              <span class="tab-label">Fractales Geométricos</span>
+              <span class="tab-sublabel">Koch, Sierpinski & Dragón</span>
+            </div>
+            <span class="tab-indicator"></span>
+          </button>
+          <button class="cat-tab" data-category="branching" title="4. Patrones de Ramificación">
+            <span class="tab-num">4</span>
+            <span class="tab-icon">🌿</span>
+            <div class="tab-info">
+              <span class="tab-label">Ramificación & Caos</span>
+              <span class="tab-sublabel">Helecho Barnsley & L-Systems</span>
+            </div>
+            <span class="tab-indicator"></span>
+          </button>
+          <button class="cat-tab" data-category="automata" title="5. Autómatas Celulares">
+            <span class="tab-num">5</span>
+            <span class="tab-icon">▦</span>
+            <div class="tab-info">
+              <span class="tab-label">Autómatas Celulares</span>
+              <span class="tab-sublabel">Reglas 1D de Stephen Wolfram</span>
+            </div>
+            <span class="tab-indicator"></span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Selector de Patrón dentro de la Categoría -->
+      <section class="panel-section">
+        <label for="patternSelect" class="section-title">Patrón seleccionado:</label>
+        <select id="patternSelect" class="custom-select"></select>
+      </section>
+
+      <!-- Panel Didáctico: Explicación Matemática -->
+      <section class="panel-section math-card">
+        <div class="math-header">
+          <span class="math-badge">Matemática del Patrón</span>
+        </div>
+        <p id="mathDescription" class="math-desc"></p>
+        <div id="mathFormula" class="math-formula"></div>
+      </section>
+
+      <!-- Deslizadores de Parámetros Dinámicos -->
+      <section class="panel-section">
+        <h3 class="section-title">Controles del Patrón</h3>
+        <div id="dynamicControls" class="controls-grid">
+          <!-- Se llena dinámicamente según el patrón -->
+        </div>
+      </section>
+
+      <!-- Ajustes del Negativo Fotográfico -->
+      <section class="panel-section">
+        <h3 class="section-title">Ajustes para Cianotipia</h3>
+        <div class="controls-grid">
+          <div class="control-item">
+            <label for="strokeWidth">Grosor de trazo:</label>
+            <input type="range" id="strokeWidth" min="1" max="15" value="3" step="0.5">
+            <span id="strokeWidthVal" class="val-tag">3 px</span>
+          </div>
+
+          <div class="control-item">
+            <label for="patternScale">Escala / Tamaño:</label>
+            <input type="range" id="patternScale" min="0.2" max="5.0" value="1.0" step="0.05">
+            <span id="patternScaleVal" class="val-tag">100%</span>
+          </div>
+
+          <div class="control-item">
+            <label for="patternRotation">
+              <span>Giro del plano:</span>
+              <span id="patternRotationVal" class="val-tag">0°</span>
+            </label>
+            <input type="range" id="patternRotation" min="-180" max="180" value="0" step="1">
+            <div class="rotation-btn-row">
+              <button type="button" id="btnRotateMinus45" class="btn-secondary" title="Girar 45° a la izquierda">↺ -45°</button>
+              <button type="button" id="btnRotateReset" class="btn-secondary" title="Restablecer giro a 0°">0°</button>
+              <button type="button" id="btnRotatePlus45" class="btn-secondary" title="Girar 45° a la derecha">↻ +45°</button>
+              <button type="button" id="btnRotate90" class="btn-secondary" title="Girar 90°">⟳ 90°</button>
+            </div>
+          </div>
+
+          <div class="control-item pos-controls">
+            <label>Encuadre y posición:</label>
+            <div class="pos-btn-row">
+              <span class="drag-hint">✋ Arrastra (Shift+rueda: girar)</span>
+              <button type="button" id="btnResetPos" class="btn-secondary" title="Centrar figura y restablecer giro (Tecla R)">🎯 Centrar</button>
+            </div>
+          </div>
+
+          <div class="control-item checkbox-item">
+            <label title="Invertir negativo fotográfico (Tecla I)">
+              <input type="checkbox" id="invertNegative">
+              Invertir blanco / negro (Tecla I)
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modo de Repetición: Cenefas, Enlosados y Rosetones -->
+      <section class="panel-section" id="compositionSection">
+        <h3 class="section-title">Composición y Mosaicos</h3>
+        <div class="controls-grid">
+          <div class="control-item">
+            <label for="repeatMode">Disposición en el plano:</label>
+            <select id="repeatMode" class="custom-select">
+              <option value="none">Figura individual (Centro)</option>
+              <option value="frieze_h">Cenefa horizontal (Friso 1D)</option>
+              <option value="frieze_v">Cenefa vertical (Columna 1D)</option>
+              <option value="grid">Enlosado / Mosaico 2D</option>
+              <option value="radial">Rosetón Radial (Mandala / Simetría)</option>
+            </select>
+            <div id="repeatLockedNotice" style="display: none; margin-top: 0.5rem; font-size: 0.75rem; color: var(--accent-gold); line-height: 1.35; background: rgba(214, 158, 46, 0.12); padding: 0.35rem 0.5rem; border-radius: var(--radius-sm); border: 1px solid rgba(214, 158, 46, 0.25);">
+              🔒 <strong>Controles bloqueados:</strong> Las teselaciones ya recubren todo el plano de forma continua.
+            </div>
+          </div>
+
+          <div id="repeatExtraControls" style="display: none; flex-direction: column; gap: 0.75rem;">
+            <div class="control-item" id="repeatCountRow">
+              <label for="repeatCount">
+                <span id="repeatCountLabel">Copias / Ejes:</span>
+                <span id="repeatCountVal" class="val-tag">3</span>
+              </label>
+              <input type="range" id="repeatCount" min="2" max="12" value="3" step="1">
+            </div>
+
+            <div class="control-item" id="repeatSpacingXRow">
+              <label for="repeatSpacingX">
+                <span id="repeatSpacingXLabel">Separación Horizontal:</span>
+                <span id="repeatSpacingXVal" class="val-tag">20%</span>
+              </label>
+              <input type="range" id="repeatSpacingX" min="0" max="160" value="20" step="5">
+            </div>
+
+            <div class="control-item" id="repeatSpacingYRow">
+              <label for="repeatSpacingY">
+                <span id="repeatSpacingYLabel">Separación Vertical:</span>
+                <span id="repeatSpacingYVal" class="val-tag">20%</span>
+              </label>
+              <input type="range" id="repeatSpacingY" min="0" max="160" value="20" step="5">
+            </div>
+
+            <div class="control-item checkbox-item" id="repeatAlternateRow">
+              <label>
+                <input type="checkbox" id="repeatAlternate" checked>
+                Invertir alternas (▲ ▼ ▲ ▼)
+              </label>
+            </div>
+
+            <div class="control-item checkbox-item" id="repeatStaggerRow">
+              <label>
+                <input type="checkbox" id="repeatStagger">
+                Entrelazar filas (Tresbolillo)
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Datos del Alumno para el pie de página del acetato -->
+      <section class="panel-section student-card">
+        <h3 class="section-title">Datos del Autor/a</h3>
+        <div class="student-inputs">
+          <input type="text" id="studentName" placeholder="Nombre del alumno/a" maxlength="40">
+          <input type="text" id="studentGroup" placeholder="Curso y Grupo (ej. 3º ESO B)" maxlength="20">
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- Área de Visualización y Lienzo A4 -->
+    <section class="canvas-viewport">
+      
+      <!-- Barra superior didáctica: Paso a Paso -->
+      <div class="step-bar no-print">
+        <div class="step-controls">
+          <button type="button" id="btnStepPrev" class="step-btn" title="Paso anterior (Tecla ←)">⏮️</button>
+          <div class="step-slider-container">
+            <span class="step-label">Construcción paso a paso:</span>
+            <input type="range" id="stepSlider" min="0" max="6" value="3" step="1">
+            <span id="stepCounter" class="step-counter">Paso 3</span>
+          </div>
+          <button type="button" id="btnStepNext" class="step-btn" title="Paso siguiente (Tecla →)">⏭️</button>
+          <button type="button" id="btnStepAnimate" class="step-btn anim-btn" title="Reproducir construcción (Barra Espaciadora)">▶️ Animar</button>
+        </div>
+      </div>
+
+      <!-- Hoja A4 con Proporción Real 210 x 297 mm -->
+      <div class="sheet-container">
+        <div class="sheet-a4" id="sheetA4">
+          
+          <!-- Encabezado sutil de la lámina -->
+          <div class="sheet-meta sheet-meta-top">
+            <span class="meta-title" id="sheetPatternTitle">Copo de Nieve de Koch</span>
+            <div class="sheet-school-box">
+              <img src="assets/logo.png" alt="Logo CPI Ponte Carreira" class="sheet-mini-logo">
+              <span class="meta-school">CPI Ponte Carreira • Taller Cianotipia</span>
+            </div>
+          </div>
+
+          <!-- Canvas principal donde se dibuja el patrón matemático -->
+          <div class="canvas-wrapper">
+            <canvas id="mathCanvas" width="2480" height="3200"></canvas>
+          </div>
+
+          <!-- Pie de lámina: Autor y datos -->
+          <div class="sheet-meta sheet-meta-bottom">
+            <span id="sheetAuthorTag">Autor/a: __________________</span>
+            <span id="sheetGroupTag">Curso: ____________</span>
+            <span id="sheetDateTag">2026/27</span>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Scripts: 100% nativos para ejecutarse sin servidor en cualquier Linux -->
+  <script src="js/app.js"></script>
+</body>
+</html>
