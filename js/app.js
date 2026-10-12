@@ -1028,6 +1028,7 @@
     dragStartY: 0,
     invert: false,
     viewMode: "negative", // "negative" (B/N) | "cyanotype" (Azul Prusia)
+    showSheetMeta: false, // false por defecto: lámina limpia sin encabezado ni pie de página
     repeatMode: "none",   // "none" | "frieze_h" | "frieze_v" | "grid" | "radial"
     repeatCount: 3,
     repeatSpacingX: 100,  // Separación horizontal (%)
@@ -1082,6 +1083,16 @@
     invertNegative: document.getElementById("invertNegative"),
     studentName: document.getElementById("studentName"),
     studentGroup: document.getElementById("studentGroup"),
+    showSheetMeta: document.getElementById("showSheetMeta"),
+    printModal: document.getElementById("printModal"),
+    optPrintClean: document.getElementById("optPrintClean"),
+    optPrintMeta: document.getElementById("optPrintMeta"),
+    lblOptClean: document.getElementById("lblOptClean"),
+    lblOptMeta: document.getElementById("lblOptMeta"),
+    chkRememberPrintPref: document.getElementById("chkRememberPrintPref"),
+    btnPrintModalCancel: document.getElementById("btnPrintModalCancel"),
+    btnPrintModalConfirm: document.getElementById("btnPrintModalConfirm"),
+    btnPrintModalClose: document.getElementById("btnPrintModalClose"),
     btnViewNegative: document.getElementById("btnViewNegative"),
     btnViewPrussian: document.getElementById("btnViewPrussian"),
     btnDownload: document.getElementById("btnDownload"),
@@ -1105,6 +1116,7 @@
   function init() {
     setupCategoryTabs();
     setupEventListeners();
+    updateSheetMetaVisibility();
     updateCategory(state.currentCategory);
   }
 
@@ -1462,15 +1474,52 @@
       dom.sheetGroupTag.textContent = "Curso: " + (val || "____________");
     });
 
+    // Selector de Encabezado y Pie de Página en la lámina / impresión
+    if (dom.showSheetMeta) {
+      dom.showSheetMeta.addEventListener("change", (e) => {
+        state.showSheetMeta = e.target.checked;
+        localStorage.removeItem("taller_print_pref_remembered");
+        updateSheetMetaVisibility();
+      });
+    }
+
     // Botón Descargar Imagen PNG (300 DPI)
     if (dom.btnDownload) {
       dom.btnDownload.addEventListener("click", downloadCanvasAsPng);
     }
 
-    // Botón Imprimir
+    // Botón Imprimir (Abre diálogo de selección o imprime según preferencia)
     dom.btnPrint.addEventListener("click", () => {
-      window.print();
+      openPrintModal();
     });
+
+    // Eventos del Modal de Impresión
+    if (dom.btnPrintModalClose) {
+      dom.btnPrintModalClose.addEventListener("click", closePrintModal);
+    }
+    if (dom.btnPrintModalCancel) {
+      dom.btnPrintModalCancel.addEventListener("click", closePrintModal);
+    }
+    if (dom.btnPrintModalConfirm) {
+      dom.btnPrintModalConfirm.addEventListener("click", executePrintFromModal);
+    }
+    if (dom.optPrintClean && dom.optPrintMeta) {
+      dom.optPrintClean.addEventListener("change", () => {
+        if (dom.lblOptClean) dom.lblOptClean.classList.add("active");
+        if (dom.lblOptMeta) dom.lblOptMeta.classList.remove("active");
+      });
+      dom.optPrintMeta.addEventListener("change", () => {
+        if (dom.lblOptMeta) dom.lblOptMeta.classList.add("active");
+        if (dom.lblOptClean) dom.lblOptClean.classList.remove("active");
+      });
+    }
+    if (dom.printModal) {
+      dom.printModal.addEventListener("click", (e) => {
+        if (e.target === dom.printModal) {
+          closePrintModal();
+        }
+      });
+    }
 
     // Botón Centrar figura y restablecer giro
     dom.btnResetPos.addEventListener("click", () => {
@@ -1603,7 +1652,17 @@
         return;
       }
 
-      if (e.key === "ArrowLeft") {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "p" || e.key === "P")) {
+        e.preventDefault();
+        openPrintModal();
+        return;
+      } else if (e.key === "Escape") {
+        if (dom.printModal && dom.printModal.style.display !== "none") {
+          e.preventDefault();
+          closePrintModal();
+          return;
+        }
+      } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         if (dom.btnStepPrev) dom.btnStepPrev.click();
       } else if (e.key === "ArrowRight") {
@@ -1635,36 +1694,229 @@
     });
   }
 
+  // ==========================================================================
+  // GESTIÓN DE VISIBILIDAD DE ENCABEZADO Y PIE / MODAL DE IMPRESIÓN
+  // ==========================================================================
+  function updateSheetMetaVisibility() {
+    if (state.showSheetMeta) {
+      dom.sheetA4.classList.remove("clean-sheet");
+    } else {
+      dom.sheetA4.classList.add("clean-sheet");
+    }
+    if (dom.showSheetMeta) {
+      dom.showSheetMeta.checked = state.showSheetMeta;
+    }
+    if (dom.optPrintClean && dom.optPrintMeta) {
+      dom.optPrintClean.checked = !state.showSheetMeta;
+      dom.optPrintMeta.checked = state.showSheetMeta;
+      if (dom.lblOptClean && dom.lblOptClean.classList) {
+        if (!state.showSheetMeta) {
+          dom.lblOptClean.classList.add("active");
+        } else {
+          dom.lblOptClean.classList.remove("active");
+        }
+      }
+      if (dom.lblOptMeta && dom.lblOptMeta.classList) {
+        if (state.showSheetMeta) {
+          dom.lblOptMeta.classList.add("active");
+        } else {
+          dom.lblOptMeta.classList.remove("active");
+        }
+      }
+    }
+  }
+
+  function openPrintModal() {
+    const remembered = localStorage.getItem("taller_print_pref_remembered");
+    if (remembered === "true") {
+      const prefMeta = localStorage.getItem("taller_print_pref_meta") === "true";
+      state.showSheetMeta = prefMeta;
+      updateSheetMetaVisibility();
+      window.print();
+      return;
+    }
+
+    if (dom.optPrintClean && dom.optPrintMeta) {
+      dom.optPrintClean.checked = !state.showSheetMeta;
+      dom.optPrintMeta.checked = state.showSheetMeta;
+      if (dom.lblOptClean && dom.lblOptClean.classList) {
+        if (!state.showSheetMeta) {
+          dom.lblOptClean.classList.add("active");
+        } else {
+          dom.lblOptClean.classList.remove("active");
+        }
+      }
+      if (dom.lblOptMeta && dom.lblOptMeta.classList) {
+        if (state.showSheetMeta) {
+          dom.lblOptMeta.classList.add("active");
+        } else {
+          dom.lblOptMeta.classList.remove("active");
+        }
+      }
+    }
+
+    if (dom.printModal) {
+      dom.printModal.style.display = "flex";
+    } else {
+      window.print();
+    }
+  }
+
+  function closePrintModal() {
+    if (dom.printModal) {
+      dom.printModal.style.display = "none";
+    }
+  }
+
+  function executePrintFromModal() {
+    const wantsMeta = dom.optPrintMeta ? dom.optPrintMeta.checked : false;
+    state.showSheetMeta = wantsMeta;
+    updateSheetMetaVisibility();
+
+    if (dom.chkRememberPrintPref && dom.chkRememberPrintPref.checked) {
+      localStorage.setItem("taller_print_pref_remembered", "true");
+      localStorage.setItem("taller_print_pref_meta", wantsMeta ? "true" : "false");
+    }
+
+    closePrintModal();
+
+    setTimeout(() => {
+      window.print();
+    }, 60);
+  }
+
   function downloadCanvasAsPng() {
     const pattern = PATTERN_CATALOG[state.currentCategory]?.patterns[state.currentPatternId];
     const rawName = (pattern && pattern.id) ? pattern.id : "patron";
     const authorVal = dom.studentName ? dom.studentName.value.trim() : "";
     const safeAuthor = authorVal ? authorVal.toLowerCase().replace(/[^a-z0-9]/g, "_").replace(/_+/g, "_") : "alumno";
-    const filename = `cianotipia_${safeAuthor}_${rawName}_paso${state.currentStep}_${state.viewMode}.png`;
+    const metaSuffix = state.showSheetMeta ? "_lamina" : "_limpio";
+    const filename = `cianotipia_${safeAuthor}_${rawName}_paso${state.currentStep}_${state.viewMode}${metaSuffix}.png`;
 
     try {
-      if (dom.canvas.toBlob) {
-        dom.canvas.toBlob((blob) => {
-          if (!blob) return;
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
-        }, "image/png");
+      if (state.showSheetMeta) {
+        // Lámina con encabezado, título y datos de autor
+        exportFullSheetPng(filename);
       } else {
+        // Por defecto: patrón limpio para acetato de cianotipia
+        exportCleanPatternPng(filename);
+      }
+    } catch (err) {
+      console.error("Error al exportar PNG:", err);
+    }
+  }
+
+  function exportCleanPatternPng(filename) {
+    if (dom.canvas.toBlob) {
+      dom.canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = dom.canvas.toDataURL("image/png");
+        a.href = url;
         a.download = filename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-      }
-    } catch (err) {
-      console.error("Error al exportar PNG:", err);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }, "image/png");
+    } else {
+      const a = document.createElement("a");
+      a.href = dom.canvas.toDataURL("image/png");
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  }
+
+  function exportFullSheetPng(filename) {
+    const sheetCanvas = document.createElement("canvas");
+    sheetCanvas.width = 2480;
+    sheetCanvas.height = 3508;
+    const sCtx = sheetCanvas.getContext("2d");
+
+    let bgColor, inkColor;
+    if (state.viewMode === "negative") {
+      bgColor = state.invert ? "#000000" : "#ffffff";
+      inkColor = state.invert ? "#ffffff" : "#000000";
+    } else {
+      bgColor = state.invert ? "#0b2545" : "#f3f6fa";
+      inkColor = state.invert ? "#ffffff" : "#0d3153";
+    }
+
+    sCtx.fillStyle = bgColor;
+    sCtx.fillRect(0, 0, 2480, 3508);
+
+    const margin = 120;
+    const headerY = 160;
+    const footerY = 3400;
+
+    // Encabezado
+    sCtx.fillStyle = inkColor;
+    sCtx.font = "bold 38px 'Segoe UI', system-ui, sans-serif";
+    sCtx.textBaseline = "middle";
+    sCtx.textAlign = "left";
+    sCtx.fillText((dom.sheetPatternTitle ? dom.sheetPatternTitle.textContent : "Patrón Matemático").toUpperCase(), margin, headerY);
+
+    sCtx.font = "32px 'Segoe UI', system-ui, sans-serif";
+    sCtx.textAlign = "right";
+    sCtx.fillText("CPI Ponte Carreira • Taller Cianotipia", 2480 - margin, headerY);
+
+    // Línea divisoria superior
+    sCtx.strokeStyle = inkColor;
+    sCtx.lineWidth = 3;
+    sCtx.beginPath();
+    sCtx.moveTo(margin, headerY + 45);
+    sCtx.lineTo(2480 - margin, headerY + 45);
+    sCtx.stroke();
+
+    // Dibujar patrón en el centro
+    const patternAreaY = headerY + 70;
+    const patternAreaH = footerY - 70 - patternAreaY;
+    const scale = Math.min((2480 - margin * 2) / dom.canvas.width, patternAreaH / dom.canvas.height);
+    const destW = dom.canvas.width * scale;
+    const destH = dom.canvas.height * scale;
+    const destX = (2480 - destW) / 2;
+    const destY = patternAreaY + (patternAreaH - destH) / 2;
+
+    sCtx.drawImage(dom.canvas, destX, destY, destW, destH);
+
+    // Línea divisoria inferior
+    sCtx.beginPath();
+    sCtx.moveTo(margin, footerY - 45);
+    sCtx.lineTo(2480 - margin, footerY - 45);
+    sCtx.stroke();
+
+    // Pie de lámina
+    sCtx.font = "30px 'Courier New', monospace";
+    sCtx.textAlign = "left";
+    sCtx.fillText(dom.sheetAuthorTag ? dom.sheetAuthorTag.textContent : "Autor/a: __________________", margin, footerY);
+
+    sCtx.textAlign = "center";
+    sCtx.fillText(dom.sheetGroupTag ? dom.sheetGroupTag.textContent : "Curso: ____________", 2480 / 2, footerY);
+
+    sCtx.textAlign = "right";
+    sCtx.fillText(dom.sheetDateTag ? dom.sheetDateTag.textContent : "2026/27", 2480 - margin, footerY);
+
+    if (sheetCanvas.toBlob) {
+      sheetCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }, "image/png");
+    } else {
+      const a = document.createElement("a");
+      a.href = sheetCanvas.toDataURL("image/png");
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
   }
 

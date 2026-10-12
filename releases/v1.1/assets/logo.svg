@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80">
+  <rect width="100%" height="100%" fill="#0b2545" rx="10"/>
+  <circle cx="45" cy="40" r="24" fill="#134074" stroke="#3182ce" stroke-width="3"/>
+  <!-- Motivo fractal/geométrico simplificado en el logo -->
+  <polygon points="45,22 55,52 25,32 65,32 35,52" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <text x="85" y="36" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="bold" font-size="18">CPI Ponte Carreira</text>
+  <text x="85" y="56" fill="#8da9c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">Departamento de Matemáticas</text>
+</svg>

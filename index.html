@@ -16,7 +16,7 @@
       </div>
       <div class="title-group">
         <h1>Taller de Cianotipia Matemática</h1>
-        <p class="subtitle">Patrones por autorrepetición • 1ª Sesión: Diseño del Negativo A4 <span style="display:inline-block; font-size:0.68rem; font-weight:700; background:rgba(37,99,235,0.12); color:#2563eb; padding:2px 7px; border-radius:10px; border:1px solid rgba(37,99,235,0.25); margin-left:6px;">v1.0</span></p>
+        <p class="subtitle">Patrones por autorrepetición • 1ª Sesión: Diseño del Negativo A4 <span style="display:inline-block; font-size:0.68rem; font-weight:700; background:rgba(37,99,235,0.12); color:#2563eb; padding:2px 7px; border-radius:10px; border:1px solid rgba(37,99,235,0.25); margin-left:6px;">v1.1</span></p>
       </div>
     </div>
 
@@ -232,12 +232,18 @@
         </div>
       </section>
 
-      <!-- Datos del Alumno para el pie de página del acetato -->
+      <!-- Datos del Alumno y Opciones de Lámina -->
       <section class="panel-section student-card">
         <h3 class="section-title">Datos del Autor/a</h3>
         <div class="student-inputs">
           <input type="text" id="studentName" placeholder="Nombre del alumno/a" maxlength="40">
           <input type="text" id="studentGroup" placeholder="Curso y Grupo (ej. 3º ESO B)" maxlength="20">
+        </div>
+        <div class="control-item checkbox-item" style="margin-top: 0.65rem;">
+          <label title="Mostrar encabezado con logo del centro y pie con datos de autor/a en la lámina e impresión">
+            <input type="checkbox" id="showSheetMeta">
+            Incluir encabezado y pie de página
+          </label>
         </div>
       </section>
 
@@ -260,12 +266,12 @@
         </div>
       </div>
 
-      <!-- Hoja A4 con Proporción Real 210 x 297 mm -->
+      <!-- Hoja A4 con Proporción Real 210 x 297 mm (Limpia por defecto para Cianotipia) -->
       <div class="sheet-container">
-        <div class="sheet-a4" id="sheetA4">
+        <div class="sheet-a4 clean-sheet" id="sheetA4">
           
           <!-- Encabezado sutil de la lámina -->
-          <div class="sheet-meta sheet-meta-top">
+          <div class="sheet-meta sheet-meta-top" id="sheetMetaTop">
             <span class="meta-title" id="sheetPatternTitle">Copo de Nieve de Koch</span>
             <div class="sheet-school-box">
               <img src="assets/logo.png" alt="Logo CPI Ponte Carreira" class="sheet-mini-logo">
@@ -279,7 +285,7 @@
           </div>
 
           <!-- Pie de lámina: Autor y datos -->
-          <div class="sheet-meta sheet-meta-bottom">
+          <div class="sheet-meta sheet-meta-bottom" id="sheetMetaBottom">
             <span id="sheetAuthorTag">Autor/a: __________________</span>
             <span id="sheetGroupTag">Curso: ____________</span>
             <span id="sheetDateTag">2026/27</span>
@@ -291,6 +297,53 @@
     </section>
 
   </main>
+
+  <!-- Modal de Opciones de Impresión / Exportación -->
+  <div id="printModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="printModalTitle" class="modal-title">🖨️ Imprimir Lámina en A4</h3>
+        <button type="button" id="btnPrintModalClose" class="modal-close-btn" title="Cerrar ventana (Esc)">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Elige el formato de la lámina para imprimir:</p>
+        
+        <div class="print-options-group">
+          <label class="print-option-card active" id="lblOptClean">
+            <input type="radio" name="printFormatOpt" id="optPrintClean" value="clean" checked>
+            <div class="opt-content">
+              <div class="opt-header">
+                <span class="opt-title">✨ Solo el patrón limpio</span>
+                <span class="opt-badge">Por defecto</span>
+              </div>
+              <p class="opt-desc">Lámina en blanco puro sin textos, logo ni marcas. <strong>Recomendado para acetato e insolación fotográfica en cianotipia</strong>.</p>
+            </div>
+          </label>
+
+          <label class="print-option-card" id="lblOptMeta">
+            <input type="radio" name="printFormatOpt" id="optPrintMeta" value="meta">
+            <div class="opt-content">
+              <div class="opt-header">
+                <span class="opt-title">📋 Incluir encabezado y pie de página</span>
+              </div>
+              <p class="opt-desc">Incluye el logo del CPI Ponte Carreira, título del patrón, curso y datos del autor/a. Ideal para archivar o evaluar.</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="modal-remember-row">
+          <label class="checkbox-label-sm">
+            <input type="checkbox" id="chkRememberPrintPref">
+            Recordar mi elección (imprimir directamente las próximas veces)
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnPrintModalCancel" class="btn-secondary">Cancelar</button>
+        <button type="button" id="btnPrintModalConfirm" class="btn-primary">🖨️ Abrir Diálogo de Impresión</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Scripts: 100% nativos para ejecutarse sin servidor en cualquier Linux -->
   <script src="js/app.js"></script>

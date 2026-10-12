@@ -15,29 +15,100 @@ El objetivo de esta crónica es servir de **material formativo para cursos de pr
 
 ---
 
-## 📊 Mapa de Evolución del Proyecto
+## 🎙️ Guion y Estructura para la Ponencia / Presentación Docente
+
+> Este bloque sirve como **guion de diapositivas y estructura narrativa** para el docente que presente esta experiencia en cursos de formación del profesorado, congresos de innovación educativa o jornadas de transferencia didáctica.
+
+### 📽️ Bloque 1: El Origen Interdisciplinar — De la Fotografía Química a las Matemáticas (5 min)
+- **Idea-Fuerza**: Romper la barrera tradicional entre ciencias y humanidades uniendo la fotografía analógica decimonónica (cianotipia de John Herschel, 1842) con el currículo de Matemáticas de la ESO.
+- **El Conflicto Inicial**: ¿Cómo preparar negativos de alta calidad sin depender de imágenes genéricas de internet ni de software privativo complejo?
+- **La Solución**: Construir un laboratorio interactivo propio que transforme ecuaciones, fractales y teselaciones en negativos fotográficos listos para imprimir en acetato A4.
+- **Cita Clave del Docente**: *"Vamos a realizar un taller de cianotipia con motivos matemáticos para alumnos de ESO... Creemos directamente una aplicación web interactiva que corra en el navegador donde los alumnos puedan seleccionar la figura, ajustar parámetros y exportarla a tamaño real A4."*
+
+### 📽️ Bloque 2: La Dinámica de Co-Creación (*Pedagogical Pair Programming*) (8 min)
+- **Idea-Fuerza**: La IA no sustituye al criterio pedagógico; actúa como una programadora ágil y copiloto exploratoria, mientras que el docente actúa como **Director de Orquesta y Validador Conceptual**.
+- **La Espiral Iterativa**:
+  1. *El docente plantea el marco cognitivo y curricular* (descartar Mandelbrot por requerir variable compleja; priorizar simetrías y movimientos en el plano).
+  2. *La IA prototipa la solución matemática en código nativo (HTML5 Canvas)*.
+  3. *El docente prueba el software en pantalla, detecta desajustes morfológicos* (solapes en cenefas, rotaciones erróneas) y exige rigor.
+  4. *La IA formula demostraciones formales y programas de verificación automatizada*.
+
+### 📽️ Bloque 3: Sinergias Emergentes — De la Silueta Simple a la Vanguardia Matemática (10 min)
+- **Idea-Fuerza**: Cómo una conversación fluida abre caminos didácticos que no estaban en el plan original:
+  - *De figuras aisladas a cenefas con movimientos en el plano* (traslaciones, giros de $180^\circ$ e inversión de filas alternas).
+  - *De las cenefas al gran salto de las teselaciones*:
+    - Mosaicos regulares de **Kepler (1619)**.
+    - Las 8 teselaciones semirregulares de **Arquímedes** + el teselado pentagonal de **El Cairo**.
+    - Cuasicristales aperiódicos de **Penrose (P2 y P3, 1974-1977)** con inflación áurea estricta ($\phi$).
+    - La revolución matemática del **Monotile Aperiódico de Einstein ("The Hat", 2023)**.
+- **El Ojo Crítico del Docente**: La IA generó patrones que *parecían* correctos a simple vista, pero el docente detectó giros erróneos de $60^\circ$ en los triángulos. La directiva `/goal` forzó a derivar la simetría cristalográfica de los grupos $p4g$ y $p6$, logrando **0 solapes de arista en todo el plano**.
+- **El Teorema de los Cuatro Colores en el Monotile**: Algoritmo exacto de coloración de grafos (DSatur) sobre las 526 teselas para garantizar que ninguna tesela contigua comparta color.
+
+### 📽️ Bloque 4: La Fotoquímica en el Software Didáctico (7 min)
+- **Idea-Fuerza**: El software no es una simple galería de imágenes; está calibrado físicamente para la técnica fotográfica:
+  - **Doble Modo Visual**: *Colores Vivos* para la comprensión de simetrías en pantalla vs. *Modo Negativo B/N* para impresión en transparencia.
+  - **Escala Tonal Zinc para Veladuras**: En lugar de imágenes binarias (solo alambre), se calibraron densidades de gris intermedias ($22\%$ a $90\%$) que regulan el paso de luz UV, produciendo delicadas gradaciones tonales de Azul de Prusia sobre el papel de acuarela.
+
+### 📽️ Bloque 5: El Génesis Cognitivo y la Versión 1.1 para el Aula (8 min)
+- **Idea-Fuerza**: La narrativa visual en el proceso cognitivo del estudiante:
+  - **Paso 0 (Lienzo en Blanco Didáctico)**: Partir de la nada absoluta para erradicar la sobrecarga cognitiva.
+  - **Paso 1 (Unidad Elemental Primordial)**: Descubrir la célula madre del patrón (una sola tesela, el vértice Kepler, la tira base de papel, el primordio floral).
+  - **Paso 2 en adelante**: Crecimiento orgánico por repetición, bifurcación o deflación.
+- **La Exigencia Fotoquímica de la Versión 1.1**:
+  - Para que el negativo en acetato no manche el papel químico con textos de evaluación, la hoja se presenta **100% limpia por defecto**.
+  - Diálogo de impresión contextual (`Solo patrón limpio` vs. `Con encabezado y pie escolar`).
+
+### 📽️ Bloque 6: Decálogo y Lecciones para la Formación del Profesorado (7 min)
+- **Decálogo de Transferencia**:
+  1. *El docente define el propósito curricular y la edad diana.*
+  2. *No conformarse con la primera respuesta visual: exigir verificación y rigor.*
+  3. *Aprovechar el "efecto bola de nieve" creativo de la IA.*
+  4. *Diseñar con cero dependencias técnicas (software web nativo, multiplataforma, 100% offline).*
+  5. *Pedagogía del paso a paso: hacer visible la génesis matemática.*
+
+---
+
+## 📊 Matriz Sinóptica de los 33 Hitos de Desarrollo
+
+| Fase Temática | Hitos | Reto Pedagógico | Solución Técnica y Geométrica Adoptada |
+| :--- | :--- | :--- | :--- |
+| **I. Concepción y Prototipo Base** | **Hitos 1 – 4** | Unir cianotipia decimonónica y matemáticas de ESO sin depender de Google Imágenes. | WebApp nativa en HTML5 Canvas (A4 vertical a 300 DPI), categorías curriculares e integración del escudo del CPI Ponte Carreira. |
+| **II. Usabilidad e Isometrías** | **Hitos 5 – 8** | Centrar motivos asimétricos y explorar movimientos en el plano (frisos y mosaicos). | Motor de Pan & Zoom afín matricial, bounding boxes dinámicas y giro de $180^\circ$ en filas alternas (solape 0 en Sierpinski). |
+| **III. La Frontera de las Teselaciones** | **Hitos 9 – 12** | Conectar con la historia del embaldosado: desde Kepler (1619) hasta el monotile de Einstein (2023). | 3 Regulares, 8 Semirregulares Arquimedianas + El Cairo (grupos $p4g$ y $p6$), Penrose P3 y Sombrero aperiódico. Auditoría con `/goal` y 0 solapes. |
+| **IV. Curricular y Fotoquímica** | **Hitos 13 – 19** | Tradición pedagógica en Secundaria y producción de semitonos químicos en cianotipia. | Secuencia 1 a 5 en menús, escala Zinc para veladuras fotográficas, rigor en Penrose P2/P3 ($\phi$), giro universal 2D y Teorema de 4 Colores (DSatur). |
+| **V. Simetría y Riqueza Plástica** | **Hitos 20 – 25** | Colisiones en redes delta/hexágono, dinamismo en espirógrafos y fractalidad botánica. | Coloración modular axial sin colisiones, crecimiento concéntrico en Einstein (9 niveles), curvas trocoides multicapa con trazo cinta y rosas de Maurer. |
+| **VI. Biomorfismos y Vida Artificial** | **Hitos 26 – 29** | Conectar matemáticas con biología celular y el legado botánico de Anna Atkins (1843). | Reseteo didáctico universal, Helecho de Barnsley y Culcita, ley de Da Vinci en árboles y Autómatas 1D (concha de *Conus textile* y Reglas 30/90/110). |
+| **VII. Consolidación de la v1.0** | **Hitos 30 – 31** | Punto de control de software, accesibilidad de aula y optimización arquitectónica. | Release oficial v1.0, atajos de teclado didácticos (`←`/`→`, `Espacio`, `R`, `I`, `V`), exportación PNG 300 DPI y arquitectura DRY. |
+| **VIII. Génesis y Versión 1.1** | **Hitos 32 – 33** | Evitar sobrecarga cognitiva en el alumno y eliminar textos parásitos en el acetato fotoquímico. | **Paso 0 universal (hoja virgen)** + **Paso 1 primordial**; **Lámina limpia por defecto (`clean-sheet`)**, modal de impresión y publicación oficial de la **Versión 1.1**. |
+
+---
+
+## 🗺️ Mapa de Evolución del Proyecto (8 Fases)
 
 \`\`\`
 [Fase 1: Concepción Didáctica]
   └── Taller interdisciplinar (Arte + Matemáticas para ESO)
         │
 [Fase 2: Arquitectura y Diseño Web]
-  └── Generador interactivo HTML5 Canvas (Fractales, Curvas, Geometría Sagrada, Poliedros)
+  └── Generador interactivo HTML5 Canvas (Lienzo A4, fractales, curvas, geometría)
         │
 [Fase 3: Identidad y Usabilidad]
-  └── Inclusión del logo del centro + Arrastre interactivo y encuadre en lienzo A4
+  └── Escudo escolar + Arrastre interactivo (Pan), Escala (Zoom) y Centrado de figuras
         │
 [Fase 4: Transformaciones en el Plano]
-  └── Mosaicos modulares, cálculo de envolventes y alternancia de filas invertidas
+  └── Cenefas 1D, Mallas 2D, Bounding boxes analíticas y alternancia de filas invertidas
         │
 [Fase 5: Teselaciones Avanzadas y Frontera Matemática]
   └── Kepler (regulares) → Arquímedes (semirregulares) → Penrose (cuasicristales) → Einstein (Monotile 2023)
         │
-[Fase 6: Experiencia de Usuario y Modos Visuales]
-  └── Bloqueo contextual de controles + Modo "Bordes para Cianotipia" vs "Color Vivo Didáctico"
+[Fase 6: Rigor Fotoquímico y Auditoría de Grupo]
+  └── Directiva /goal (0 solapes en p4g y p6) + Teorema de 4 Colores (DSatur) + Veladuras Zinc en Azul de Prusia
         │
-[Fase 7: Auditoría Geométrica y Verificación Automatizada]
-  └── Corrección analítica de simetrías (p4g, p6, duales de Cairo) y verificación con 0 solapes
+[Fase 7: Vida Artificial y Publicación Versión 1.0]
+  └── Curvas trocoides cinta + Anna Atkins & Caos + Conus textile (Wolfram) + Release Oficial v1.0
+        │
+[Fase 8: Génesis Pedagógica y Versión 1.1 para el Aula]
+  └── Paso 0 (Lienzo en blanco) + Paso 1 (Unidad elemental) + Lámina limpia por defecto para acetato (v1.1)
 \`\`\`
 
 ---
@@ -692,16 +763,16 @@ Para no dejar lugar a dudas, se programó un test de verificación topológica e
 
 ---
 
-### 🔹 Hito 20: La Secuencia Didáctica Fundamental — El Génesis desde el Vacío (Paso 0 y Paso 1 Universal)
+### 🔹 Hito 32: La Secuencia Didáctica Fundamental — El Génesis desde el Vacío (Paso 0 y Paso 1 Universal)
 
-#### 20.1. Contexto Didáctico y Planteamiento del Docente
+#### 32.1. Contexto Didáctico y Planteamiento del Docente
 Al revisar la versión global de la aplicación con ojos pedagógicos de aula, el docente reflexiona sobre la importancia de la narrativa visual en el proceso cognitivo del alumno:
 > *"He mirado toda la app, y creo que por motivos pedagógicos sería importantísimo que todos los patrones comiencen con una página en blanco (Paso 0), y luego venga un paso 1 con una primera visión de los elementos (la tesela o teselas básicas, la primera curva espirográfica, el elemento repetitivo básico del fractal... etc etc).*  
 > *Me interesa que el alumno vea siempre que partimos de cero, luego aparece una unidad básica (a veces 2 como en las teselaciones Penrose) y luego mediante repetición aparece la complejidad y organicidad.*  
 > *Revisa de nuevo todas las pantallas para que este paso 0 y 1 estén siempre presentes, se comience en el 0 siempre, y que el resto del crecimiento sea razonablemente suave.*  
 > *Eso sí, en el Ein-Stein mantenemos el paso 2 con los 4 sombreros de 4 colores."*
 
-#### 20.2. Desarrollo Técnico y Solución Arquitectónica Unificada
+#### 32.2. Desarrollo Técnico y Solución Arquitectónica Unificada
 La IA aborda esta exigencia pedagógica integralmente en los 15 patrones de las 5 categorías:
 
 1. **Paso 0 Universal (El Lienzo en Blanco Didáctico)**:
@@ -734,6 +805,41 @@ La IA aborda esta exigencia pedagógica integralmente en los 15 patrones de las 
 
 ---
 
+### 🔹 Hito 33: Hoja en Blanco Pura, Impresión Limpia por Defecto y Publicación Oficial de la Versión 1.1
+
+#### 33.1. Planteamiento del Docente y Necesidad Fotoquímica
+Al probar la preparación de negativos sobre acetato transparente para la insolación química, surge una necesidad práctica fundamental del taller:
+> *"Me gustaría que el patrón se dibuje sobre la hoja en blanco, sin encabezado ni pie de página y que esto se pueda elegir a la hora de la impresión, o en su lugar se imprima/exporte solo el patrón limpio, y que esta última sea la opción por defecto.*  
+> *Perfecto, pues ya tenemos la versión 1.1, guárdala como tal y es la que usaremos con los alumnos."*
+
+- **Justificación Fotoquímica**:
+  - En la cianotipia artística, los textos de metadatos (título del patrón, logo institucional, autor, curso y líneas divisorias) actúan como máscaras opacas sobre el acetato, quemándose con la luz UV e impregnando el papel de acuarela con textos y recuadros que restan valor artístico a la obra.
+  - Para la creación del negativo fotográfico, la lámina debe ser **puramente geométrica y limpia**.
+  - No obstante, para evaluaciones escolares o archivo docente, resulta útil conservar la opción de imprimir la lámina formal con los datos del alumno y del centro educativo.
+
+#### 33.2. Diseño e Implementación Técnica
+
+1. **Lienzo en Hoja Limpia por Defecto (`clean-sheet`)**:
+   - Se configuró el estado por defecto `state.showSheetMeta = false`.
+   - La lámina en pantalla (`#sheetA4`) arranca con la clase `.clean-sheet`:
+     - Oculta completamente el encabezado superior (`#sheetMetaTop`) y el pie inferior (`#sheetMetaBottom`).
+     - Elimina líneas divisorias y expande el área de dibujo útil para que el patrón se presente en el centro de una hoja A4 blanca diáfana e inmaculada.
+2. **Control Reactivo en Panel Lateral ("Datos del Autor/a y Lámina")**:
+   - Se integró una casilla de verificación interactiva `[ ] Incluir encabezado y pie de página` (desmarcada por defecto).
+   - Al marcarla, se restaura al instante el encabezado con el logo del CPI Ponte Carreira, título y autor/a; al desmarcarla, vuelve a la hoja limpia.
+3. **Modal de Opciones al Imprimir (`🖨️ Imprimir en A4` / `Ctrl+P`)**:
+   - Al pulsar el botón de imprimir o el atajo de teclado, se despliega una ventana modal interactiva que permite elegir el destino:
+     - `✨ Solo el patrón limpio [Por defecto]`: Hoja en blanco sin textos ni marcas, optimizada para acetato fotográfico.
+     - `📋 Incluir encabezado y pie de página`: Lámina institucional con logo, autor y curso.
+     - Opción de memorizar la preferencia (`localStorage`) para saltar el diálogo en impresiones sucesivas si el usuario lo desea.
+4. **Reglas de Impresión (@media print) Optimizadas**:
+   - En modo limpio, `@media print` suprime los metadatos y paddings redundantes (`padding: 0 !important`), permitiendo que el canvas aproveche el alto imprimible completo de la página A4 ($277\text{ mm}$) sin desbordar a una segunda hoja.
+5. **Exportación PNG Dual Inteligente (`📥 Guardar PNG`)**:
+   - Por defecto (`state.showSheetMeta = false`), descarga directamente el canvas limpio de alta definición (300 DPI).
+   - Si el usuario activó la opción de encabezado y pie, genera un lienzo compuesto con tipografía nítida y metadatos completos.
+
+---
+
 ## 💡 Claves Pedagógicas para la Formación Docente
 
 El valor de esta experiencia va mucho más allá del código informático. Demuestra un modelo de trabajo que los docentes pueden trasladar tanto a su labor de diseño de materiales como al trabajo directo con los alumnos en el aula:
@@ -762,38 +868,43 @@ El valor de esta experiencia va mucho más allá del código informático. Demue
 
 ---
 
-## 🛠️ Ficha Técnica de la Aplicación Desarrollada
+## 🛠️ Ficha Técnica de la Aplicación Desarrollada (Versión 1.1)
 
 - **Nombre del Proyecto**: Taller de Cianotipia Matemática — CPI Ponte Carreira.
-- **Tecnologías**: HTML5, CSS3 Moderno (CSS Variables, Flexbox/Grid, Dark Mode), JavaScript Nativo (ES6+, sin dependencias externas ni frameworks pesados).
-- **Lienzo**: Canvas de alta densidad calibrado para formato ISO A4 vertical (proporción $1:\sqrt{2}$).
+- **Versión de Producción para el Aula**: **Versión 1.1 Oficial** (Octubre 2026).
+- **Tecnologías**: HTML5, CSS3 Moderno (CSS Variables, Flexbox/Grid, Dark Mode), JavaScript Nativo (ES6+, sin dependencias externas ni frameworks pesados, 100% offline).
+- **Lienzo**: Canvas de alta densidad calibrado para formato ISO A4 vertical (2480 × 3200 px a 300 DPI, proporción $1:\sqrt{2}$).
 - **Categorías y Patrones Implementados (Orden Pedagógico Curricular)**:
   1. 🧩 **1. Teselaciones del Plano**:
-     - *Regulares (Kepler)*: Triángulos (3.3.3.3.3.3), Cuadrados (4.4.4.4), Hexágonos (6.6.6).
-     - *Semirregulares (Arquímedes)*: $4.8.8$, $3.6.3.6$, $3.12.12$, $3.4.6.4$, $4.6.12$, $3.3.3.4.4$, $3.3.4.3.4$, $3.3.3.3.6$, y El Cairo.
+     - *Regulares (Kepler)*: Triángulos (3.3.3.3.3.3), Cuadrados (4.4.4.4), Hexágonos (6.6.6) con coloración modular sin colisiones.
+     - *Semirregulares (Arquímedes)*: $4.8.8$, $3.6.3.6$, $3.12.12$, $3.4.6.4$, $4.6.12$, $3.3.3.4.4$, $3.3.4.3.4$, $3.3.3.3.6$, y El Cairo (0 solapes certificados analíticamente en grupos $p4g$ y $p6$).
      - *Penrose P2 (1974)*: Cometas y Dardos (Kites & Darts) por inflación áurea con arcos circulares continuos.
-     - *Penrose P3 (1977)*: Rombos Áureos (gruesos y finos) por descomposición de triángulos de Robinson y arcos de Ammann.
-     - *Monotile Aperiódico (2023)*: El "Sombrero" de Einstein (Smith, Myers, Kaplan, Goodman-Strauss).
+     - *Penrose P3 (1977)*: Rombos Áureos (gruesos y finos) por descomposición de triángulos de Robinson y arcos de Ammann ($\phi$).
+     - *Monotile Aperiódico (2023)*: El "Sombrero" de Einstein (Smith, Myers, Kaplan, Goodman-Strauss) con coloración DSatur bajo el Teorema de los Cuatro Colores y crecimiento concéntrico en 9 etapas.
   2. 🌀 **2. Espirógrafo (Curvas Polares)**:
-     - Curva Espirográfica hipotrocoide ($R, r, d$, fracciones irreducibles / MCM).
+     - Curva Espirográfica hipotrocoide y epitrocoide ($R, r, d$, polifonía de hasta 4 plumas y efecto cinta caligráfica).
      - Filotaxis Áurea (empaquetamiento vegetal de Vogel con ángulo áureo $137.5^\circ$).
-     - Rosa Polar Armónica ($r = A \cos(k\theta)$ con capas concéntricas).
+     - Rosa Polar Armónica ($r = A \cos(k\theta)$, torsión áurea, mallas de Maurer y pétalos acuarela).
   3. 📐 **3. Fractales Geométricos**:
-     - Copo de Nieve de Koch (perímetro infinito, área finita).
-     - Triángulo de Sierpinski (dimensión fractal $\approx 1.585$).
-     - Curva del Dragón de Heighway (embaldosado por plegado).
+     - Copo de Nieve de Koch (clásico, concha de Cesàro, multicapa anidada e isla cuadrática de Minkowski).
+     - Triángulo de Sierpinski (clásico, curva flecha continua unilínea, alfombra 2D y hexa-mandala).
+     - Curva del Dragón de Heighway (dragón simple con ángulo variable, twindragon entrelazado, remolino de 4 y terdragón).
   4. 🌿 **4. Patrones de Ramificación**:
-     - Helecho de Barnsley (Sistemas de Funciones Iteradas / Juego del Caos, homenaje a Anna Atkins).
-     - Árbol Fractal Simétrico (bifurcaciones con razón de longitud y ángulo paramétrico).
+     - Helecho de Barnsley (4 variedades botánicas reales: Común, Culcita, Leptosporangiado y Cíclico; tributo a Anna Atkins).
+     - Árbol Fractal Simétrico y Orgánico (ley alométrica de Leonardo da Vinci con brotes de hojas, floración Sakura y bayas).
      - Planta L-System de Lindenmayer (gramática formal de reescritura de cadenas).
   5. 👾 **5. Autómatas Celulares**:
-     - Autómata 1D de Wolfram (Reglas 90 de Sierpinski, 30 de caracoles marinos/caos, 110 Turing-completa).
-- **Modos de Salida y Acabados Gráficos**: 
-  - **Solo bordes / aristas** (modelo de alambres, cianotipia "binaria" de alto contraste).
-  - **Escalas de grises contrastadas** (densidades ópticas calibradas para veladuras parciales / semitonos de Azul de Prusia).
-  - **Colores vivos** (diseñado para visualización interactiva y distinción geométrica en el aula).
-  - **Siluetas sólidas opacas** (máscara de insolación B/N pura).
-  - **Exportación directa** en impresión 1:1 ISO A4 y PDF vectorial listo para insolación solar.
+     - Autómata 1D de Stephen Wolfram (Reglas 30 de caracoles marinos, 90 de Sierpinski, 110 Turing-completa, 182, 150; mallas de nácar de *Conus textile* y celosía hexagonal).
+- **Secuencia Didáctica de Génesis Cognitiva**:
+  - **Paso 0 Universal**: Hoja en blanco didáctica (génesis desde el vacío).
+  - **Paso 1 Universal**: Célula primordial o iniciador geométrico puro.
+  - **Paso 2 en adelante**: Crecimiento armónico paso a paso con animador interactivo.
+- **Modos de Salida y Preparación de Negativos**:
+  - **Hoja en blanco pura por defecto (`clean-sheet`)**: Sin textos ni recuadros que manchen el negativo fotográfico.
+  - **Control reactivo de encabezado/pie**: Para alternar entre la pieza de arte limpia y la lámina con datos de evaluación escolar.
+  - **Modal interactivo de impresión A4**: Selección entre "Solo patrón limpio" y "Con encabezado escolar".
+  - **Veladuras calibradas en escala Zinc**: Degradaciones tonales precisas para controlar el tiempo de exposición UV.
+  - **Exportación Dual PNG 300 DPI**: Descarga directa de alta definición para plotter o impresora láser de acetatos.
 
 ---
 
