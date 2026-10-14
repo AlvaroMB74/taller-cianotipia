@@ -2817,23 +2817,26 @@
       }
 
       if (strokeEffect === "ribbon") {
-        ctx.beginPath();
-        const first = pts[0];
-        const angleDiff0 = first.tangAngle - Math.PI / 4;
-        const w0 = Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(angleDiff0), 2)));
-        ctx.moveTo(first.x + first.nx * w0, first.y + first.ny * w0);
+        // Cinta caligráfica rellena — curvas Bézier suavizadas (método del punto medio)
+        const computeSierpW = (pt) => {
+          const ad = pt.tangAngle - Math.PI / 4;
+          return Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(ad), 2)));
+        };
+        const sTop = pts.map(pt => ({ x: pt.x + pt.nx * computeSierpW(pt), y: pt.y + pt.ny * computeSierpW(pt) }));
+        const sBot = pts.map(pt => ({ x: pt.x - pt.nx * computeSierpW(pt), y: pt.y - pt.ny * computeSierpW(pt) }));
 
-        for (let i = 1; i < pts.length; i++) {
-          const pt = pts[i];
-          const angleDiff = pt.tangAngle - Math.PI / 4;
-          const w = Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(angleDiff), 2)));
-          ctx.lineTo(pt.x + pt.nx * w, pt.y + pt.ny * w);
-        }
-        for (let i = pts.length - 1; i >= 0; i--) {
-          const pt = pts[i];
-          const angleDiff = pt.tangAngle - Math.PI / 4;
-          const w = Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(angleDiff), 2)));
-          ctx.lineTo(pt.x - pt.nx * w, pt.y - pt.ny * w);
+        ctx.beginPath();
+        if (sTop.length >= 2) {
+          ctx.moveTo(sTop[0].x, sTop[0].y);
+          for (let i = 1; i < sTop.length - 1; i++) {
+            ctx.quadraticCurveTo(sTop[i].x, sTop[i].y, (sTop[i].x + sTop[i + 1].x) / 2, (sTop[i].y + sTop[i + 1].y) / 2);
+          }
+          ctx.lineTo(sTop[sTop.length - 1].x, sTop[sTop.length - 1].y);
+          const sbRev = sBot.slice().reverse();
+          for (let i = 1; i < sbRev.length - 1; i++) {
+            ctx.quadraticCurveTo(sbRev[i].x, sbRev[i].y, (sbRev[i].x + sbRev[i + 1].x) / 2, (sbRev[i].y + sbRev[i + 1].y) / 2);
+          }
+          if (sbRev.length > 0) ctx.lineTo(sbRev[sbRev.length - 1].x, sbRev[sbRev.length - 1].y);
         }
         ctx.closePath();
 
@@ -3186,23 +3189,26 @@
       }
 
       if (strokeEffect === "ribbon") {
-        ctx.beginPath();
-        const first = pts[0];
-        const angleDiff0 = first.tangAngle - Math.PI / 4;
-        const w0 = Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(angleDiff0), 2)));
-        ctx.moveTo(first.x + first.nx * w0, first.y + first.ny * w0);
+        // Cinta caligráfica rellena — curvas Bézier suavizadas (método del punto medio)
+        const computeDragonW = (pt) => {
+          const ad = pt.tangAngle - Math.PI / 4;
+          return Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(ad), 2)));
+        };
+        const dTop = pts.map(pt => ({ x: pt.x + pt.nx * computeDragonW(pt), y: pt.y + pt.ny * computeDragonW(pt) }));
+        const dBot = pts.map(pt => ({ x: pt.x - pt.nx * computeDragonW(pt), y: pt.y - pt.ny * computeDragonW(pt) }));
 
-        for (let i = 1; i < pts.length; i++) {
-          const pt = pts[i];
-          const angleDiff = pt.tangAngle - Math.PI / 4;
-          const w = Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(angleDiff), 2)));
-          ctx.lineTo(pt.x + pt.nx * w, pt.y + pt.ny * w);
-        }
-        for (let i = pts.length - 1; i >= 0; i--) {
-          const pt = pts[i];
-          const angleDiff = pt.tangAngle - Math.PI / 4;
-          const w = Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(angleDiff), 2)));
-          ctx.lineTo(pt.x - pt.nx * w, pt.y - pt.ny * w);
+        ctx.beginPath();
+        if (dTop.length >= 2) {
+          ctx.moveTo(dTop[0].x, dTop[0].y);
+          for (let i = 1; i < dTop.length - 1; i++) {
+            ctx.quadraticCurveTo(dTop[i].x, dTop[i].y, (dTop[i].x + dTop[i + 1].x) / 2, (dTop[i].y + dTop[i + 1].y) / 2);
+          }
+          ctx.lineTo(dTop[dTop.length - 1].x, dTop[dTop.length - 1].y);
+          const dbRev = dBot.slice().reverse();
+          for (let i = 1; i < dbRev.length - 1; i++) {
+            ctx.quadraticCurveTo(dbRev[i].x, dbRev[i].y, (dbRev[i].x + dbRev[i + 1].x) / 2, (dbRev[i].y + dbRev[i + 1].y) / 2);
+          }
+          if (dbRev.length > 0) ctx.lineTo(dbRev[dbRev.length - 1].x, dbRev[dbRev.length - 1].y);
         }
         ctx.closePath();
 
@@ -3256,9 +3262,10 @@
       } else {
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length; i++) {
-          ctx.lineTo(pts[i].x, pts[i].y);
+        for (let i = 1; i < pts.length - 1; i++) {
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, (pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2);
         }
+        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
         if (style === "gradient") {
           const grad = ctx.createLinearGradient(-600, -600, 600, 600);
           grad.addColorStop(0.00, palette[0]);
@@ -3927,9 +3934,13 @@
     for (let p = 0; p < activePens; p++) {
       // Configuración de pluma / orificio / desfase
       const d = (type === "guilloche") ? (d_val * 3.5) : (d_val * 3.5 * (1 - 0.16 * p));
-      const phase = (type === "guilloche") ? (p * Math.PI / (pensCount * 4)) : (p * Math.PI / 36);
+      // Guilloché: desfase uniforme equidistante entre plumas (2π/N); resto: separación fina
+      const phase = (type === "guilloche") ? (p * 2 * Math.PI / pensCount) : (p * Math.PI / 36);
 
-      const dTheta = 0.005;
+      // dTheta adaptativo: garantiza ≥300 puntos por oscilación de la curva base
+      // Para ratios altos (espirógrafos de alta frecuencia), se reduce dTheta automáticamente
+      const freqFactor = Math.max(1, Math.abs(ratio));
+      const dTheta = Math.min(0.005, (2 * Math.PI) / (300 * freqFactor));
       const pts = [];
 
       for (let theta = 0; theta <= currentTheta; theta += dTheta) {
@@ -3971,25 +3982,39 @@
       ctx.save();
 
       if (strokeEffect === "ribbon") {
-        // Trazado de cinta caligráfica rellena (Grosor modulado orgánicamente)
-        ctx.beginPath();
-        const first = pts[0];
-        const angleDiff0 = first.tangAngle - Math.PI / 4;
-        const w0 = Math.max(1.2, state.strokeWidth * (0.8 + 2.4 * Math.pow(Math.sin(angleDiff0), 2)));
-        ctx.moveTo(first.x + first.nx * w0, first.y + first.ny * w0);
+        // Trazado de cinta caligráfica rellena — curvas Bézier suavizadas (método del punto medio)
+        // Genera trazos orgánicos continuos sin vértices angulosos
+        const computeW = (pt) => {
+          const ad = pt.tangAngle - Math.PI / 4;
+          return Math.max(1.2, state.strokeWidth * (0.8 + 2.4 * Math.pow(Math.sin(ad), 2)));
+        };
 
-        for (let i = 1; i < pts.length; i++) {
-          const pt = pts[i];
-          const angleDiff = pt.tangAngle - Math.PI / 4;
-          const w = Math.max(1.2, state.strokeWidth * (0.8 + 2.4 * Math.pow(Math.sin(angleDiff), 2)));
-          ctx.lineTo(pt.x + pt.nx * w, pt.y + pt.ny * w);
+        // Construir arrays de vértices desplazados en ambas orillas de la cinta
+        const top = pts.map(pt => ({ x: pt.x + pt.nx * computeW(pt), y: pt.y + pt.ny * computeW(pt) }));
+        const bot = pts.map(pt => ({ x: pt.x - pt.nx * computeW(pt), y: pt.y - pt.ny * computeW(pt) }));
+
+        // Función auxiliar: trazar curva suave (Catmull-Rom → Bézier de punto medio)
+        const smoothPath = (verts) => {
+          if (verts.length < 2) return;
+          ctx.moveTo(verts[0].x, verts[0].y);
+          for (let i = 1; i < verts.length - 1; i++) {
+            const mx = (verts[i].x + verts[i + 1].x) / 2;
+            const my = (verts[i].y + verts[i + 1].y) / 2;
+            ctx.quadraticCurveTo(verts[i].x, verts[i].y, mx, my);
+          }
+          ctx.lineTo(verts[verts.length - 1].x, verts[verts.length - 1].y);
+        };
+
+        ctx.beginPath();
+        smoothPath(top);
+        // Recorrer orilla inferior en sentido inverso para cerrar la cinta
+        const botRev = bot.slice().reverse();
+        for (let i = 1; i < botRev.length - 1; i++) {
+          const mx = (botRev[i].x + botRev[i + 1].x) / 2;
+          const my = (botRev[i].y + botRev[i + 1].y) / 2;
+          ctx.quadraticCurveTo(botRev[i].x, botRev[i].y, mx, my);
         }
-        for (let i = pts.length - 1; i >= 0; i--) {
-          const pt = pts[i];
-          const angleDiff = pt.tangAngle - Math.PI / 4;
-          const w = Math.max(1.2, state.strokeWidth * (0.8 + 2.4 * Math.pow(Math.sin(angleDiff), 2)));
-          ctx.lineTo(pt.x - pt.nx * w, pt.y - pt.ny * w);
-        }
+        if (botRev.length > 0) ctx.lineTo(botRev[botRev.length - 1].x, botRev[botRev.length - 1].y);
         ctx.closePath();
 
         if (style === "gradient") {
@@ -4005,18 +4030,24 @@
         ctx.fill();
 
       } else if (strokeEffect === "double_ribbon") {
-        // Banda doble sombreada (Lazo hueco tridimensional)
+        // Banda doble sombreada (Lazo hueco tridimensional) — bordes Bézier suavizados
         const ribbonW = Math.max(3.0, state.strokeWidth * 2.2);
 
-        // Relleno semitransparente interior
+        // Relleno semitransparente interior (suavizado)
         ctx.beginPath();
         ctx.moveTo(pts[0].x + pts[0].nx * ribbonW, pts[0].y + pts[0].ny * ribbonW);
-        for (let i = 1; i < pts.length; i++) {
-          ctx.lineTo(pts[i].x + pts[i].nx * ribbonW, pts[i].y + pts[i].ny * ribbonW);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const nx1 = pts[i].x + pts[i].nx * ribbonW, ny1 = pts[i].y + pts[i].ny * ribbonW;
+          const nx2 = pts[i + 1].x + pts[i + 1].nx * ribbonW, ny2 = pts[i + 1].y + pts[i + 1].ny * ribbonW;
+          ctx.quadraticCurveTo(nx1, ny1, (nx1 + nx2) / 2, (ny1 + ny2) / 2);
         }
-        for (let i = pts.length - 1; i >= 0; i--) {
-          ctx.lineTo(pts[i].x - pts[i].nx * ribbonW, pts[i].y - pts[i].ny * ribbonW);
+        ctx.lineTo(pts[pts.length - 1].x + pts[pts.length - 1].nx * ribbonW, pts[pts.length - 1].y + pts[pts.length - 1].ny * ribbonW);
+        for (let i = pts.length - 1; i > 0; i--) {
+          const nx1 = pts[i].x - pts[i].nx * ribbonW, ny1 = pts[i].y - pts[i].ny * ribbonW;
+          const nx2 = pts[i - 1].x - pts[i - 1].nx * ribbonW, ny2 = pts[i - 1].y - pts[i - 1].ny * ribbonW;
+          ctx.quadraticCurveTo(nx1, ny1, (nx1 + nx2) / 2, (ny1 + ny2) / 2);
         }
+        ctx.lineTo(pts[0].x - pts[0].nx * ribbonW, pts[0].y - pts[0].ny * ribbonW);
         ctx.closePath();
 
         ctx.fillStyle = (style === "grayscale") ? penColor : (style === "outline" ? "transparent" : penColor);
@@ -4024,22 +4055,28 @@
         ctx.fill();
         ctx.globalAlpha = 1.0;
 
-        // Dos bordes limpios
+        // Dos bordes limpios y suavizados
         ctx.strokeStyle = (style === "outline") ? (isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor) : penColor;
         ctx.lineWidth = Math.max(1, state.strokeWidth * 0.75);
 
         ctx.beginPath();
         ctx.moveTo(pts[0].x + pts[0].nx * ribbonW, pts[0].y + pts[0].ny * ribbonW);
-        for (let i = 1; i < pts.length; i++) {
-          ctx.lineTo(pts[i].x + pts[i].nx * ribbonW, pts[i].y + pts[i].ny * ribbonW);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const nx1 = pts[i].x + pts[i].nx * ribbonW, ny1 = pts[i].y + pts[i].ny * ribbonW;
+          const nx2 = pts[i + 1].x + pts[i + 1].nx * ribbonW, ny2 = pts[i + 1].y + pts[i + 1].ny * ribbonW;
+          ctx.quadraticCurveTo(nx1, ny1, (nx1 + nx2) / 2, (ny1 + ny2) / 2);
         }
+        ctx.lineTo(pts[pts.length - 1].x + pts[pts.length - 1].nx * ribbonW, pts[pts.length - 1].y + pts[pts.length - 1].ny * ribbonW);
         ctx.stroke();
 
         ctx.beginPath();
         ctx.moveTo(pts[0].x - pts[0].nx * ribbonW, pts[0].y - pts[0].ny * ribbonW);
-        for (let i = 1; i < pts.length; i++) {
-          ctx.lineTo(pts[i].x - pts[i].nx * ribbonW, pts[i].y - pts[i].ny * ribbonW);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const nx1 = pts[i].x - pts[i].nx * ribbonW, ny1 = pts[i].y - pts[i].ny * ribbonW;
+          const nx2 = pts[i + 1].x - pts[i + 1].nx * ribbonW, ny2 = pts[i + 1].y - pts[i + 1].ny * ribbonW;
+          ctx.quadraticCurveTo(nx1, ny1, (nx1 + nx2) / 2, (ny1 + ny2) / 2);
         }
+        ctx.lineTo(pts[pts.length - 1].x - pts[pts.length - 1].nx * ribbonW, pts[pts.length - 1].y - pts[pts.length - 1].ny * ribbonW);
         ctx.stroke();
 
       } else {
@@ -4058,9 +4095,10 @@
 
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length; i++) {
-          ctx.lineTo(pts[i].x, pts[i].y);
+        for (let i = 1; i < pts.length - 1; i++) {
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, (pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2);
         }
+        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
         ctx.stroke();
       }
 
@@ -4252,7 +4290,7 @@
         // "twisted" (Rosa Espiral Orgánica con Torsión Áurea) o "rhodonea" (Clásica)
         const isTwisted = (roseType === "twisted");
         const maxTheta = (k % 2 === 0 ? 2 : 1) * Math.PI;
-        const numSamples = 1000;
+        const numSamples = 2000; // Aumentado de 1000 para mayor suavidad especialmente con k alto
         const dTheta = maxTheta / numSamples;
         const rawPts = [];
 
@@ -4297,24 +4335,31 @@
         }
 
         if (strokeEffect === "ribbon") {
-          // Cinta caligráfica rellena con grosor orgánico dependiente del ángulo
-          ctx.beginPath();
-          const first = pts[0];
-          const angleDiff0 = first.tangAngle - Math.PI / 4;
-          const w0 = Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(angleDiff0), 2)));
-          ctx.moveTo(first.x + first.nx * w0, first.y + first.ny * w0);
+          // Cinta caligráfica rellena — curvas Bézier suavizadas (método del punto medio)
+          const computeRoseW = (pt) => {
+            const ad = pt.tangAngle - Math.PI / 4;
+            return Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(ad), 2)));
+          };
 
-          for (let i = 1; i < pts.length; i++) {
-            const pt = pts[i];
-            const angleDiff = pt.tangAngle - Math.PI / 4;
-            const w = Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(angleDiff), 2)));
-            ctx.lineTo(pt.x + pt.nx * w, pt.y + pt.ny * w);
-          }
-          for (let i = pts.length - 1; i >= 0; i--) {
-            const pt = pts[i];
-            const angleDiff = pt.tangAngle - Math.PI / 4;
-            const w = Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(angleDiff), 2)));
-            ctx.lineTo(pt.x - pt.nx * w, pt.y - pt.ny * w);
+          const rTop = pts.map(pt => ({ x: pt.x + pt.nx * computeRoseW(pt), y: pt.y + pt.ny * computeRoseW(pt) }));
+          const rBot = pts.map(pt => ({ x: pt.x - pt.nx * computeRoseW(pt), y: pt.y - pt.ny * computeRoseW(pt) }));
+
+          ctx.beginPath();
+          if (rTop.length >= 2) {
+            ctx.moveTo(rTop[0].x, rTop[0].y);
+            for (let i = 1; i < rTop.length - 1; i++) {
+              const mx = (rTop[i].x + rTop[i + 1].x) / 2;
+              const my = (rTop[i].y + rTop[i + 1].y) / 2;
+              ctx.quadraticCurveTo(rTop[i].x, rTop[i].y, mx, my);
+            }
+            ctx.lineTo(rTop[rTop.length - 1].x, rTop[rTop.length - 1].y);
+            const rbRev = rBot.slice().reverse();
+            for (let i = 1; i < rbRev.length - 1; i++) {
+              const mx = (rbRev[i].x + rbRev[i + 1].x) / 2;
+              const my = (rbRev[i].y + rbRev[i + 1].y) / 2;
+              ctx.quadraticCurveTo(rbRev[i].x, rbRev[i].y, mx, my);
+            }
+            if (rbRev.length > 0) ctx.lineTo(rbRev[rbRev.length - 1].x, rbRev[rbRev.length - 1].y);
           }
           ctx.closePath();
 
@@ -4331,17 +4376,23 @@
           ctx.fill();
 
         } else if (strokeEffect === "double_ribbon") {
-          // Banda doble tridimensional
+          // Banda doble tridimensional — bordes Bézier suavizados
           const ribbonW = Math.max(3.0, state.strokeWidth * 2.2);
 
           ctx.beginPath();
           ctx.moveTo(pts[0].x + pts[0].nx * ribbonW, pts[0].y + pts[0].ny * ribbonW);
-          for (let i = 1; i < pts.length; i++) {
-            ctx.lineTo(pts[i].x + pts[i].nx * ribbonW, pts[i].y + pts[i].ny * ribbonW);
+          for (let i = 1; i < pts.length - 1; i++) {
+            const rx1 = pts[i].x + pts[i].nx * ribbonW, ry1 = pts[i].y + pts[i].ny * ribbonW;
+            const rx2 = pts[i + 1].x + pts[i + 1].nx * ribbonW, ry2 = pts[i + 1].y + pts[i + 1].ny * ribbonW;
+            ctx.quadraticCurveTo(rx1, ry1, (rx1 + rx2) / 2, (ry1 + ry2) / 2);
           }
-          for (let i = pts.length - 1; i >= 0; i--) {
-            ctx.lineTo(pts[i].x - pts[i].nx * ribbonW, pts[i].y - pts[i].ny * ribbonW);
+          ctx.lineTo(pts[pts.length - 1].x + pts[pts.length - 1].nx * ribbonW, pts[pts.length - 1].y + pts[pts.length - 1].ny * ribbonW);
+          for (let i = pts.length - 1; i > 0; i--) {
+            const rx1 = pts[i].x - pts[i].nx * ribbonW, ry1 = pts[i].y - pts[i].ny * ribbonW;
+            const rx2 = pts[i - 1].x - pts[i - 1].nx * ribbonW, ry2 = pts[i - 1].y - pts[i - 1].ny * ribbonW;
+            ctx.quadraticCurveTo(rx1, ry1, (rx1 + rx2) / 2, (ry1 + ry2) / 2);
           }
+          ctx.lineTo(pts[0].x - pts[0].nx * ribbonW, pts[0].y - pts[0].ny * ribbonW);
           ctx.closePath();
 
           ctx.fillStyle = (style === "grayscale") ? layerFillColor : (style === "outline" ? "transparent" : layerColor);
@@ -4349,23 +4400,30 @@
           ctx.fill();
           ctx.globalAlpha = 1.0;
 
-          // Dos bordes limpios
+          // Dos bordes limpios y suavizados
           ctx.strokeStyle = (style === "outline") ? (isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor) : layerColor;
           ctx.lineWidth = Math.max(1.0, state.strokeWidth * 0.75);
 
           ctx.beginPath();
           ctx.moveTo(pts[0].x + pts[0].nx * ribbonW, pts[0].y + pts[0].ny * ribbonW);
-          for (let i = 1; i < pts.length; i++) {
-            ctx.lineTo(pts[i].x + pts[i].nx * ribbonW, pts[i].y + pts[i].ny * ribbonW);
+          for (let i = 1; i < pts.length - 1; i++) {
+            const rx1 = pts[i].x + pts[i].nx * ribbonW, ry1 = pts[i].y + pts[i].ny * ribbonW;
+            const rx2 = pts[i + 1].x + pts[i + 1].nx * ribbonW, ry2 = pts[i + 1].y + pts[i + 1].ny * ribbonW;
+            ctx.quadraticCurveTo(rx1, ry1, (rx1 + rx2) / 2, (ry1 + ry2) / 2);
           }
+          ctx.lineTo(pts[pts.length - 1].x + pts[pts.length - 1].nx * ribbonW, pts[pts.length - 1].y + pts[pts.length - 1].ny * ribbonW);
           ctx.stroke();
 
           ctx.beginPath();
           ctx.moveTo(pts[0].x - pts[0].nx * ribbonW, pts[0].y - pts[0].ny * ribbonW);
-          for (let i = 1; i < pts.length; i++) {
-            ctx.lineTo(pts[i].x - pts[i].nx * ribbonW, pts[i].y - pts[i].ny * ribbonW);
+          for (let i = 1; i < pts.length - 1; i++) {
+            const rx1 = pts[i].x - pts[i].nx * ribbonW, ry1 = pts[i].y - pts[i].ny * ribbonW;
+            const rx2 = pts[i + 1].x - pts[i + 1].nx * ribbonW, ry2 = pts[i + 1].y - pts[i + 1].ny * ribbonW;
+            ctx.quadraticCurveTo(rx1, ry1, (rx1 + rx2) / 2, (ry1 + ry2) / 2);
           }
+          ctx.lineTo(pts[pts.length - 1].x - pts[pts.length - 1].nx * ribbonW, pts[pts.length - 1].y - pts[pts.length - 1].ny * ribbonW);
           ctx.stroke();
+
 
         } else {
           // Trazo uniforme continuo de precisión
@@ -4383,9 +4441,10 @@
 
           ctx.beginPath();
           ctx.moveTo(pts[0].x, pts[0].y);
-          for (let i = 1; i < pts.length; i++) {
-            ctx.lineTo(pts[i].x, pts[i].y);
+          for (let i = 1; i < pts.length - 1; i++) {
+            ctx.quadraticCurveTo(pts[i].x, pts[i].y, (pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2);
           }
+          ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
           ctx.stroke();
         }
       }
