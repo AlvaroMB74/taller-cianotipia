@@ -2131,9 +2131,11 @@
       }
     } else if (pattern.id === "spirograph") {
       if (state.currentStep === 1) {
-        dom.stepCounter.textContent = "Paso 1: Primera curva elemental (1 pluma)";
+        dom.stepCounter.textContent = "Paso 1: Curva cerrada primordial (1 pluma)";
+      } else if (state.currentStep <= 4) {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + state.currentStep + " plumas armónicas entrelazadas)";
       } else {
-        dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + (state.currentStep * 10) + "% ciclo)";
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Rosetón Guilloché nivel " + (state.currentStep - 4) + ")";
       }
     } else if (pattern.id === "sunflower") {
       const seedCounts = [21, 55, 144, 377, 750, 1300, 2200, 3500, 5200, 7500];
@@ -3887,7 +3889,7 @@
     ctx.restore();
   }
 
-  // --------------------------------------------------------------------------
+    // --------------------------------------------------------------------------
   // Algoritmo 3.1: Curvas Espirográficas (Hipotrocoides, Epitrocoides y Guilloché)
   // --------------------------------------------------------------------------
   function drawSpirograph(ctx, step, R_param, r_param, d_param, spiroType, spiroPens, spiroStroke, spiroStyle, inkColor, bgColor) {
@@ -3902,15 +3904,24 @@
     const R = R_val * 3.5;
     const r = r_val * 3.5;
 
-    // Calcular MCM y número de revoluciones completas para cerrar la curva
+    // Calcular MCM y número de revoluciones completas para cerrar la curva exactamente
     function gcd(a, b) {
       return b === 0 ? a : gcd(b, a % b);
     }
     const g = gcd(Math.round(R), Math.round(r));
     const totalRevolutions = Math.min(80, Math.round(r) / g);
     const maxTheta = totalRevolutions * 2 * Math.PI;
-    const activePens = (step === 1 ? 1 : pensCount);
-    const currentTheta = (step === 1) ? (maxTheta * 0.10) : (maxTheta * (Math.max(1, step) / 10));
+
+    // Progresión didáctica de pasos:
+    // Paso 1: 1 pluma elemental cerrada (la curva base perfecta sin extremos abiertos)
+    // Pasos 2 a 4: Incorporación progresiva de las plumas seleccionadas (1 a pensCount)
+    // Pasos 5 a 10: Rosetón Guilloché armónico concéntrico (orificios áureos interiores y muaré)
+    const basePens = (step === 1) ? 1 : Math.min(step, pensCount);
+    const extraHarmonics = (step > 4) ? (step - 4) : 0;
+    const totalCurves = basePens + extraHarmonics;
+
+    // Cada curva recorre su ciclo completo para garantizar que el lazo esté siempre cerrado
+    const currentTheta = maxTheta;
 
     const isEpi = (type === "epi");
     const sumDiff = isEpi ? (R + r) : (R - r);
@@ -3931,19 +3942,42 @@
     const maxExtent = sumDiff + (d_val * 3.5);
     const autoScale = (maxExtent > 850) ? (850 / maxExtent) : 1.0;
 
-    for (let p = 0; p < activePens; p++) {
+    // Aro de guía espirográfico exterior sutil (Corona fija de rodadura)
+    if (step >= 1) {
+      ctx.save();
+      const ringRadius = (isEpi ? R : R) * autoScale;
+      ctx.beginPath();
+      ctx.arc(0, 0, ringRadius, 0, 2 * Math.PI);
+      ctx.strokeStyle = (style === "outline" || style === "grayscale") 
+        ? (isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor)
+        : palette[0];
+      ctx.lineWidth = Math.max(0.8, state.strokeWidth * 0.55);
+      ctx.globalAlpha = 0.22;
+      ctx.stroke();
+      ctx.globalAlpha = 1.0;
+      ctx.restore();
+    }
+
+    for (let p = 0; p < totalCurves; p++) {
       // Configuración de pluma / orificio / desfase
-      const d = (type === "guilloche") ? (d_val * 3.5) : (d_val * 3.5 * (1 - 0.16 * p));
-      // Guilloché: desfase uniforme equidistante entre plumas (2π/N); resto: separación fina
-      const phase = (type === "guilloche") ? (p * 2 * Math.PI / pensCount) : (p * Math.PI / 36);
+      let d, phase;
+      if (p < basePens) {
+        // Plumas base principales
+        d = (type === "guilloche") ? (d_val * 3.5) : (d_val * 3.5 * (1 - 0.16 * p));
+        phase = (type === "guilloche") ? (p * 2 * Math.PI / pensCount) : (p * Math.PI / 36);
+      } else {
+        // Capas armónicas adicionales de Guilloquí en resonancia áurea
+        const hIdx = p - basePens + 1;
+        d = d_val * 3.5 * Math.pow(0.80, hIdx);
+        phase = (type === "guilloche") ? (hIdx * Math.PI / (pensCount * 2)) : (hIdx * Math.PI / 18);
+      }
 
       // dTheta adaptativo: garantiza ≥300 puntos por oscilación de la curva base
-      // Para ratios altos (espirógrafos de alta frecuencia), se reduce dTheta automáticamente
       const freqFactor = Math.max(1, Math.abs(ratio));
       const dTheta = Math.min(0.005, (2 * Math.PI) / (300 * freqFactor));
       const pts = [];
 
-      for (let theta = 0; theta <= currentTheta; theta += dTheta) {
+      const addPt = (theta) => {
         const t = theta + phase;
         let x, y;
         if (isEpi) {
@@ -3962,11 +3996,17 @@
         const tangAngle = Math.atan2(dy, dx);
 
         pts.push({ x, y, nx, ny, tangAngle, frac: theta / maxTheta });
+      };
+
+      for (let theta = 0; theta < currentTheta; theta += dTheta) {
+        addPt(theta);
       }
+      // Punto final exacto en currentTheta (cierra al milímetro con theta = 0)
+      addPt(currentTheta);
 
       if (pts.length < 2) continue;
 
-      // Color para la pluma
+      // Color para la pluma / capa
       let penColor = palette[p % palette.length];
       if (style === "grayscale") {
         if (isCyano) {
@@ -3983,7 +4023,6 @@
 
       if (strokeEffect === "ribbon") {
         // Trazado de cinta caligráfica rellena — curvas Bézier suavizadas (método del punto medio)
-        // Genera trazos orgánicos continuos sin vértices angulosos
         const computeW = (pt) => {
           const ad = pt.tangAngle - Math.PI / 4;
           return Math.max(1.2, state.strokeWidth * (0.8 + 2.4 * Math.pow(Math.sin(ad), 2)));
@@ -4067,6 +4106,7 @@
           ctx.quadraticCurveTo(nx1, ny1, (nx1 + nx2) / 2, (ny1 + ny2) / 2);
         }
         ctx.lineTo(pts[pts.length - 1].x + pts[pts.length - 1].nx * ribbonW, pts[pts.length - 1].y + pts[pts.length - 1].ny * ribbonW);
+        ctx.closePath();
         ctx.stroke();
 
         ctx.beginPath();
@@ -4077,10 +4117,11 @@
           ctx.quadraticCurveTo(nx1, ny1, (nx1 + nx2) / 2, (ny1 + ny2) / 2);
         }
         ctx.lineTo(pts[pts.length - 1].x - pts[pts.length - 1].nx * ribbonW, pts[pts.length - 1].y - pts[pts.length - 1].ny * ribbonW);
+        ctx.closePath();
         ctx.stroke();
 
       } else {
-        // Trazo uniforme continuo de precisión
+        // Trazo uniforme continuo de precisión (curvas Bézier suavizadas y lazo cerrado)
         ctx.strokeStyle = (style === "gradient") ? palette[p % palette.length] : penColor;
         ctx.lineWidth = Math.max(1.5, state.strokeWidth * 1.2);
 
@@ -4099,12 +4140,14 @@
           ctx.quadraticCurveTo(pts[i].x, pts[i].y, (pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2);
         }
         ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+        ctx.closePath();
         ctx.stroke();
       }
 
       ctx.restore();
     }
   }
+
 
   // --------------------------------------------------------------------------
   // Algoritmo 3.2: Filotaxis de Fibonacci (Girasol)
