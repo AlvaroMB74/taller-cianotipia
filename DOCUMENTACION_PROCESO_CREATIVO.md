@@ -49,14 +49,19 @@ El objetivo de esta crónica es servir de **material formativo para cursos de pr
   - **Doble Modo Visual**: *Colores Vivos* para la comprensión de simetrías en pantalla vs. *Modo Negativo B/N* para impresión en transparencia.
   - **Escala Tonal Zinc para Veladuras**: En lugar de imágenes binarias (solo alambre), se calibraron densidades de gris intermedias ($22\%$ a $90\%$) que regulan el paso de luz UV, produciendo delicadas gradaciones tonales de Azul de Prusia sobre el papel de acuarela.
 
-### 📽️ Bloque 5: El Génesis Cognitivo y la Versión 1.1 para el Aula (8 min)
-- **Idea-Fuerza**: La narrativa visual en el proceso cognitivo del estudiante:
+### 📽️ Bloque 5: El Génesis Cognitivo y las Versiones 1.1 y 1.2 para el Aula (8 min)
+- **Idea-Fuerza**: La narrativa visual en el proceso cognitivo del estudiante y la pureza estética del resultado:
   - **Paso 0 (Lienzo en Blanco Didáctico)**: Partir de la nada absoluta para erradicar la sobrecarga cognitiva.
-  - **Paso 1 (Unidad Elemental Primordial)**: Descubrir la célula madre del patrón (una sola tesela, el vértice Kepler, la tira base de papel, el primordio floral).
+  - **Paso 1 (Unidad Elemental Primordial)**: Descubrir la célula madre del patrón (una sola tesela, el vértice Kepler, el lazo cerrado elemental, el primordio floral).
   - **Paso 2 en adelante**: Crecimiento orgánico por repetición, bifurcación o deflación.
 - **La Exigencia Fotoquímica de la Versión 1.1**:
   - Para que el negativo en acetato no manche el papel químico con textos de evaluación, la hoja se presenta **100% limpia por defecto**.
   - Diálogo de impresión contextual (`Solo patrón limpio` vs. `Con encabezado y pie escolar`).
+- **La Perfección Matemática de la Versión 1.2**:
+  - Eliminación de aristas secantes mediante **curvas Bézier continuas** y muestreo $\Delta\theta$ adaptativo.
+  - **Cierre analítico exacto ($0\text{ px}$ de holgura)** en rosas polares y espirógrafos.
+  - Exuberancia en Rosas Polares (10 corolas armónicas) y rosetones Guilloché concéntricos con corona de rodadura.
+  - **Distribución 100% autónoma**: Manifiesto PWA instalable y lanzador Windows directo a doble clic.
 
 ### 📽️ Bloque 6: Decálogo y Lecciones para la Formación del Profesorado (7 min)
 - **Decálogo de Transferencia**:
@@ -80,10 +85,11 @@ El objetivo de esta crónica es servir de **material formativo para cursos de pr
 | **VI. Biomorfismos y Vida Artificial** | **Hitos 26 – 29** | Conectar matemáticas con biología celular y el legado botánico de Anna Atkins (1843). | Reseteo didáctico universal, Helecho de Barnsley y Culcita, ley de Da Vinci en árboles y Autómatas 1D (concha de *Conus textile* y Reglas 30/90/110). |
 | **VII. Consolidación de la v1.0** | **Hitos 30 – 31** | Punto de control de software, accesibilidad de aula y optimización arquitectónica. | Release oficial v1.0, atajos de teclado didácticos (`←`/`→`, `Espacio`, `R`, `I`, `V`), exportación PNG 300 DPI y arquitectura DRY. |
 | **VIII. Génesis y Versión 1.1** | **Hitos 32 – 33** | Evitar sobrecarga cognitiva en el alumno y eliminar textos parásitos en el acetato fotoquímico. | **Paso 0 universal (hoja virgen)** + **Paso 1 primordial**; **Lámina limpia por defecto (`clean-sheet`)**, modal de impresión y publicación oficial de la **Versión 1.1**. |
+| **IX. Armonía y Versión 1.2** | **Hitos 34 – 36** | Suavidad analítica en curvas continuas, cierre topológico exacto ($0\text{ px}$ de error) y exuberancia geométrica en rosas polares y espirógrafos. | **Interpolación cuadrática Bézier**, $\Delta\theta$ adaptativo, **Rosa Polar multicapa (10 corolas)**, **Lazos cerrados en espirógrafo**, rosetones Guilloché, instalador PWA y distribución oficial de la **Versión 1.2**. |
 
 ---
 
-## 🗺️ Mapa de Evolución del Proyecto (8 Fases)
+## 🗺️ Mapa de Evolución del Proyecto (9 Fases)
 
 \`\`\`
 [Fase 1: Concepción Didáctica]
@@ -109,6 +115,9 @@ El objetivo de esta crónica es servir de **material formativo para cursos de pr
         │
 [Fase 8: Génesis Pedagógica y Versión 1.1 para el Aula]
   └── Paso 0 (Lienzo en blanco) + Paso 1 (Unidad elemental) + Lámina limpia por defecto para acetato (v1.1)
+        │
+[Fase 9: Armonía Matemática y Versión 1.2 Oficial]
+  └── Suavizado Bézier + Δθ adaptativo + Rosa Polar de 10 corolas + Cierre espirográfico continuo + PWA (v1.2)
 \`\`\`
 
 ---
@@ -840,6 +849,46 @@ Al probar la preparación de negativos sobre acetato transparente para la insola
 
 ---
 
+## 💎 Fase 9: Armonía Matemática, Continuidad Orgánica y Versión 1.2 Oficial
+
+### 🔹 Hito 34: Suavizado Continuo por Curvas Bézier y $\Delta\theta$ Adaptativo
+- **El Reto Técnico**: En curvas de alta frecuencia (como hipocicloides complejas, rosas polares densas y espirógrafos de ratios elevados), el trazado poligonal discreto mediante `lineTo()` generaba aristas secantes visibles al imprimir a 300 DPI.
+- **Solución Algorítmica**:
+  1. **Interpolación Cuadrática por Puntos Medios (Midpoint Bézier)**: Sustitución de segmentos rectos por curvas cuadráticas suaves `ctx.quadraticCurveTo(p0.x, p0.y, (p0.x + p1.x)/2, (p0.y + p1.y)/2)`, eliminando cualquier quiebre angular.
+  2. **Cálculo Adaptativo de $\Delta\theta$**: En lugar de un incremento angular rígido, se introdujo la relación $\Delta\theta = \min\left(0.005, \frac{2\pi}{300 \cdot f}\right)$, donde $f$ es el factor de frecuencia o ratio de la curva, garantizando al menos 300 puntos de muestreo por cada ondulación armónica.
+  3. **Desfase Equidistante en Guilloché**: Corrección del desfase angular entre plumas en modo Guilloché ($\phi_p = \frac{2\pi p}{N}$ en lugar de desfases lineales arbitrarios), produciendo simetría radial perfecta.
+
+---
+
+### 🔹 Hito 35: Reinvención Exuberante de la Rosa Polar y Cierre Analítico
+- **El Reto Pedagógico**: El estado final de la Rosa Polar resultaba visualmente escueto en comparación con el impacto esperado para cianotipia (un único contorno monocromo sin profundidad plástica).
+- **Enriquecimiento Plástico y Rigor Matemático**:
+  1. **Cierre Analítico Exacto ($0.000000\text{ px}$ de error)**: Se sincronizó el período exacto de cierre (según $k$ sea entero par, impar, o racional irreducible $n/d$) y se forzó la inclusión analítica del punto final coincidente con el origen, complementado con `ctx.closePath()`.
+  2. **Progresión Didáctica en 10 Niveles**:
+     - *Paso 1*: Corola primordial pura (la esencia de Grandi, 1 capa reconocible).
+     - *Pasos 2 al 4*: Corolas armónicas entrelazadas con modulación de escala áurea ($\phi$) y desfases angulares.
+     - *Pasos 5 al 10*: Mallas de Maurer hiperbólicas, micro-pétalos concéntricos y modulación de alta frecuencia perimetral, creando un tapiz botánico exuberante.
+
+---
+
+### 🔹 Hito 36: Curvas Espirográficas con Lazos Continuos Cerrados y Empaquetado Versión 1.2
+- **Diagnóstico del Lazo Abierto**:
+  1. En el Paso 1, el algoritmo original truncaba el recorrido al $10\%$ de la longitud del ciclo, dejando extremos sueltos incompatibles con la estética del espirógrafo.
+  2. La discretización angular nunca coincidía exactamente con el extremo superior del ciclo, provocando una brecha geométrica al imprimir.
+- **Solución Definitiva**:
+  1. **Ciclo Completo en Todos los Pasos**: Cada curva recorre su período cerrado íntegro $\theta \in [0, \text{maxTheta}]$, asegurando que el bucle comience y termine en el mismo punto con continuidad tangencial $C^1$.
+  2. **Progresión de 10 Pasos Didácticos**:
+     - *Paso 1*: Curva elemental cerrada (1 pluma de rodadura perfecta).
+     - *Pasos 2 al 4*: Multi-plumas armónicas entrelazadas.
+     - *Pasos 5 al 10*: Rosetón Guilloché concéntrico con resonancia áurea ($0.80^k$) y generación de patrones de muaré para veladuras.
+     - *Aro Exterior de Rodadura*: Inclusión sutil de la corona circular fija como referencia de la máquina espirográfica.
+  3. **Empaquetado e Instalabilidad**:
+     - Manifiesto Web PWA (`manifest.webmanifest`) para instalación directa como aplicación de escritorio nativa en Chrome, Edge y navegadores móviles.
+     - Lanzador directo para Windows (`Iniciar_Taller_Cianotipia.bat`) con inicio a doble clic sin necesidad de servidor local ni conexión a internet.
+     - Distribución oficial empaquetada en [releases/v1.2/](file:///c:/Users/alvar/Documents/Drive/2026-27%20CPI%20PonteCarreira/Taller%20Cianotipia/releases/v1.2/) y archivo comprimido [releases/Taller_Cianotipia_v1.2.zip](file:///c:/Users/alvar/Documents/Drive/2026-27%20CPI%20PonteCarreira/Taller%20Cianotipia/releases/Taller_Cianotipia_v1.2.zip).
+
+---
+
 ## 💡 Claves Pedagógicas para la Formación Docente
 
 El valor de esta experiencia va mucho más allá del código informático. Demuestra un modelo de trabajo que los docentes pueden trasladar tanto a su labor de diseño de materiales como al trabajo directo con los alumnos en el aula:
@@ -868,10 +917,11 @@ El valor de esta experiencia va mucho más allá del código informático. Demue
 
 ---
 
-## 🛠️ Ficha Técnica de la Aplicación Desarrollada (Versión 1.1)
+## 🛠️ Ficha Técnica de la Aplicación Desarrollada (Versión 1.2)
 
 - **Nombre del Proyecto**: Taller de Cianotipia Matemática — CPI Ponte Carreira.
-- **Versión de Producción para el Aula**: **Versión 1.1 Oficial** (Octubre 2026).
+- **Versión de Producción para el Aula**: **Versión 1.2 Oficial** (Octubre 2026).
+- **Instalabilidad y Soporte**: 100% Offline, Instalable como PWA de escritorio y móvil (`manifest.webmanifest`), con lanzador directo para Windows (`Iniciar_Taller_Cianotipia.bat`) y empaquetado zip autónomo.
 - **Tecnologías**: HTML5, CSS3 Moderno (CSS Variables, Flexbox/Grid, Dark Mode), JavaScript Nativo (ES6+, sin dependencias externas ni frameworks pesados, 100% offline).
 - **Lienzo**: Canvas de alta densidad calibrado para formato ISO A4 vertical (2480 × 3200 px a 300 DPI, proporción $1:\sqrt{2}$).
 - **Categorías y Patrones Implementados (Orden Pedagógico Curricular)**:
