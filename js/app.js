@@ -440,8 +440,8 @@
               ],
               default: "twisted"
             },
-            { id: "roseK", type: "range", label: "Número armónico / Pétalos (k):", min: 2, max: 12, step: 1, default: 5, unit: "" },
-            { id: "roseLayers", type: "range", label: "Capas concéntricas / Corolas:", min: 1, max: 6, step: 1, default: 3, unit: "" },
+            { id: "roseK", type: "range", label: "Número armónico / Pétalos (k):", min: 2, max: 14, step: 1, default: 5, unit: "" },
+            { id: "roseLayers", type: "range", label: "Capas concéntricas / Corolas:", min: 1, max: 10, step: 1, default: 5, unit: "" },
             { id: "roseRotation", type: "range", label: "Torsión / Desfase entre capas:", min: 0, max: 45, step: 1, default: 12, unit: "°" },
             {
               id: "roseStroke",
@@ -2145,9 +2145,9 @@
       }
     } else if (pattern.id === "rose") {
       if (state.currentStep === 1) {
-        dom.stepCounter.textContent = "Paso 1: Corola simple elemental";
+        dom.stepCounter.textContent = "Paso 1: Corola primordial (1 capa armónica)";
       } else {
-        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Armónico nivel " + state.currentStep + ")";
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + state.currentStep + " corolas armónicas entrelazadas)";
       }
     } else if (pattern.id === "wolfram") {
       const rows = [1, 5, 15, 35, 70, 120, 190, 280, 400, 550];
@@ -4157,7 +4157,7 @@
   // --------------------------------------------------------------------------
   function drawPolarRose(ctx, step, k, layers, roseType, roseRotation, roseStroke, roseStyle, inkColor, bgColor) {
     k = parseInt(k, 10) || 5;
-    layers = parseInt(layers, 10) || 3;
+    layers = parseInt(layers, 10) || 5;
     roseType = roseType || "twisted";
     const rotationDeg = (roseRotation !== undefined ? parseFloat(roseRotation) : 12);
     const rotationRad = rotationDeg * Math.PI / 180;
@@ -4173,13 +4173,17 @@
     const negGrays = VELADURA_GRAYS;
     const negGraysInv = VELADURA_GRAYS_INV;
 
-    const baseRadius = 820;
-    const effectiveLayers = (step === 1) ? 1 : Math.max(1, Math.min(layers, Math.ceil((step / 8) * layers)));
-    const effectiveRadius = (step === 1) ? 460 : (460 + (baseRadius - 460) * (step / 8));
+    const baseRadius = 860;
+    // En paso 1: corola primordial elemental. En paso >= 2: floración armónica concéntrica rica
+    const totalMaxLayers = Math.max(layers, 6);
+    const effectiveLayers = (step === 1) ? 1 : Math.max(1, Math.min(12, Math.max(step, Math.ceil((step / 8) * totalMaxLayers))));
+    const effectiveRadius = (step === 1) ? 520 : (520 + (baseRadius - 520) * (step / 8));
 
+    // Dibujar las corolas concéntricas (desde la interior hasta la exterior para superposición armónica)
     for (let l = 1; l <= effectiveLayers; l++) {
       const layerFrac = l / effectiveLayers;
-      const radius = (effectiveRadius / effectiveLayers) * l;
+      // Escala armónica concéntrica: la capa 1 empieza en 28% del radio y la última llega al 100%
+      const radius = (step === 1) ? effectiveRadius : (effectiveRadius * (0.28 + 0.72 * layerFrac));
       const layerPhase = (step === 1) ? 0 : (l - 1) * rotationRad;
 
       // Determinación de color para esta capa
@@ -4205,24 +4209,29 @@
 
       ctx.save();
 
+      // ======================================================================
+      // 1. Rosa de Maurer (Malla Poligonal Estrellada + Contorno Polar Suave)
+      // ======================================================================
       if (roseType === "maurer") {
-        // Rosa de Maurer (Malla estrellada de 360 cuerdas con d = 71°)
-        const d = 71 * Math.PI / 180;
-        const pts = [];
+        // En Maurer, d = 71° u oscilado armónicamente por capa para crear un mandala estrellado
+        const dDeg = (71 + (l - 1) * 36) % 360 || 71;
+        const d = dDeg * Math.PI / 180;
+        const maurerPts = [];
         for (let n = 0; n <= 360; n++) {
           const theta = n * d;
           const r = radius * Math.sin(k * theta);
           const alpha = theta + layerPhase;
-          pts.push({
+          maurerPts.push({
             x: r * Math.cos(alpha),
             y: r * Math.sin(alpha)
           });
         }
 
+        // Trazado de la malla estrellada de cuerdas finas
         ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length; i++) {
-          ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.moveTo(maurerPts[0].x, maurerPts[0].y);
+        for (let i = 1; i < maurerPts.length; i++) {
+          ctx.lineTo(maurerPts[i].x, maurerPts[i].y);
         }
 
         if (style === "gradient") {
@@ -4236,24 +4245,47 @@
           ctx.strokeStyle = layerColor;
         }
 
-        ctx.lineWidth = Math.max(1.0, state.strokeWidth * (strokeEffect === "ribbon" ? 1.4 : 0.9));
+        ctx.lineWidth = Math.max(0.8, state.strokeWidth * (strokeEffect === "ribbon" ? 0.9 : 0.65));
+        ctx.globalAlpha = 0.55;
+        ctx.stroke();
+        ctx.globalAlpha = 1.0;
+
+        // Silueta continua de la rosa polar superpuesta para rematar la figura botánica
+        const contourSamples = 720;
+        ctx.beginPath();
+        for (let i = 0; i <= contourSamples; i++) {
+          const theta = (i / contourSamples) * 2 * Math.PI;
+          const r = radius * Math.sin(k * theta);
+          const alpha = theta + layerPhase;
+          const cx = r * Math.cos(alpha);
+          const cy = r * Math.sin(alpha);
+          if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+        }
+        ctx.lineWidth = Math.max(1.5, state.strokeWidth * 1.2);
         ctx.stroke();
 
+      // ======================================================================
+      // 2. Corola Botánica con Pétalos Rellenos (Acuarela & Veladuras de Dalia)
+      // ======================================================================
       } else if (roseType === "petals_fill") {
-        // Corola con pétalos cerrados y veladuras translúcidas
         const totalSteps = 720;
         const pts = [];
+        // Desfase al tresbolillo en capas pares para que los pétalos se intercalen
+        const interleave = (l % 2 === 0) ? (Math.PI / k) : 0;
+        const currentPhase = layerPhase + interleave;
+
         for (let i = 0; i <= totalSteps; i++) {
           const theta = (i / totalSteps) * 2 * Math.PI;
+          // Pétalos convexos bien definidos
           const r = radius * Math.max(0, Math.cos(k * theta));
-          const alpha = theta + layerPhase;
+          const alpha = theta + currentPhase;
           pts.push({
             x: r * Math.cos(alpha),
             y: r * Math.sin(alpha)
           });
         }
 
-        // Relleno de veladura
+        // Relleno de veladura translúcida
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
         for (let i = 1; i < pts.length; i++) {
@@ -4268,11 +4300,11 @@
           grad.addColorStop(0.75, palette[2]);
           grad.addColorStop(1.00, palette[3]);
           ctx.fillStyle = grad;
-          ctx.globalAlpha = 0.55;
+          ctx.globalAlpha = 0.50;
           ctx.fill();
         } else if (style === "colors") {
           ctx.fillStyle = layerFillColor;
-          ctx.globalAlpha = 0.45;
+          ctx.globalAlpha = 0.42;
           ctx.fill();
         } else if (style === "grayscale") {
           ctx.fillStyle = layerFillColor;
@@ -4283,14 +4315,33 @@
 
         // Borde nítido
         ctx.strokeStyle = (style === "outline" || style === "grayscale") ? (isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor) : layerColor;
-        ctx.lineWidth = Math.max(1.5, state.strokeWidth * 1.1);
+        ctx.lineWidth = Math.max(1.4, state.strokeWidth * 1.1);
         ctx.stroke();
 
+        // Nervadura sutil en el eje de cada pétalo
+        if (style !== "outline") {
+          ctx.beginPath();
+          const pCount = (k % 2 === 0 ? 2 * k : k);
+          for (let p = 0; p < pCount; p++) {
+            const pAngle = (p * 2 * Math.PI / pCount) + currentPhase;
+            ctx.moveTo(0, 0);
+            ctx.lineTo(radius * 0.88 * Math.cos(pAngle), radius * 0.88 * Math.sin(pAngle));
+          }
+          ctx.strokeStyle = (style === "grayscale") ? (isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor) : layerColor;
+          ctx.lineWidth = Math.max(0.8, state.strokeWidth * 0.6);
+          ctx.globalAlpha = 0.40;
+          ctx.stroke();
+          ctx.globalAlpha = 1.0;
+        }
+
+      // ======================================================================
+      // 3 & 4. Rosa Espiral Orgánica (Twisted) & Rosa Armónica Clásica (Rhodonea)
+      // ======================================================================
       } else {
-        // "twisted" (Rosa Espiral Orgánica con Torsión Áurea) o "rhodonea" (Clásica)
         const isTwisted = (roseType === "twisted");
-        const maxTheta = (k % 2 === 0 ? 2 : 1) * Math.PI;
-        const numSamples = 2000; // Aumentado de 1000 para mayor suavidad especialmente con k alto
+        // Recorrer 2π garantiza periodicidad y cierre exacto en todas las frecuencias
+        const maxTheta = 2 * Math.PI;
+        const numSamples = 2000;
         const dTheta = maxTheta / numSamples;
         const rawPts = [];
 
@@ -4299,11 +4350,12 @@
           let r, alpha;
 
           if (isTwisted) {
-            // Modulación armónica áurea con torsión no-lineal
-            r = radius * (Math.cos(k * theta) + 0.22 * Math.sin(2 * k * theta));
-            alpha = theta + layerPhase + 0.35 * (r / radius);
+            // Modulación armónica áurea con subarmónico de lóbulo
+            r = radius * (Math.cos(k * theta) + 0.22 * Math.cos(2 * k * theta));
+            // Torsión angular periódica cerrada: sin(k*theta) se anula en 0 y 2*PI exactamente
+            alpha = theta + layerPhase + 0.32 * Math.sin(k * theta) * (0.4 + 0.6 * layerFrac);
           } else {
-            // Rhodonea clásica
+            // Rhodonea clásica de Grandi
             r = radius * Math.cos(k * theta);
             alpha = theta + layerPhase;
           }
@@ -4314,7 +4366,18 @@
           });
         }
 
-        // Calcular tangentes y normales para efectos cinta
+        // En Rhodonea: dibujar aros concéntricos góticos de contención en la capa exterior
+        if (!isTwisted && (l === effectiveLayers || (l === Math.floor(effectiveLayers / 2) && effectiveLayers >= 4))) {
+          ctx.beginPath();
+          ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+          ctx.strokeStyle = (style === "outline" || style === "grayscale") ? (isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor) : layerColor;
+          ctx.lineWidth = Math.max(1.0, state.strokeWidth * 0.7);
+          ctx.globalAlpha = 0.45;
+          ctx.stroke();
+          ctx.globalAlpha = 1.0;
+        }
+
+        // Calcular vectores normales y tangentes para los efectos caligráficos
         const pts = [];
         for (let i = 0; i < rawPts.length; i++) {
           const prev = rawPts[Math.max(0, i - 1)];
@@ -4334,8 +4397,8 @@
           });
         }
 
+        // Efecto Cinta caligráfica rellena suavizada con Bézier
         if (strokeEffect === "ribbon") {
-          // Cinta caligráfica rellena — curvas Bézier suavizadas (método del punto medio)
           const computeRoseW = (pt) => {
             const ad = pt.tangAngle - Math.PI / 4;
             return Math.max(1.2, state.strokeWidth * (0.8 + 2.5 * Math.pow(Math.sin(ad), 2)));
@@ -4375,8 +4438,8 @@
           }
           ctx.fill();
 
+        // Banda doble tridimensional suavizada con Bézier
         } else if (strokeEffect === "double_ribbon") {
-          // Banda doble tridimensional — bordes Bézier suavizados
           const ribbonW = Math.max(3.0, state.strokeWidth * 2.2);
 
           ctx.beginPath();
@@ -4424,9 +4487,8 @@
           ctx.lineTo(pts[pts.length - 1].x - pts[pts.length - 1].nx * ribbonW, pts[pts.length - 1].y - pts[pts.length - 1].ny * ribbonW);
           ctx.stroke();
 
-
+        // Trazo uniforme continuo de precisión suavizado
         } else {
-          // Trazo uniforme continuo de precisión
           ctx.strokeStyle = (style === "gradient") ? palette[(l - 1) % palette.length] : layerColor;
           ctx.lineWidth = Math.max(1.5, state.strokeWidth * 1.2);
 
@@ -4448,6 +4510,61 @@
           ctx.stroke();
         }
       }
+
+      ctx.restore();
+    }
+
+    // ========================================================================
+    // 5. Cáliz y Núcleo Central Botánico (Pistilo Ornamental Sagrado)
+    // ========================================================================
+    if (step >= 1) {
+      ctx.save();
+      const centerR = Math.max(22, Math.min(55, 26 + effectiveLayers * 3));
+      const centerColor = (style === "colors" || style === "gradient") ? palette[0] : (isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor);
+
+      // Anillo concéntrico central
+      ctx.beginPath();
+      ctx.arc(0, 0, centerR, 0, 2 * Math.PI);
+      ctx.strokeStyle = centerColor;
+      ctx.lineWidth = Math.max(1.2, state.strokeWidth * 0.9);
+      if (style !== "outline") {
+        ctx.fillStyle = (style === "grayscale") 
+          ? (state.viewMode === "cyanotype" ? (isInv ? "rgba(255,255,255,0.30)" : "rgba(13,49,83,0.30)") : (isInv ? "#71717a" : "#a1a1aa"))
+          : centerColor;
+        ctx.globalAlpha = 0.25;
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
+      }
+      ctx.stroke();
+
+      // Pequeños estambres / pistilos radiados según la simetría de la rosa
+      const numStamens = (k % 2 === 0) ? (k * 2) : k;
+      const stamenLen = centerR * 0.82;
+      const dotR = Math.max(1.4, state.strokeWidth * 0.65);
+
+      for (let s = 0; s < numStamens; s++) {
+        const sAngle = (s * 2 * Math.PI / numStamens);
+        const sx = stamenLen * Math.cos(sAngle);
+        const sy = stamenLen * Math.sin(sAngle);
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(sx, sy);
+        ctx.strokeStyle = centerColor;
+        ctx.lineWidth = Math.max(0.8, state.strokeWidth * 0.55);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(sx, sy, dotR, 0, 2 * Math.PI);
+        ctx.fillStyle = centerColor;
+        ctx.fill();
+      }
+
+      // Punto central puro
+      ctx.beginPath();
+      ctx.arc(0, 0, dotR * 1.4, 0, 2 * Math.PI);
+      ctx.fillStyle = centerColor;
+      ctx.fill();
 
       ctx.restore();
     }
