@@ -57,10 +57,11 @@ El objetivo de esta crónica es servir de **material formativo para cursos de pr
 - **La Exigencia Fotoquímica de la Versión 1.1**:
   - Para que el negativo en acetato no manche el papel químico con textos de evaluación, la hoja se presenta **100% limpia por defecto**.
   - Diálogo de impresión contextual (`Solo patrón limpio` vs. `Con encabezado y pie escolar`).
-- **La Perfección Matemática de la Versión 1.2**:
+- **La Perfección Matemática y la Música en la Versión 1.2**:
   - Eliminación de aristas secantes mediante **curvas Bézier continuas** y muestreo $\Delta\theta$ adaptativo.
   - **Cierre analítico exacto ($0\text{ px}$ de holgura)** en rosas polares y espirógrafos.
   - Exuberancia en Rosas Polares (10 corolas armónicas) y rosetones Guilloché concéntricos con corona de rodadura.
+  - **Categoría 6 de Cimática (Patrones del Sonido)**: Placas de Chladni con física de arena estocástica, cuencos tibetanos con raíces de Bessel y armonógrafo de intervalos pitagóricos (18 patrones interactivos).
   - **Distribución 100% autónoma**: Manifiesto PWA instalable y lanzador Windows directo a doble clic.
 
 ### 📽️ Bloque 6: Decálogo y Lecciones para la Formación del Profesorado (7 min)
@@ -86,10 +87,11 @@ El objetivo de esta crónica es servir de **material formativo para cursos de pr
 | **VII. Consolidación de la v1.0** | **Hitos 30 – 31** | Punto de control de software, accesibilidad de aula y optimización arquitectónica. | Release oficial v1.0, atajos de teclado didácticos (`←`/`→`, `Espacio`, `R`, `I`, `V`), exportación PNG 300 DPI y arquitectura DRY. |
 | **VIII. Génesis y Versión 1.1** | **Hitos 32 – 33** | Evitar sobrecarga cognitiva en el alumno y eliminar textos parásitos en el acetato fotoquímico. | **Paso 0 universal (hoja virgen)** + **Paso 1 primordial**; **Lámina limpia por defecto (`clean-sheet`)**, modal de impresión y publicación oficial de la **Versión 1.1**. |
 | **IX. Armonía y Versión 1.2** | **Hitos 34 – 36** | Suavidad analítica en curvas continuas, cierre topológico exacto ($0\text{ px}$ de error) y exuberancia geométrica en rosas polares y espirógrafos. | **Interpolación cuadrática Bézier**, $\Delta\theta$ adaptativo, **Rosa Polar multicapa (10 corolas)**, **Lazos cerrados en espirógrafo**, rosetones Guilloché, instalador PWA y distribución oficial de la **Versión 1.2**. |
+| **X. Cimática y Música** | **Hito 37** | Conectar artes plásticas y matemáticas con la física acústica y la teoría musical en el aula de ESO. | **Categoría 6: Cimática**: Placa de Chladni 2D (partículas estocásticas y líneas nodales por *Marching Squares*), Resonancia Circular de Bessel (cuenco tibetano y ondas de Faraday) y Armonógrafo Musical (intervalos pitagóricos y acordes). 18 patrones en total. |
 
 ---
 
-## 🗺️ Mapa de Evolución del Proyecto (9 Fases)
+## 🗺️ Mapa de Evolución del Proyecto (10 Fases)
 
 \`\`\`
 [Fase 1: Concepción Didáctica]
@@ -118,6 +120,9 @@ El objetivo de esta crónica es servir de **material formativo para cursos de pr
         │
 [Fase 9: Armonía Matemática y Versión 1.2 Oficial]
   └── Suavizado Bézier + Δθ adaptativo + Rosa Polar de 10 corolas + Cierre espirográfico continuo + PWA (v1.2)
+        │
+[Fase 10: Cimática y Física Acústica]
+  └── Placa de Chladni (partículas & marching squares) + Cuencos de Bessel + Armonógrafo de Pitágoras
 \`\`\`
 
 ---
@@ -889,6 +894,30 @@ Al probar la preparación de negativos sobre acetato transparente para la insola
 
 ---
 
+## 🎶 Fase 10: Cimática, Física Acústica y Música (Patrones del Sonido)
+
+### 🔹 Hito 37: Integración de la Categoría 6 de Cimática (Chladni, Bessel y Armonógrafo)
+- **Fundamentación Científico-Artística**:
+  - La **cimática** (*cymatics*, Hans Jenny, 1967; Ernst Chladni, 1787) estudia la visualización del sonido mediante ondas estacionarias en placas metálicas y membranas elásticas.
+  - **La analogía fotoquímica perfecta**: En los experimentos con arena sobre placas en vibración, las zonas inmóviles (**líneas nodales**) acumulan el grano, mientras que los antinodos expulsan la materia. En el negativo de cianotipia, esto se traduce de forma natural en zonas transparentes (que darán Azul de Prusia intenso) y líneas de arena blanca donde se preserva el papel virgen.
+- **Los 3 Patrones Implementados (Total de 18 algoritmos en la aplicación)**:
+  1. **Placa de Chladni (Ondas Estacionarias 2D)**:
+     - Ecuación de Chladni bidimensional en placa cuadrada con marco metálico, remaches y transductor central:
+       $$w(x, y) = a \cos\left(\frac{n\pi x}{L}\right) \cos\left(\frac{m\pi y}{L}\right) - b \cos\left(\frac{m\pi x}{L}\right) \cos\left(\frac{n\pi x}{L}\right) = 0$$
+     - Renderizado dual: **partículas estocásticas de arena** (hasta 105.000 granos que descienden hacia los nodos mediante pasos de gradiente de Newton-Raphson), **líneas nodales vectoriales nítidas** mediante algoritmo de *Marching Squares*, y **campo continuo de ondas** con veladuras en escala Zinc.
+     - Presets acústicos: *Cuerda de Violín*, *Cruz Armónica*, *Rombo Clásico*, *Encaje Hiperbólico*, *Rosetón Gótico* y *Campana Catedralicia*.
+  2. **Resonancia Circular & Cuenco Tibetano**:
+     - Ondas acústicas polares gobernadas por la ecuación de Helmholtz y **funciones de Bessel de primer orden $J_m$**:
+       $$w(r, \theta) = J_m\left(k_{m,n} \frac{r}{R}\right) \cos(m\theta + \phi) = 0$$
+     - Cálculo exacto de raíces de Bessel para generar anillos concéntricos nodales y radios diametrales, complementados con modulación perimetral de ondas de Faraday en gotas de agua.
+     - Presets: *Cuenco Tibetano Meditativo*, *Timbal de Orquesta*, *Gota de Faraday*, *Mandala Sónico Solar* y *Copa de Cristal*.
+  3. **Armonógrafo Musical (Intervalos de Pitágoras)**:
+     - Osciladores armónicos acoplados con amortiguamiento exponencial que recrean el aparato de péndulos del siglo XIX:
+       $$x(t) = A_1 \sin(2\pi f_x t + p_1) e^{-d t}, \quad y(t) = A_3 \sin(2\pi f_y t + p_2) e^{-d t}$$
+     - Afinaciones pitagóricas directas: *Quinta Justa (3:2)*, *Octava (2:1)*, *Cuarta Justa (4:3)*, *Tercera Mayor (5:4)*, *Acorde Mayor Tríada Do-Mi-Sol (4:5:6)*, *Unísono (1:1)* y *Segunda Mayor (9:8)*, con trazo caligráfico de cinta y suavizado continuo Bézier.
+
+---
+
 ## 💡 Claves Pedagógicas para la Formación Docente
 
 El valor de esta experiencia va mucho más allá del código informático. Demuestra un modelo de trabajo que los docentes pueden trasladar tanto a su labor de diseño de materiales como al trabajo directo con los alumnos en el aula:
@@ -945,6 +974,10 @@ El valor de esta experiencia va mucho más allá del código informático. Demue
      - Planta L-System de Lindenmayer (gramática formal de reescritura de cadenas).
   5. 👾 **5. Autómatas Celulares**:
      - Autómata 1D de Stephen Wolfram (Reglas 30 de caracoles marinos, 90 de Sierpinski, 110 Turing-completa, 182, 150; mallas de nácar de *Conus textile* y celosía hexagonal).
+  6. 🎵 **6. Cimática y Música (Patrones del Sonido)**:
+     - Placa de Chladni (ondas 2D con simulación de arena estocástica de 105k partículas y líneas nodales por Marching Squares).
+     - Resonancia Circular & Cuenco Tibetano (mandalas acústicos basados en raíces de Bessel $J_m$ y modulación perimetral de Faraday).
+     - Armonógrafo Musical (osciladores armónicos acoplados afinados en intervalos pitagóricos y acordes tríada mayores).
 - **Secuencia Didáctica de Génesis Cognitiva**:
   - **Paso 0 Universal**: Hoja en blanco didáctica (génesis desde el vacío).
   - **Paso 1 Universal**: Célula primordial o iniciador geométrico puro.

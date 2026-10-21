@@ -1008,6 +1008,195 @@
           ]
         }
       }
+    },
+
+    cymatics: {
+      name: "Cimática y Música (Patrones del Sonido)",
+      patterns: {
+        chladni: {
+          id: "chladni",
+          name: "Placa de Chladni (Ondas Estacionarias 2D)",
+          isBase: true,
+          description: "Figuras acústicas descubiertas por Ernst Chladni (1787). Al frotar una placa con un arco de violín, las ondas mecánicas interfieren formando nodos inmóviles donde se acumula la arena, dibujando complejas geometrías simétricas según los armónicos n y m.",
+          formula: "w(x, y) = a \\cos\\left(\\frac{n \\pi x}{L}\\right) \\cos\\left(\\frac{m \\pi y}{L}\\right) - b \\cos\\left(\\frac{m \\pi x}{L}\\right) \\cos\\left(\\frac{n \\pi y}{L}\\right) = 0",
+          minStep: 0,
+          defaultStep: 0,
+          maxSteps: 10,
+          controls: [
+            {
+              id: "chladniPreset",
+              type: "select",
+              label: "Preset acústico / Sonido:",
+              options: [
+                { value: "free", label: "Ajuste libre personalizado" },
+                { value: "violin", label: "1. Cuerda de Violín (n=3, m=5)" },
+                { value: "cross", label: "2. Cruz Armónica Fundamental (n=1, m=2)" },
+                { value: "diamond", label: "3. Rombo Clásico de Chladni (n=2, m=3)" },
+                { value: "hyperbolic", label: "4. Encaje Hiperbólico (n=4, m=6)" },
+                { value: "gothic", label: "5. Rosetón Gótico de Alta Frecuencia (n=5, m=7)" },
+                { value: "bell", label: "6. Campana Catedralicia (n=6, m=8)" }
+              ],
+              default: "violin"
+            },
+            { id: "chladniN", type: "range", label: "Modo armónico horizontal (n):", min: 1, max: 10, step: 1, default: 3, unit: "" },
+            { id: "chladniM", type: "range", label: "Modo armónico vertical (m):", min: 1, max: 10, step: 1, default: 5, unit: "" },
+            { id: "chladniCoupling", type: "range", label: "Factor de acoplamiento (a/b):", min: 0.1, max: 2.0, step: 0.05, default: 1.0, unit: "" },
+            {
+              id: "chladniStyle",
+              type: "select",
+              label: "Acabado gráfico acústico:",
+              options: [
+                { value: "sand", label: "1. Arena Chladni (Partículas estocásticas)" },
+                { value: "vector", label: "2. Líneas nodales vectoriales nítidas (Bézier)" },
+                { value: "waves", label: "3. Campo de ondas continuas (Veladuras Zinc)" },
+                { value: "colors", label: "4. Vista en Colores Vivos (Energía multicolor)" },
+                { value: "grayscale", label: "5. Escala de grises (Veladuras para cianotipia)" },
+                { value: "outline", label: "6. Solo bordes / aristas B/N" }
+              ],
+              default: "sand"
+            },
+            {
+              id: "chladniPalette",
+              type: "palette-picker",
+              label: "Paleta cromática acústica:",
+              defaultPalette: "ocean",
+              defaultColors: ["#0d3153", "#0284c7", "#06b6d4", "#38bdf8"],
+              options: [
+                { value: "ocean", label: "Cianotipia & Océano (Azul Prusia, Celeste, Cian, Cielo)" },
+                { value: "rainbow", label: "Arcoíris Matemático (Vivos: Azul, Verde, Ámbar, Rojo)" },
+                { value: "warm", label: "Tierra & Botánica (Terracota, Ocre, Oliva, Granate)" },
+                { value: "neon", label: "Neón Pop (Rosa Neón, Cian Eléctrico, Violeta, Lima)" },
+                { value: "pastel", label: "Nórdico Pastel (Lavanda, Menta, Rosa, Vainilla)" },
+                { value: "custom", label: "Personalizada (Elegir colores a tu gusto)" }
+              ]
+            }
+          ]
+        },
+        bessel: {
+          id: "bessel",
+          name: "Resonancia Circular & Cuenco Tibetano",
+          isBase: false,
+          description: "Ondas estacionarias polares en placas circulares, cuencos tibetanos y parches de tambor. Se rigen por la ecuación de onda en coordenadas polares mediante funciones de Bessel J_m. Los nodos forman fascinantes mandalas acústicos compuestos por círculos concéntricos y radios diagonales.",
+          formula: "w(r, \\theta) = J_m\\left(k_{m,n} \\frac{r}{R}\\right) \\cos(m \\theta + \\phi) = 0",
+          minStep: 0,
+          defaultStep: 0,
+          maxSteps: 10,
+          controls: [
+            {
+              id: "besselPreset",
+              type: "select",
+              label: "Preset resonador / Membrana:",
+              options: [
+                { value: "free", label: "Ajuste libre personalizado" },
+                { value: "tibetan", label: "1. Cuenco Tibetano Meditativo (m=4, n=2)" },
+                { value: "drum", label: "2. Timbal de Orquesta (m=1, n=3)" },
+                { value: "water_drop", label: "3. Gota de Faraday en Agua (m=6, n=3)" },
+                { value: "mandala", label: "4. Mandala Sónico Solar (m=8, n=4)" },
+                { value: "crystal", label: "5. Copa de Cristal Frotada (m=5, n=1)" }
+              ],
+              default: "tibetan"
+            },
+            { id: "besselM", type: "range", label: "Diámetros nodales / Rayos (m):", min: 0, max: 12, step: 1, default: 4, unit: "" },
+            { id: "besselN", type: "range", label: "Círculos concéntricos nodales (n):", min: 1, max: 8, step: 1, default: 2, unit: "" },
+            { id: "besselRim", type: "range", label: "Ondulación perimetral (Faraday):", min: 0, max: 100, step: 5, default: 25, unit: " %" },
+            {
+              id: "besselStyle",
+              type: "select",
+              label: "Acabado gráfico acústico:",
+              options: [
+                { value: "vector", label: "1. Mandalas vectoriales limpios (Bézier)" },
+                { value: "sand", label: "2. Arena Chladni circular (Partículas)" },
+                { value: "waves", label: "3. Campo de ondas concéntricas (Veladuras Zinc)" },
+                { value: "colors", label: "4. Vista en Colores Vivos (Mosaico acústico)" },
+                { value: "grayscale", label: "5. Escala de grises (Veladuras para cianotipia)" },
+                { value: "outline", label: "6. Solo bordes / aristas B/N" }
+              ],
+              default: "vector"
+            },
+            {
+              id: "besselPalette",
+              type: "palette-picker",
+              label: "Paleta cromática acústica:",
+              defaultPalette: "ocean",
+              defaultColors: ["#0d3153", "#0284c7", "#06b6d4", "#38bdf8"],
+              options: [
+                { value: "ocean", label: "Cianotipia & Océano (Azul Prusia, Celeste, Cian, Cielo)" },
+                { value: "rainbow", label: "Arcoíris Matemático (Vivos: Azul, Verde, Ámbar, Rojo)" },
+                { value: "warm", label: "Tierra & Botánica (Terracota, Ocre, Oliva, Granate)" },
+                { value: "neon", label: "Neón Pop (Rosa Neón, Cian Eléctrico, Violeta, Lima)" },
+                { value: "pastel", label: "Nórdico Pastel (Lavanda, Menta, Rosa, Vainilla)" },
+                { value: "custom", label: "Personalizada (Elegir colores a tu gusto)" }
+              ]
+            }
+          ]
+        },
+        harmonograph: {
+          id: "harmonograph",
+          name: "Armonógrafo Musical (Intervalos de Pitágoras)",
+          isBase: false,
+          description: "Aparato mecánico del siglo XIX que traduce la armonía y los intervalos musicales en arte visual mediante péndulos acoplados con amortiguamiento. Al afinar los péndulos en razones de números enteros simples (3:2, 2:1, 4:3, 5:4) se dibujan curvas envolventes de infinita delicadeza.",
+          formula: "x(t) = \\sum_{i=1}^2 A_i \\sin(2\\pi f_i t + p_i) e^{-d t}, \\quad y(t) = \\sum_{j=3}^4 A_j \\sin(2\\pi f_j t + p_j) e^{-d t}",
+          minStep: 0,
+          defaultStep: 0,
+          maxSteps: 10,
+          controls: [
+            {
+              id: "harmoInterval",
+              type: "select",
+              label: "Intervalo musical / Afinación:",
+              options: [
+                { value: "fifth", label: "1. Quinta Justa Do-Sol (3:2) — Pitágoras" },
+                { value: "octave", label: "2. Octava Do-Do (2:1) — Doble frecuencia" },
+                { value: "fourth", label: "3. Cuarta Justa Do-Fa (4:3)" },
+                { value: "major_third", label: "4. Tercera Mayor Do-Mi (5:4)" },
+                { value: "major_chord", label: "5. Acorde Mayor Triada Do-Mi-Sol (4:5:6)" },
+                { value: "unison", label: "6. Unísono / Desfase elíptico (1:1)" },
+                { value: "pythagorean_scale", label: "7. Escala Pentatónica Compleja (9:8)" }
+              ],
+              default: "fifth"
+            },
+            { id: "harmoDamping", type: "range", label: "Amortiguamiento del péndulo:", min: 0, max: 30, step: 1, default: 12, unit: " %" },
+            { id: "harmoPhase", type: "range", label: "Desfase inicial entre campanas:", min: 0, max: 180, step: 5, default: 45, unit: "°" },
+            {
+              id: "harmoStroke",
+              type: "select",
+              label: "Efecto de trazo caligráfico:",
+              options: [
+                { value: "ribbon", label: "Efecto Cinta caligráfica (Grosor variable según vector tangente)" },
+                { value: "uniform", label: "Línea fina uniforme de precisión" }
+              ],
+              default: "ribbon"
+            },
+            {
+              id: "harmoStyle",
+              type: "select",
+              label: "Acabado gráfico:",
+              options: [
+                { value: "colors", label: "1. Vista en Colores Vivos (Plumas armónicas)" },
+                { value: "gradient", label: "2. Degradado continuo a lo largo del tiempo" },
+                { value: "grayscale", label: "3. Escala de grises (Veladuras para cianotipia)" },
+                { value: "outline", label: "4. Solo bordes / aristas B/N" }
+              ],
+              default: "colors"
+            },
+            {
+              id: "harmoPalette",
+              type: "palette-picker",
+              label: "Paleta cromática armónica:",
+              defaultPalette: "ocean",
+              defaultColors: ["#0d3153", "#0284c7", "#06b6d4", "#38bdf8"],
+              options: [
+                { value: "ocean", label: "Cianotipia & Océano (Azul Prusia, Celeste, Cian, Cielo)" },
+                { value: "rainbow", label: "Arcoíris Matemático (Vivos: Azul, Verde, Ámbar, Rojo)" },
+                { value: "warm", label: "Tierra & Botánica (Terracota, Ocre, Oliva, Granate)" },
+                { value: "neon", label: "Neón Pop (Rosa Neón, Cian Eléctrico, Violeta, Lima)" },
+                { value: "pastel", label: "Nórdico Pastel (Lavanda, Menta, Rosa, Vainilla)" },
+                { value: "custom", label: "Personalizada (Elegir colores a tu gusto)" }
+              ]
+            }
+          ]
+        }
+      }
     }
   };
 
@@ -1266,6 +1455,16 @@
           const val = parseFloat(e.target.value);
           state.patternParams[ctrl.id] = val;
           valSpan.textContent = val + (ctrl.unit || '');
+          if (ctrl.id === "chladniN" || ctrl.id === "chladniM" || ctrl.id === "chladniCoupling") {
+            const pSel = dom.dynamicControls.querySelector("#chladniPreset");
+            if (pSel) pSel.value = "free";
+            state.patternParams.chladniPreset = "free";
+          }
+          if (ctrl.id === "besselM" || ctrl.id === "besselN" || ctrl.id === "besselRim") {
+            const pSel = dom.dynamicControls.querySelector("#besselPreset");
+            if (pSel) pSel.value = "free";
+            state.patternParams.besselPreset = "free";
+          }
           render();
         });
       } else if (ctrl.type === "select") {
@@ -1277,6 +1476,48 @@
         const select = item.querySelector("select");
         select.addEventListener("change", (e) => {
           state.patternParams[ctrl.id] = e.target.value;
+          if (ctrl.id === "chladniPreset" && e.target.value !== "free") {
+            const CHLADNI_PRESETS = {
+              violin: { n: 3, m: 5, coupling: 1.0 },
+              cross: { n: 1, m: 2, coupling: 1.0 },
+              diamond: { n: 2, m: 3, coupling: 1.2 },
+              hyperbolic: { n: 4, m: 6, coupling: 0.8 },
+              gothic: { n: 5, m: 7, coupling: 1.0 },
+              bell: { n: 6, m: 8, coupling: 1.4 }
+            };
+            const p = CHLADNI_PRESETS[e.target.value];
+            if (p) {
+              state.patternParams.chladniN = p.n;
+              state.patternParams.chladniM = p.m;
+              state.patternParams.chladniCoupling = p.coupling;
+              const inpN = dom.dynamicControls.querySelector("#chladniN");
+              const inpM = dom.dynamicControls.querySelector("#chladniM");
+              const inpC = dom.dynamicControls.querySelector("#chladniCoupling");
+              if (inpN) { inpN.value = p.n; const v = inpN.parentElement.querySelector(".val-tag"); if (v) v.textContent = p.n; }
+              if (inpM) { inpM.value = p.m; const v = inpM.parentElement.querySelector(".val-tag"); if (v) v.textContent = p.m; }
+              if (inpC) { inpC.value = p.coupling; const v = inpC.parentElement.querySelector(".val-tag"); if (v) v.textContent = p.coupling.toFixed(2); }
+            }
+          } else if (ctrl.id === "besselPreset" && e.target.value !== "free") {
+            const BESSEL_PRESETS = {
+              tibetan: { m: 4, n: 2, rim: 25 },
+              drum: { m: 1, n: 3, rim: 0 },
+              water_drop: { m: 6, n: 3, rim: 40 },
+              mandala: { m: 8, n: 4, rim: 20 },
+              crystal: { m: 5, n: 1, rim: 15 }
+            };
+            const p = BESSEL_PRESETS[e.target.value];
+            if (p) {
+              state.patternParams.besselM = p.m;
+              state.patternParams.besselN = p.n;
+              state.patternParams.besselRim = p.rim;
+              const inpM = dom.dynamicControls.querySelector("#besselM");
+              const inpN = dom.dynamicControls.querySelector("#besselN");
+              const inpR = dom.dynamicControls.querySelector("#besselRim");
+              if (inpM) { inpM.value = p.m; const v = inpM.parentElement.querySelector(".val-tag"); if (v) v.textContent = p.m; }
+              if (inpN) { inpN.value = p.n; const v = inpN.parentElement.querySelector(".val-tag"); if (v) v.textContent = p.n; }
+              if (inpR) { inpR.value = p.rim; const v = inpR.parentElement.querySelector(".val-tag"); if (v) v.textContent = p.rim + " %"; }
+            }
+          }
           if (ctrl.id.endsWith("Style") || ctrl.id.endsWith("Fill")) {
             const paletteItems = dom.dynamicControls.querySelectorAll("[id^='controlItem_'][id$='Palette']");
             paletteItems.forEach(pItem => {
@@ -2159,6 +2400,30 @@
       } else {
         dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + rows[idx] + " generaciones)";
       }
+    } else if (pattern.id === "chladni") {
+      if (state.currentStep === 1) {
+        dom.stepCounter.textContent = "Paso 1: Tono fundamental (Primer modo acústico)";
+      } else if (state.currentStep <= 4) {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + (state.currentStep * 8) + "k partículas en resonancia)";
+      } else {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Filigrana de Chladni nivel " + (state.currentStep - 4) + ")";
+      }
+    } else if (pattern.id === "bessel") {
+      if (state.currentStep === 1) {
+        dom.stepCounter.textContent = "Paso 1: Frecuencia fundamental del cuenco";
+      } else if (state.currentStep <= 4) {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + state.currentStep + " círculos concéntricos nodales)";
+      } else {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Mandala acústico de sobretonos nivel " + (state.currentStep - 4) + ")";
+      }
+    } else if (pattern.id === "harmonograph") {
+      if (state.currentStep === 1) {
+        dom.stepCounter.textContent = "Paso 1: Ciclo primordial del intervalo armónico";
+      } else if (state.currentStep <= 4) {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + state.currentStep + " órbitas de resonancia)";
+      } else {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Filigrana poliarmónica envolvente nivel " + (state.currentStep - 4) + ")";
+      }
     } else {
       dom.stepCounter.textContent = "Paso " + state.currentStep;
     }
@@ -2303,6 +2568,15 @@
         case "penrose_p2":
           drawPenroseP2Tessellation(targetCtx, state.currentStep, state.patternParams.p2Style, inkColor, bgColor);
           break;
+        case "chladni":
+          drawChladniPlate(targetCtx, state.currentStep, state.patternParams.chladniN, state.patternParams.chladniM, state.patternParams.chladniCoupling, state.patternParams.chladniStyle, inkColor, bgColor);
+          break;
+        case "bessel":
+          drawBesselResonance(targetCtx, state.currentStep, state.patternParams.besselM, state.patternParams.besselN, state.patternParams.besselRim, state.patternParams.besselStyle, inkColor, bgColor);
+          break;
+        case "harmonograph":
+          drawHarmonograph(targetCtx, state.currentStep, state.patternParams.harmoInterval, state.patternParams.harmoDamping, state.patternParams.harmoPhase, state.patternParams.harmoStroke, state.patternParams.harmoStyle, inkColor, bgColor);
+          break;
         default:
           break;
       }
@@ -2326,6 +2600,9 @@
         case "semiregular": return { w: 1800, h: 1800 };
         case "penrose": return { w: 1800, h: 1800 };
         case "penrose_p2": return { w: 1800, h: 1800 };
+        case "chladni": return { w: 1750, h: 1750 };
+        case "bessel": return { w: 1750, h: 1750 };
+        case "harmonograph": return { w: 1750, h: 1750 };
         default: return { w: 1600, h: 1600 };
       }
     }
@@ -6270,6 +6547,626 @@
 
     const lFinal = baseL * Math.pow(f, iters);
     renderP2Tiles(Array.from(tiledict.values()), lFinal);
+  }
+
+
+  // ==========================================================================
+  // CATEGORÍA 6: CIMÁTICA Y MÚSICA (PATRONES DEL SONIDO)
+  // ==========================================================================
+
+  // Funciones auxiliares para Bessel J_m y cálculo de raíces nodales
+  function besselJ(m, x) {
+    if (x === 0) return (m === 0) ? 1 : 0;
+    let sum = 0;
+    let term = Math.pow(x / 2, m);
+    for (let i = 2; i <= m; i++) term /= i;
+    sum += term;
+    for (let k = 1; k < 20; k++) {
+      term *= -1 * (x * x / 4) / (k * (m + k));
+      sum += term;
+      if (Math.abs(term) < 1e-11) break;
+    }
+    return sum;
+  }
+
+  function findBesselRoots(m, numRoots = 4) {
+    const roots = [];
+    let prev = besselJ(m, 0.02);
+    for (let x = 0.05; x < 45 && roots.length < numRoots; x += 0.05) {
+      const curr = besselJ(m, x);
+      if ((prev > 0 && curr < 0) || (prev < 0 && curr > 0)) {
+        const root = x - 0.05 + 0.05 * (-prev) / (curr - prev);
+        roots.push(root);
+      }
+      prev = curr;
+    }
+    return roots;
+  }
+
+  // --------------------------------------------------------------------------
+  // Algoritmo 6.1: Placa de Chladni (Ondas Estacionarias 2D)
+  // --------------------------------------------------------------------------
+  function drawChladniPlate(ctx, step, n_param, m_param, coupling_param, style_param, inkColor, bgColor) {
+    if (step === 0) return;
+
+    const n = Math.max(1, parseInt(n_param || "3", 10));
+    const m = Math.max(1, parseInt(m_param || "5", 10));
+    const coupling = Math.max(0.1, parseFloat(coupling_param !== undefined ? coupling_param : "1.0"));
+    const style = style_param || "sand";
+
+    const isNegative = (state.viewMode === "negative");
+    const isCyano = (state.viewMode === "cyanotype");
+    const isInv = state.invert;
+
+    const palKey = state.patternParams.chladniPalette || "ocean";
+    const palette = (state.patternParams.chladniPaletteColors && state.patternParams.chladniPaletteColors.length)
+      ? state.patternParams.chladniPaletteColors
+      : (HAT_PALETTES[palKey] ? HAT_PALETTES[palKey].colors : HAT_PALETTES.ocean.colors);
+
+    ctx.save();
+
+    const L = 1650;
+    const halfL = L / 2;
+
+    // 1. Marco metálico exterior de la placa de Chladni
+    ctx.lineWidth = Math.max(1.5, state.strokeWidth * 1.0);
+    ctx.strokeStyle = (style === "outline" || style === "grayscale")
+      ? (isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor)
+      : palette[0];
+    ctx.strokeRect(-halfL, -halfL, L, L);
+
+    // Borde interno sutil
+    ctx.lineWidth = Math.max(0.8, state.strokeWidth * 0.45);
+    ctx.globalAlpha = 0.35;
+    ctx.strokeRect(-halfL + 18, -halfL + 18, L - 36, L - 36);
+    ctx.globalAlpha = 1.0;
+
+    // Postes / tornillos de sujeción en las cuatro esquinas
+    const cornerR = 14;
+    const cornerDist = halfL - 26;
+    const corners = [
+      [-cornerDist, -cornerDist],
+      [cornerDist, -cornerDist],
+      [cornerDist, cornerDist],
+      [-cornerDist, cornerDist]
+    ];
+    corners.forEach(([cx, cy]) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, cornerR, 0, 2 * Math.PI);
+      ctx.fillStyle = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx, cy, cornerR * 0.5, 0, 2 * Math.PI);
+      ctx.fillStyle = isNegative ? (isInv ? "#000000" : "#ffffff") : (isCyano ? "#0d3153" : "#ffffff");
+      ctx.fill();
+    });
+
+    // Nodo central de fijación / transductor mecánico
+    ctx.beginPath();
+    ctx.arc(0, 0, 16, 0, 2 * Math.PI);
+    ctx.fillStyle = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, 0, 7, 0, 2 * Math.PI);
+    ctx.fillStyle = isNegative ? (isInv ? "#000000" : "#ffffff") : (isCyano ? "#0d3153" : "#ffffff");
+    ctx.fill();
+
+    function evalW(x, y) {
+      const nx = n * Math.PI * x / L;
+      const my = m * Math.PI * y / L;
+      const mx = m * Math.PI * x / L;
+      const ny = n * Math.PI * y / L;
+      return coupling * Math.cos(nx) * Math.cos(my) - Math.cos(mx) * Math.cos(ny);
+    }
+
+    function evalGrad(x, y) {
+      const nx = n * Math.PI * x / L;
+      const my = m * Math.PI * y / L;
+      const mx = m * Math.PI * x / L;
+      const ny = n * Math.PI * y / L;
+      const dwdx = -coupling * (n * Math.PI / L) * Math.sin(nx) * Math.cos(my) + (m * Math.PI / L) * Math.sin(mx) * Math.cos(ny);
+      const dwdy = -coupling * (m * Math.PI / L) * Math.cos(nx) * Math.sin(my) + (n * Math.PI / L) * Math.cos(nx) * Math.sin(ny);
+      return { dwdx, dwdy };
+    }
+
+    if (style === "sand") {
+      // Modo Arena Chladni: Partículas estocásticas fotoquímicas
+      const particleCounts = [4000, 8000, 14000, 22000, 32000, 44000, 58000, 72000, 88000, 105000];
+      const nParticles = particleCounts[Math.min(Math.max(1, step) - 1, particleCounts.length - 1)];
+      const rng = createLCG(1337 + n * 101 + m * 37);
+
+      const sandColor = (isNegative)
+        ? (isInv ? "#ffffff" : "#000000")
+        : (isCyano ? "#dcf4ff" : palette[1 % palette.length]);
+      ctx.fillStyle = sandColor;
+
+      const grainSize = Math.max(1.8, state.strokeWidth * 0.7);
+
+      for (let i = 0; i < nParticles; i++) {
+        let px = (rng() - 0.5) * (L - 40);
+        let py = (rng() - 0.5) * (L - 40);
+
+        // Descenso de Newton hacia la línea nodal w = 0
+        for (let s = 0; s < 2; s++) {
+          const val = evalW(px, py);
+          const grad = evalGrad(px, py);
+          const gsq = grad.dwdx * grad.dwdx + grad.dwdy * grad.dwdy + 1e-6;
+          px -= (val / gsq) * grad.dwdx;
+          py -= (val / gsq) * grad.dwdy;
+        }
+
+        // Jitter gaussiano de acumulación granular
+        const jx = (rng() + rng() - 1) * 7.0;
+        const jy = (rng() + rng() - 1) * 7.0;
+        px += jx;
+        py += jy;
+
+        if (Math.abs(px) < halfL - 22 && Math.abs(py) < halfL - 22) {
+          ctx.fillRect(px - grainSize / 2, py - grainSize / 2, grainSize, grainSize);
+        }
+      }
+    } else if (style === "waves") {
+      // Modo Campo de Ondas Continuas: Sombreado de amplitud con escala Zinc
+      const res = 110;
+      const cellSize = (L - 44) / res;
+      const startX = -halfL + 22;
+      const startY = -halfL + 22;
+
+      for (let j = 0; j < res; j++) {
+        const cy = startY + (j + 0.5) * cellSize;
+        for (let i = 0; i < res; i++) {
+          const cx = startX + (i + 0.5) * cellSize;
+          const w = evalW(cx, cy);
+          const amp = Math.min(1.0, Math.abs(w) / (1 + coupling));
+          const alpha = Math.pow(amp, 1.2) * 0.85;
+
+          if (alpha > 0.05) {
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = isNegative
+              ? (isInv ? "#ffffff" : "#000000")
+              : (isCyano ? "#0284c7" : palette[(i + j) % palette.length]);
+            ctx.fillRect(startX + i * cellSize, startY + j * cellSize, cellSize + 0.5, cellSize + 0.5);
+          }
+        }
+      }
+      ctx.globalAlpha = 1.0;
+    } else {
+      // Modo Vectorial / Líneas Nodales nítidas (Marching Squares con curvas Bézier)
+      const res = 150;
+      const cellStep = (L - 44) / res;
+      const startCoord = -halfL + 22;
+
+      const grid = new Float32Array((res + 1) * (res + 1));
+      for (let j = 0; j <= res; j++) {
+        const y = startCoord + j * cellStep;
+        for (let i = 0; i <= res; i++) {
+          const x = startCoord + i * cellStep;
+          grid[j * (res + 1) + i] = evalW(x, y);
+        }
+      }
+
+      const interp = (x1, y1, v1, x2, y2, v2, iso) => {
+        const denom = (v2 - v1);
+        const t = Math.abs(denom) < 1e-7 ? 0.5 : (iso - v1) / denom;
+        return { x: x1 + t * (x2 - x1), y: y1 + t * (y2 - y1) };
+      };
+
+      const isoclines = [0];
+      if (step >= 5) isoclines.push(0.35, -0.35);
+      if (step >= 8) isoclines.push(0.70, -0.70);
+
+      isoclines.forEach((iso, isoIdx) => {
+        ctx.beginPath();
+        ctx.lineWidth = (iso === 0)
+          ? Math.max(1.8, state.strokeWidth * 1.3)
+          : Math.max(0.9, state.strokeWidth * 0.55);
+
+        if (style === "colors") {
+          ctx.strokeStyle = palette[isoIdx % palette.length];
+        } else if (style === "grayscale") {
+          const gList = isInv ? VELADURA_GRAYS_INV : VELADURA_GRAYS;
+          ctx.strokeStyle = gList[Math.min(isoIdx, gList.length - 1)];
+        } else {
+          ctx.strokeStyle = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+        }
+
+        for (let j = 0; j < res; j++) {
+          const y0 = startCoord + j * cellStep;
+          const y1 = y0 + cellStep;
+          for (let i = 0; i < res; i++) {
+            const x0 = startCoord + i * cellStep;
+            const x1 = x0 + cellStep;
+
+            const v00 = grid[j * (res + 1) + i];
+            const v10 = grid[j * (res + 1) + (i + 1)];
+            const v11 = grid[(j + 1) * (res + 1) + (i + 1)];
+            const v01 = grid[(j + 1) * (res + 1) + i];
+
+            let cellCase = 0;
+            if (v00 > iso) cellCase |= 1;
+            if (v10 > iso) cellCase |= 2;
+            if (v11 > iso) cellCase |= 4;
+            if (v01 > iso) cellCase |= 8;
+
+            if (cellCase === 0 || cellCase === 15) continue;
+
+            const e0 = () => interp(x0, y0, v00, x1, y0, v10, iso);
+            const e1 = () => interp(x1, y0, v10, x1, y1, v11, iso);
+            const e2 = () => interp(x0, y1, v01, x1, y1, v11, iso);
+            const e3 = () => interp(x0, y0, v00, x0, y1, v01, iso);
+
+            let segs = [];
+            switch (cellCase) {
+              case 1: case 14: segs.push([e3(), e0()]); break;
+              case 2: case 13: segs.push([e0(), e1()]); break;
+              case 3: case 12: segs.push([e3(), e1()]); break;
+              case 4: case 11: segs.push([e1(), e2()]); break;
+              case 5: segs.push([e3(), e2()], [e0(), e1()]); break;
+              case 6: case 9: segs.push([e0(), e2()]); break;
+              case 7: case 8: segs.push([e3(), e2()]); break;
+              case 10: segs.push([e3(), e0()], [e1(), e2()]); break;
+            }
+
+            segs.forEach(([pA, pB]) => {
+              ctx.moveTo(pA.x, pA.y);
+              ctx.lineTo(pB.x, pB.y);
+            });
+          }
+        }
+        ctx.stroke();
+      });
+    }
+
+    ctx.restore();
+  }
+
+  // --------------------------------------------------------------------------
+  // Algoritmo 6.2: Resonancia Circular & Cuenco Tibetano (Funciones de Bessel)
+  // --------------------------------------------------------------------------
+  function drawBesselResonance(ctx, step, m_param, n_param, rim_param, style_param, inkColor, bgColor) {
+    if (step === 0) return;
+
+    const m = Math.max(0, parseInt(m_param !== undefined ? m_param : "4", 10));
+    const n = Math.max(1, parseInt(n_param || "3", 10));
+    const rimPerturb = Math.max(0, parseInt(rim_param !== undefined ? rim_param : "20", 10)) / 100;
+    const style = style_param || "vector";
+
+    const isNegative = (state.viewMode === "negative");
+    const isCyano = (state.viewMode === "cyanotype");
+    const isInv = state.invert;
+
+    const palKey = state.patternParams.besselPalette || "ocean";
+    const palette = (state.patternParams.besselPaletteColors && state.patternParams.besselPaletteColors.length)
+      ? state.patternParams.besselPaletteColors
+      : (HAT_PALETTES[palKey] ? HAT_PALETTES[palKey].colors : HAT_PALETTES.ocean.colors);
+
+    ctx.save();
+
+    const maxR = 800;
+
+    // Raíces de Bessel para los anillos nodales
+    const roots = findBesselRoots(m, n);
+    const maxRoot = (roots.length > 0) ? roots[roots.length - 1] : 10;
+    const nodalRadii = roots.map(rt => maxR * (rt / maxRoot));
+
+    // Aro exterior del cuenco / resonador
+    ctx.lineWidth = Math.max(2.0, state.strokeWidth * 1.4);
+    ctx.strokeStyle = (style === "outline" || style === "grayscale")
+      ? (isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor)
+      : palette[0];
+
+    ctx.beginPath();
+    if (rimPerturb === 0) {
+      ctx.arc(0, 0, maxR, 0, 2 * Math.PI);
+    } else {
+      const steps = 360;
+      for (let i = 0; i <= steps; i++) {
+        const th = (i / steps) * 2 * Math.PI;
+        const rad = maxR * (1 + rimPerturb * 0.08 * Math.cos(m * th));
+        const px = rad * Math.cos(th);
+        const py = rad * Math.sin(th);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+    }
+    ctx.stroke();
+
+    // Borde externo concéntrico decorativo
+    ctx.lineWidth = Math.max(0.8, state.strokeWidth * 0.45);
+    ctx.globalAlpha = 0.35;
+    ctx.beginPath();
+    ctx.arc(0, 0, maxR + 18, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.globalAlpha = 1.0;
+
+    // Centro del cuenco
+    ctx.beginPath();
+    ctx.arc(0, 0, 12, 0, 2 * Math.PI);
+    ctx.fillStyle = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, 0, 5, 0, 2 * Math.PI);
+    ctx.fillStyle = isNegative ? (isInv ? "#000000" : "#ffffff") : (isCyano ? "#0d3153" : "#ffffff");
+    ctx.fill();
+
+    const rayAngles = [];
+    if (m > 0) {
+      for (let k = 0; k < 2 * m; k++) {
+        rayAngles.push((Math.PI * (2 * k + 1)) / (2 * m));
+      }
+    }
+
+    if (style === "sand") {
+      const particleCounts = [4000, 8000, 14000, 22000, 32000, 44000, 58000, 72000, 88000, 105000];
+      const nParticles = particleCounts[Math.min(Math.max(1, step) - 1, particleCounts.length - 1)];
+      const rng = createLCG(2024 + m * 53 + n * 29);
+
+      const sandColor = (isNegative)
+        ? (isInv ? "#ffffff" : "#000000")
+        : (isCyano ? "#dcf4ff" : palette[1 % palette.length]);
+      ctx.fillStyle = sandColor;
+      const grainSize = Math.max(1.8, state.strokeWidth * 0.7);
+
+      for (let i = 0; i < nParticles; i++) {
+        let px, py;
+        if (rayAngles.length > 0 && rng() < 0.40) {
+          const angBase = rayAngles[Math.floor(rng() * rayAngles.length)];
+          const rVal = rng() * maxR;
+          const jTh = (rng() + rng() - 1) * (0.05 / (m || 1));
+          const finalTh = angBase + jTh;
+          const jR = (rng() - 0.5) * 4;
+          px = (rVal + jR) * Math.cos(finalTh);
+          py = (rVal + jR) * Math.sin(finalTh);
+        } else {
+          const ringBase = nodalRadii.length > 0 ? nodalRadii[Math.floor(rng() * nodalRadii.length)] : maxR * 0.5;
+          const ang = rng() * 2 * Math.PI;
+          const rimMod = (rimPerturb > 0) ? (1 + rimPerturb * 0.08 * Math.cos(m * ang)) : 1.0;
+          const targetR = ringBase * rimMod;
+          const jR = (rng() + rng() - 1) * 6.5;
+          px = (targetR + jR) * Math.cos(ang);
+          py = (targetR + jR) * Math.sin(ang);
+        }
+
+        if (Math.hypot(px, py) <= maxR) {
+          ctx.fillRect(px - grainSize / 2, py - grainSize / 2, grainSize, grainSize);
+        }
+      }
+    } else if (style === "waves") {
+      const rings = 70;
+      const angSteps = 72;
+      for (let rIdx = 1; rIdx <= rings; rIdx++) {
+        const rVal = (rIdx / rings) * maxR;
+        const rootX = (rVal / maxR) * maxRoot;
+        const besselVal = besselJ(m, rootX);
+
+        for (let aIdx = 0; aIdx < angSteps; aIdx++) {
+          const th = (aIdx / angSteps) * 2 * Math.PI;
+          const angVal = Math.cos(m * th);
+          const amp = Math.abs(besselVal * angVal);
+          const alpha = Math.min(0.85, Math.pow(amp, 1.1));
+
+          if (alpha > 0.06) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = isNegative
+              ? (isInv ? "#ffffff" : "#000000")
+              : (isCyano ? "#0284c7" : palette[aIdx % palette.length]);
+
+            const thNext = ((aIdx + 1) / angSteps) * 2 * Math.PI;
+            const rNext = ((rIdx + 1) / rings) * maxR;
+
+            ctx.beginPath();
+            ctx.arc(0, 0, rNext, th, thNext);
+            ctx.arc(0, 0, rVal, thNext, th, true);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+    } else {
+      // Vectorial / Nodal Lines (Líneas Bézier continuas)
+      nodalRadii.forEach((rNodal, idx) => {
+        ctx.beginPath();
+        ctx.lineWidth = Math.max(1.5, state.strokeWidth * (1.2 - idx * 0.1));
+
+        if (style === "colors") {
+          ctx.strokeStyle = palette[idx % palette.length];
+        } else if (style === "grayscale") {
+          const gList = isInv ? VELADURA_GRAYS_INV : VELADURA_GRAYS;
+          ctx.strokeStyle = gList[Math.min(idx, gList.length - 1)];
+        } else {
+          ctx.strokeStyle = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+        }
+
+        if (rimPerturb === 0) {
+          ctx.arc(0, 0, rNodal, 0, 2 * Math.PI);
+        } else {
+          const nPts = 180;
+          for (let i = 0; i <= nPts; i++) {
+            const th = (i / nPts) * 2 * Math.PI;
+            const rad = rNodal * (1 + rimPerturb * 0.08 * Math.cos(m * th));
+            const px = rad * Math.cos(th);
+            const py = rad * Math.sin(th);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        }
+        ctx.stroke();
+      });
+
+      rayAngles.forEach((th, idx) => {
+        ctx.beginPath();
+        ctx.lineWidth = Math.max(1.3, state.strokeWidth * 1.0);
+        if (style === "colors") {
+          ctx.strokeStyle = palette[(idx + nodalRadii.length) % palette.length];
+        } else if (style === "grayscale") {
+          const gList = isInv ? VELADURA_GRAYS_INV : VELADURA_GRAYS;
+          ctx.strokeStyle = gList[Math.min(idx, gList.length - 1)];
+        } else {
+          ctx.strokeStyle = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+        }
+
+        ctx.moveTo(0, 0);
+        const rimMod = (rimPerturb > 0) ? (1 + rimPerturb * 0.08 * Math.cos(m * th)) : 1.0;
+        const endR = maxR * rimMod;
+        ctx.lineTo(endR * Math.cos(th), endR * Math.sin(th));
+        ctx.stroke();
+      });
+    }
+
+    ctx.restore();
+  }
+
+  // --------------------------------------------------------------------------
+  // Algoritmo 6.3: Armonógrafo Musical (Intervalos y Acordes de Pitágoras)
+  // --------------------------------------------------------------------------
+  function drawHarmonograph(ctx, step, interval_param, damping_param, phase_param, stroke_param, style_param, inkColor, bgColor) {
+    if (step === 0) return;
+
+    const interval = interval_param || "fifth";
+    const dampingVal = Math.max(0, parseInt(damping_param !== undefined ? damping_param : "12", 10));
+    const phaseDeg = parseInt(phase_param !== undefined ? phase_param : "45", 10);
+    const strokeEffect = stroke_param || "ribbon";
+    const style = style_param || "colors";
+
+    const isNegative = (state.viewMode === "negative");
+    const isCyano = (state.viewMode === "cyanotype");
+    const isInv = state.invert;
+
+    const palKey = state.patternParams.harmoPalette || "ocean";
+    const palette = (state.patternParams.harmoPaletteColors && state.patternParams.harmoPaletteColors.length)
+      ? state.patternParams.harmoPaletteColors
+      : (HAT_PALETTES[palKey] ? HAT_PALETTES[palKey].colors : HAT_PALETTES.ocean.colors);
+
+    ctx.save();
+
+    let fx1 = 3, fy1 = 2, fx2 = 0, fy2 = 0;
+    switch (interval) {
+      case "octave": fx1 = 2; fy1 = 1; break;
+      case "fifth": fx1 = 3; fy1 = 2; break;
+      case "fourth": fx1 = 4; fy1 = 3; break;
+      case "major_third": fx1 = 5; fy1 = 4; break;
+      case "major_chord": fx1 = 5; fy1 = 4; fx2 = 6; fy2 = 3; break;
+      case "unison": fx1 = 1; fy1 = 1; break;
+      case "pythagorean_scale": fx1 = 9; fy1 = 8; break;
+      default: fx1 = 3; fy1 = 2; break;
+    }
+
+    const d = 0.00008 * dampingVal;
+    const p1 = (phaseDeg * Math.PI) / 180;
+    const p2 = Math.PI / 2;
+
+    const A1 = 780;
+    const A2 = (fx2 > 0) ? 220 : 0;
+    const A3 = 780;
+    const A4 = (fy2 > 0) ? 220 : 0;
+
+    const baseT = 25;
+    const maxT = (step === 1) ? baseT : (baseT + (step - 1) * 32);
+    const dt = 0.015;
+
+    const pts = [];
+    for (let t = 0; t <= maxT; t += dt) {
+      const env = Math.exp(-d * t);
+      const x = (A1 * Math.sin(2 * Math.PI * (fx1 / 10) * t + p1) + A2 * Math.sin(2 * Math.PI * (fx2 / 10) * t)) * env;
+      const y = (A3 * Math.sin(2 * Math.PI * (fy1 / 10) * t + p2) + A4 * Math.sin(2 * Math.PI * (fy2 / 10) * t)) * env;
+
+      const dx = 2 * Math.PI * (fx1 / 10) * A1 * Math.cos(2 * Math.PI * (fx1 / 10) * t + p1) * env;
+      const dy = 2 * Math.PI * (fy1 / 10) * A3 * Math.cos(2 * Math.PI * (fy1 / 10) * t + p2) * env;
+      const speed = Math.hypot(dx, dy) || 1;
+      const nx = -dy / speed;
+      const ny = dx / speed;
+      const tangAngle = Math.atan2(dy, dx);
+
+      pts.push({ x, y, nx, ny, tangAngle, frac: t / maxT });
+    }
+
+    if (pts.length >= 2) {
+      if (strokeEffect === "ribbon") {
+        const computeW = (pt) => {
+          const ad = pt.tangAngle - Math.PI / 4;
+          return Math.max(1.2, state.strokeWidth * (0.8 + 2.2 * Math.pow(Math.sin(ad), 2)));
+        };
+
+        const segCount = pts.length - 1;
+        const numBands = 8;
+        const bandSize = Math.floor(segCount / numBands);
+
+        for (let b = 0; b < numBands; b++) {
+          const start = b * bandSize;
+          const end = (b === numBands - 1) ? segCount : (b + 1) * bandSize;
+          if (start >= end) continue;
+
+          let segColor;
+          if (style === "colors" || style === "gradient") {
+            segColor = palette[b % palette.length];
+          } else if (style === "grayscale") {
+            const gList = isInv ? VELADURA_GRAYS_INV : VELADURA_GRAYS;
+            segColor = gList[b % gList.length];
+          } else {
+            segColor = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+          }
+
+          ctx.fillStyle = segColor;
+          ctx.strokeStyle = segColor;
+          ctx.lineWidth = Math.max(0.6, state.strokeWidth * 0.25);
+
+          ctx.beginPath();
+          const p0 = pts[start];
+          const w0 = computeW(p0);
+          ctx.moveTo(p0.x + p0.nx * w0, p0.y + p0.ny * w0);
+
+          for (let i = start; i < end; i++) {
+            const ptA = pts[i];
+            const ptB = pts[i + 1];
+            const wB = computeW(ptB);
+            const nx1 = ptA.x + ptA.nx * computeW(ptA);
+            const ny1 = ptA.y + ptA.ny * computeW(ptA);
+            const nx2 = ptB.x + ptB.nx * wB;
+            const ny2 = ptB.y + ptB.ny * wB;
+            ctx.quadraticCurveTo(nx1, ny1, (nx1 + nx2) / 2, (ny1 + ny2) / 2);
+          }
+          const pEnd = pts[end];
+          const wEnd = computeW(pEnd);
+          ctx.lineTo(pEnd.x + pEnd.nx * wEnd, pEnd.y + pEnd.ny * wEnd);
+          ctx.lineTo(pEnd.x - pEnd.nx * wEnd, pEnd.y - pEnd.ny * wEnd);
+
+          for (let i = end - 1; i >= start; i--) {
+            const ptA = pts[i + 1];
+            const ptB = pts[i];
+            const wB = computeW(ptB);
+            const nx1 = ptA.x - ptA.nx * computeW(ptA);
+            const ny1 = ptA.y - ptA.ny * computeW(ptA);
+            const nx2 = ptB.x - ptB.nx * wB;
+            const ny2 = ptB.y - ptB.ny * wB;
+            ctx.quadraticCurveTo(nx1, ny1, (nx1 + nx2) / 2, (ny1 + ny2) / 2);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      } else {
+        ctx.strokeStyle = (style === "colors" || style === "gradient")
+          ? palette[0]
+          : (isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor);
+        ctx.lineWidth = Math.max(1.4, state.strokeWidth * 1.1);
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const mx = (pts[i].x + pts[i + 1].x) / 2;
+          const my = (pts[i].y + pts[i + 1].y) / 2;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+        }
+        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
   }
 
   // Iniciar al cargar el DOM

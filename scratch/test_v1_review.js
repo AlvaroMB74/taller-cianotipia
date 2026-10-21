@@ -228,7 +228,9 @@ for (const [catKey, cat] of Object.entries(PATTERN_CATALOG)) {
 }
 
 if (failures === 0) {
-  console.log("✓ Todos los 15 patrones verificados con éxito: reinicio a 0 o 1, sliders min/max, centrado, zoom y render sin errores.");
+  let totalCount = 0;
+  for (const cat of Object.values(PATTERN_CATALOG)) totalCount += Object.keys(cat.patterns).length;
+  console.log("✓ Todos los " + totalCount + " patrones verificados con éxito: reinicio a 0 o 1, sliders min/max, centrado, zoom y render sin errores.");
 } else {
   console.error("Fueron detectados " + failures + " fallos.");
   process.exit(1);

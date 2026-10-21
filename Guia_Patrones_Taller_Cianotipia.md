@@ -21,7 +21,7 @@ La cianotipia es un proceso fotográfico por contacto sensible a la luz ultravio
 
 ---
 
-## 2. Las 5 Categorías Matemáticas
+## 2. Las 6 Categorías Matemáticas
 
 ---
 
@@ -189,7 +189,29 @@ Popularizado por Stephen Wolfram en los años 80, demuestra que reglas locales e
 
 ---
 
-### 2.6. Movimientos en el Plano y Composición Artística
+### Categoría 6: Cimática y Música (Patrones del Sonido)
+*Conceptos clave de ESO: Ondas mecánicas y acústicas, interferencia constructiva y destructiva, nodos y antinodos, funciones armónicas, funciones de Bessel en coordenadas polares, intervalos de consonancia pitagórica y amortiguamiento por fricción.*
+
+#### **Patrón Base: Placa de Chladni (Ondas Estacionarias 2D)**
+Ernst Chladni (1787), padre de la acústica moderna, demostró que el sonido tiene forma física. Al frotar con un arco de violín una placa metálica espolvoreada con arena fina, las partículas saltan de las zonas en vibración (antinodos) y se depositan pacíficamente en las líneas que permanecen inmóviles (**líneas nodales**).
+
+##### La analogía perfecta con la cianotipia:
+* **Líneas nodales de arena**: Bloquean la luz solar UV en el acetato fotográfico $\rightarrow$ Dejan líneas blancas puras en el papel de acuarela.
+* **Antinodos en vibración libre**: La arena sale despedida, dejando la superficie transparente $\rightarrow$ La luz solar pasa libremente, generando el característico **Azul de Prusia profundo**.
+
+##### Opciones en la aplicación:
+1. **Arena Chladni (Partículas estocásticas)**: Simulación de hasta 105.000 granos que convergen a las líneas nodales mediante optimización de gradiente, produciendo una textura orgánica de grano fotográfico.
+2. **Líneas nodales vectoriales nítidas**: Extracción continua mediante el algoritmo de *Marching Squares* para negativos láser de altísima definición.
+3. **Campo de ondas con veladuras**: Gradaciones en escala Zinc proporcionales a la energía de vibración acústica.
+4. **Presets sonoros**: *Cuerda de Violín*, *Cruz Armónica*, *Rombo de Chladni*, *Encaje Hiperbólico*, *Rosetón Gótico* y *Campana Catedralicia*.
+
+#### **Patrones Complementarios de la Categoría 6:**
+* **Resonancia Circular & Cuenco Tibetano**: Ondas estacionarias en membranas circulares y cuencos tibetanos regidas por **funciones de Bessel de primer orden $J_m$**. Genera mandalas acústicos con anillos concéntricos y radios diametrales, complementados con rizos perimetrales de ondas de Faraday en gotas de agua.
+* **Armonógrafo Musical (Intervalos de Pitágoras)**: Aparato del siglo XIX que traduce los intervalos musicales puros (Quinta justa 3:2, Octava 2:1, Cuarta justa 4:3, Tercera mayor 5:4 y Tríadas de acordes mayores) en filigranas caligráficas continuas mediante péndulos acoplados con amortiguamiento exponencial.
+
+---
+
+### 2.7. Movimientos en el Plano y Composición Artística
 *Conceptos clave de ESO: Vectores de traslación, giros o rotaciones con centro, simetría axial y radial, teselaciones y grupos de friso.*
 
 La aplicación permite multiplicar y componer cualquier patrón matemático en el plano según 4 disposiciones fundamentales del currículo de geometría:
@@ -219,12 +241,13 @@ La aplicación permite multiplicar y componer cualquier patrón matemático en e
 
 Para que la experiencia en el aula sea fluida con los alumnos, la aplicación:
 1. **Funciona en cualquier navegador** (sin instalaciones complejas ni cuentas de usuario, compatible 100% con Linux escolar abriendo directamente `index.html`).
-2. **Integra selector para las 5 categorías**:
-   - Pestaña 1: Copo de Koch (y complementarios).
-   - Pestaña 2: Helecho de Barnsley (y árboles).
-   - Pestaña 3: Espirógrafo polar (con controles intuitivos de radios y lápiz).
-   - Pestaña 4: Autómatas celulares (selector de reglas 90, 30, etc.).
-   - Pestaña 5: Teselaciones del Plano (Monotile 'El Sombrero' 2023, Regulares, Semirregulares y Penrose).
+2. **Integra selector para las 6 categorías**:
+   - Pestaña 1: Teselaciones del Plano (Monotile 'El Sombrero' 2023, Regulares, Semirregulares y Penrose).
+   - Pestaña 2: Espirógrafo & Polares (Trocoides, Girasol y Rosa Polar).
+   - Pestaña 3: Fractales Geométricos (Copo de Koch, Sierpinski y Dragón).
+   - Pestaña 4: Patrones de Ramificación (Helecho de Barnsley, Árbol y L-Systems).
+   - Pestaña 5: Autómatas celulares (Stephen Wolfram, concha Conus textile).
+   - Pestaña 6: Cimática & Música (Placa de Chladni, Cuencos de Bessel y Armonógrafo).
 3. **Modo Didáctico de Construcción**: Un control deslizante ("Paso 1, Paso 2, Paso 3...") para ver cómo crece la figura desde el origen.
 4. **Herramientas de negativo fotográfico**:
    - Invertir colores (Negro sobre transparente / Transparente sobre fondo negro).
