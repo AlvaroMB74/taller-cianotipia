@@ -2410,11 +2410,15 @@
       }
     } else if (pattern.id === "bessel") {
       if (state.currentStep === 1) {
-        dom.stepCounter.textContent = "Paso 1: Frecuencia fundamental del cuenco";
-      } else if (state.currentStep <= 4) {
-        dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + state.currentStep + " círculos concéntricos nodales)";
+        dom.stepCounter.textContent = "Paso 1: Tono fundamental del cuenco (1 anillo central)";
+      } else if (state.currentStep === 2) {
+        dom.stepCounter.textContent = "Paso 2: Modo dipolar (2 anillos y 1 eje nodal)";
+      } else if (state.currentStep === 3) {
+        dom.stepCounter.textContent = "Paso 3: Emergencia de rayos nodales radiales";
+      } else if (state.currentStep === 4) {
+        dom.stepCounter.textContent = "Paso 4: Modo resonante completo (Configuración base)";
       } else {
-        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Mandala acústico de sobretonos nivel " + (state.currentStep - 4) + ")";
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Mandala de sobretonos nivel " + (state.currentStep - 4) + ")";
       }
     } else if (pattern.id === "harmonograph") {
       if (state.currentStep === 1) {
@@ -6820,15 +6824,15 @@
     ctx.restore();
   }
 
-  // --------------------------------------------------------------------------
+    // --------------------------------------------------------------------------
   // Algoritmo 6.2: Resonancia Circular & Cuenco Tibetano (Funciones de Bessel)
   // --------------------------------------------------------------------------
   function drawBesselResonance(ctx, step, m_param, n_param, rim_param, style_param, inkColor, bgColor) {
     if (step === 0) return;
 
-    const m = Math.max(0, parseInt(m_param !== undefined ? m_param : "4", 10));
-    const n = Math.max(1, parseInt(n_param || "3", 10));
-    const rimPerturb = Math.max(0, parseInt(rim_param !== undefined ? rim_param : "20", 10)) / 100;
+    const m_target = Math.max(0, parseInt(m_param !== undefined ? m_param : "4", 10));
+    const n_target = Math.max(1, parseInt(n_param || "3", 10));
+    const rimBase = Math.max(0, parseInt(rim_param !== undefined ? rim_param : "20", 10)) / 100;
     const style = style_param || "vector";
 
     const isNegative = (state.viewMode === "negative");
@@ -6844,10 +6848,45 @@
 
     const maxR = 800;
 
-    // Raíces de Bessel para los anillos nodales
-    const roots = findBesselRoots(m, n);
+    // Progresión didáctica paso a paso (1 a 10):
+    // Paso 1: Modo fundamental (1 anillo nodal central puro, 0 rayos)
+    // Paso 2: Modo dipolar (2 anillos nodales, 1 diámetro / 2 rayos)
+    // Pasos 3 y 4: Crecimiento hacia los parámetros fijados por el usuario
+    // Pasos 5 a 10: Resonancia poliarmónica de sobretonos concéntricos y rizos de Faraday
+    let activeN, activeM;
+    if (step === 1) {
+      activeN = 1;
+      activeM = 0;
+    } else if (step === 2) {
+      activeN = Math.min(2, n_target);
+      activeM = Math.min(1, m_target);
+    } else if (step === 3) {
+      activeN = Math.min(Math.max(2, n_target - 1), n_target);
+      activeM = Math.min(Math.max(2, Math.round(m_target * 0.65)), m_target);
+    } else {
+      activeN = n_target;
+      activeM = m_target;
+    }
+
+    const extraOvertones = (step > 4) ? (step - 4) : 0;
+
+    // Modulación perimetral de Faraday creciente con el paso
+    const rimPerturb = rimBase * (0.35 + 0.65 * Math.min(1, step / 4)) * (1 + 0.12 * extraOvertones);
+
+    // Raíces primarias de Bessel para los anillos nodales activos
+    const roots = findBesselRoots(activeM, activeN);
     const maxRoot = (roots.length > 0) ? roots[roots.length - 1] : 10;
-    const nodalRadii = roots.map(rt => maxR * (rt / maxRoot));
+    const primaryRadii = roots.map(rt => maxR * (rt / maxRoot));
+
+    // Anillos armónicos secundarios de sobretonos (Pasos 5 a 10)
+    const secondaryRadii = [];
+    if (extraOvertones > 0) {
+      for (let k = 1; k <= extraOvertones; k++) {
+        const frac = k / (extraOvertones + 1);
+        const rHarmonic = maxR * (0.15 + 0.75 * frac);
+        secondaryRadii.push(rHarmonic);
+      }
+    }
 
     // Aro exterior del cuenco / resonador
     ctx.lineWidth = Math.max(2.0, state.strokeWidth * 1.4);
@@ -6862,7 +6901,7 @@
       const steps = 360;
       for (let i = 0; i <= steps; i++) {
         const th = (i / steps) * 2 * Math.PI;
-        const rad = maxR * (1 + rimPerturb * 0.08 * Math.cos(m * th));
+        const rad = maxR * (1 + rimPerturb * 0.08 * Math.cos((activeM || 1) * th));
         const px = rad * Math.cos(th);
         const py = rad * Math.sin(th);
         if (i === 0) ctx.moveTo(px, py);
@@ -6890,17 +6929,26 @@
     ctx.fillStyle = isNegative ? (isInv ? "#000000" : "#ffffff") : (isCyano ? "#0d3153" : "#ffffff");
     ctx.fill();
 
+    // Rayos nodales radiales primarios
     const rayAngles = [];
-    if (m > 0) {
-      for (let k = 0; k < 2 * m; k++) {
-        rayAngles.push((Math.PI * (2 * k + 1)) / (2 * m));
+    if (activeM > 0) {
+      for (let k = 0; k < 2 * activeM; k++) {
+        rayAngles.push((Math.PI * (2 * k + 1)) / (2 * activeM));
+      }
+    }
+
+    // Rayos secundarios de sobretonos para pasos 7 a 10
+    const secondaryRayAngles = [];
+    if (step >= 7 && activeM > 0) {
+      for (let k = 0; k < 2 * activeM; k++) {
+        secondaryRayAngles.push((Math.PI * k) / activeM);
       }
     }
 
     if (style === "sand") {
-      const particleCounts = [4000, 8000, 14000, 22000, 32000, 44000, 58000, 72000, 88000, 105000];
+      const particleCounts = [4000, 8000, 15000, 25000, 38000, 52000, 68000, 84000, 98000, 115000];
       const nParticles = particleCounts[Math.min(Math.max(1, step) - 1, particleCounts.length - 1)];
-      const rng = createLCG(2024 + m * 53 + n * 29);
+      const rng = createLCG(2024 + activeM * 53 + activeN * 29 + step * 71);
 
       const sandColor = (isNegative)
         ? (isInv ? "#ffffff" : "#000000")
@@ -6908,20 +6956,24 @@
       ctx.fillStyle = sandColor;
       const grainSize = Math.max(1.8, state.strokeWidth * 0.7);
 
+      const allRadii = [...primaryRadii, ...secondaryRadii];
+
       for (let i = 0; i < nParticles; i++) {
         let px, py;
         if (rayAngles.length > 0 && rng() < 0.40) {
-          const angBase = rayAngles[Math.floor(rng() * rayAngles.length)];
+          const useSec = (secondaryRayAngles.length > 0 && rng() < 0.35);
+          const rayList = useSec ? secondaryRayAngles : rayAngles;
+          const angBase = rayList[Math.floor(rng() * rayList.length)];
           const rVal = rng() * maxR;
-          const jTh = (rng() + rng() - 1) * (0.05 / (m || 1));
+          const jTh = (rng() + rng() - 1) * (0.05 / (activeM || 1));
           const finalTh = angBase + jTh;
           const jR = (rng() - 0.5) * 4;
           px = (rVal + jR) * Math.cos(finalTh);
           py = (rVal + jR) * Math.sin(finalTh);
         } else {
-          const ringBase = nodalRadii.length > 0 ? nodalRadii[Math.floor(rng() * nodalRadii.length)] : maxR * 0.5;
+          const ringBase = (allRadii.length > 0) ? allRadii[Math.floor(rng() * allRadii.length)] : maxR * 0.5;
           const ang = rng() * 2 * Math.PI;
-          const rimMod = (rimPerturb > 0) ? (1 + rimPerturb * 0.08 * Math.cos(m * ang)) : 1.0;
+          const rimMod = (rimPerturb > 0) ? (1 + rimPerturb * 0.08 * Math.cos((activeM || 1) * ang)) : 1.0;
           const targetR = ringBase * rimMod;
           const jR = (rng() + rng() - 1) * 6.5;
           px = (targetR + jR) * Math.cos(ang);
@@ -6933,16 +6985,19 @@
         }
       }
     } else if (style === "waves") {
-      const rings = 70;
-      const angSteps = 72;
+      // Campo de ondas concéntricas en expansión desde el centro según el paso
+      const activeOuterR = maxR * (0.35 + 0.65 * (step / 10));
+      const rings = Math.min(80, 20 + step * 6);
+      const angSteps = Math.max(36, activeM * 16);
+
       for (let rIdx = 1; rIdx <= rings; rIdx++) {
-        const rVal = (rIdx / rings) * maxR;
+        const rVal = (rIdx / rings) * activeOuterR;
         const rootX = (rVal / maxR) * maxRoot;
-        const besselVal = besselJ(m, rootX);
+        const besselVal = besselJ(activeM, rootX);
 
         for (let aIdx = 0; aIdx < angSteps; aIdx++) {
           const th = (aIdx / angSteps) * 2 * Math.PI;
-          const angVal = Math.cos(m * th);
+          const angVal = Math.cos((activeM || 1) * th);
           const amp = Math.abs(besselVal * angVal);
           const alpha = Math.min(0.85, Math.pow(amp, 1.1));
 
@@ -6954,7 +7009,7 @@
               : (isCyano ? "#0284c7" : palette[aIdx % palette.length]);
 
             const thNext = ((aIdx + 1) / angSteps) * 2 * Math.PI;
-            const rNext = ((rIdx + 1) / rings) * maxR;
+            const rNext = ((rIdx + 1) / rings) * activeOuterR;
 
             ctx.beginPath();
             ctx.arc(0, 0, rNext, th, thNext);
@@ -6966,10 +7021,11 @@
         }
       }
     } else {
-      // Vectorial / Nodal Lines (Líneas Bézier continuas)
-      nodalRadii.forEach((rNodal, idx) => {
+      // Modo Vectorial / Líneas Nodales nítidas (Bézier continuas)
+      // 1. Anillos nodales primarios
+      primaryRadii.forEach((rNodal, idx) => {
         ctx.beginPath();
-        ctx.lineWidth = Math.max(1.5, state.strokeWidth * (1.2 - idx * 0.1));
+        ctx.lineWidth = Math.max(1.8, state.strokeWidth * (1.3 - idx * 0.08));
 
         if (style === "colors") {
           ctx.strokeStyle = palette[idx % palette.length];
@@ -6986,7 +7042,7 @@
           const nPts = 180;
           for (let i = 0; i <= nPts; i++) {
             const th = (i / nPts) * 2 * Math.PI;
-            const rad = rNodal * (1 + rimPerturb * 0.08 * Math.cos(m * th));
+            const rad = rNodal * (1 + rimPerturb * 0.08 * Math.cos((activeM || 1) * th));
             const px = rad * Math.cos(th);
             const py = rad * Math.sin(th);
             if (i === 0) ctx.moveTo(px, py);
@@ -6997,11 +7053,41 @@
         ctx.stroke();
       });
 
+      // 2. Anillos de sobretonos secundarios (Pasos 5 a 10)
+      secondaryRadii.forEach((rSec, idx) => {
+        ctx.beginPath();
+        ctx.lineWidth = Math.max(0.9, state.strokeWidth * 0.55);
+        ctx.globalAlpha = 0.65;
+
+        if (style === "colors") {
+          ctx.strokeStyle = palette[(idx + primaryRadii.length) % palette.length];
+        } else if (style === "grayscale") {
+          const gList = isInv ? VELADURA_GRAYS_INV : VELADURA_GRAYS;
+          ctx.strokeStyle = gList[(idx + 2) % gList.length];
+        } else {
+          ctx.strokeStyle = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+        }
+
+        const nPts = 180;
+        for (let i = 0; i <= nPts; i++) {
+          const th = (i / nPts) * 2 * Math.PI;
+          const rad = rSec * (1 + rimPerturb * 0.05 * Math.cos((activeM || 1) * th));
+          const px = rad * Math.cos(th);
+          const py = rad * Math.sin(th);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        ctx.globalAlpha = 1.0;
+      });
+
+      // 3. Rayos nodales primarios
       rayAngles.forEach((th, idx) => {
         ctx.beginPath();
-        ctx.lineWidth = Math.max(1.3, state.strokeWidth * 1.0);
+        ctx.lineWidth = Math.max(1.4, state.strokeWidth * 1.0);
         if (style === "colors") {
-          ctx.strokeStyle = palette[(idx + nodalRadii.length) % palette.length];
+          ctx.strokeStyle = palette[(idx + primaryRadii.length) % palette.length];
         } else if (style === "grayscale") {
           const gList = isInv ? VELADURA_GRAYS_INV : VELADURA_GRAYS;
           ctx.strokeStyle = gList[Math.min(idx, gList.length - 1)];
@@ -7010,17 +7096,35 @@
         }
 
         ctx.moveTo(0, 0);
-        const rimMod = (rimPerturb > 0) ? (1 + rimPerturb * 0.08 * Math.cos(m * th)) : 1.0;
+        const rimMod = (rimPerturb > 0) ? (1 + rimPerturb * 0.08 * Math.cos((activeM || 1) * th)) : 1.0;
         const endR = maxR * rimMod;
         ctx.lineTo(endR * Math.cos(th), endR * Math.sin(th));
         ctx.stroke();
+      });
+
+      // 4. Rayos secundarios sutiles de sobretonos (Pasos 7 a 10)
+      secondaryRayAngles.forEach((th, idx) => {
+        ctx.beginPath();
+        ctx.lineWidth = Math.max(0.8, state.strokeWidth * 0.45);
+        ctx.globalAlpha = 0.50;
+        if (style === "colors") {
+          ctx.strokeStyle = palette[(idx + primaryRadii.length + rayAngles.length) % palette.length];
+        } else {
+          ctx.strokeStyle = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+        }
+        ctx.moveTo(0, 0);
+        const rimMod = (rimPerturb > 0) ? (1 + rimPerturb * 0.08 * Math.cos((activeM || 1) * th)) : 1.0;
+        ctx.lineTo(maxR * rimMod * Math.cos(th), maxR * rimMod * Math.sin(th));
+        ctx.stroke();
+        ctx.globalAlpha = 1.0;
       });
     }
 
     ctx.restore();
   }
 
-  // --------------------------------------------------------------------------
+
+// --------------------------------------------------------------------------
   // Algoritmo 6.3: Armonógrafo Musical (Intervalos y Acordes de Pitágoras)
   // --------------------------------------------------------------------------
   function drawHarmonograph(ctx, step, interval_param, damping_param, phase_param, stroke_param, style_param, inkColor, bgColor) {
