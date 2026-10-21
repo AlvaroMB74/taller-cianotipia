@@ -87,7 +87,7 @@ El objetivo de esta crónica es servir de **material formativo para cursos de pr
 | **VII. Consolidación de la v1.0** | **Hitos 30 – 31** | Punto de control de software, accesibilidad de aula y optimización arquitectónica. | Release oficial v1.0, atajos de teclado didácticos (`←`/`→`, `Espacio`, `R`, `I`, `V`), exportación PNG 300 DPI y arquitectura DRY. |
 | **VIII. Génesis y Versión 1.1** | **Hitos 32 – 33** | Evitar sobrecarga cognitiva en el alumno y eliminar textos parásitos en el acetato fotoquímico. | **Paso 0 universal (hoja virgen)** + **Paso 1 primordial**; **Lámina limpia por defecto (`clean-sheet`)**, modal de impresión y publicación oficial de la **Versión 1.1**. |
 | **IX. Armonía y Versión 1.2** | **Hitos 34 – 36** | Suavidad analítica en curvas continuas, cierre topológico exacto ($0\text{ px}$ de error) y exuberancia geométrica en rosas polares y espirógrafos. | **Interpolación cuadrática Bézier**, $\Delta\theta$ adaptativo, **Rosa Polar multicapa (10 corolas)**, **Lazos cerrados en espirógrafo**, rosetones Guilloché, instalador PWA y distribución oficial de la **Versión 1.2**. |
-| **X. Cimática y Música** | **Hito 37** | Conectar artes plásticas y matemáticas con la física acústica y la teoría musical en el aula de ESO. | **Categoría 6: Cimática**: Placa de Chladni 2D (partículas estocásticas y líneas nodales por *Marching Squares*), Resonancia Circular de Bessel (cuenco tibetano y ondas de Faraday) y Armonógrafo Musical (intervalos pitagóricos y acordes). 18 patrones en total. |
+| **X. Cimática y Música** | **Hitos 37 – 39** | Conectar artes plásticas y matemáticas con la física acústica y la teoría musical en el aula de ESO. | **Categoría 6: Cimática**: CymaScope de agua (notas en español, acordes e interferencia psicodélica), Placa de Chladni 2D (115k partículas y sobretonos), Resonancia de Bessel (cuencos tibetanos) y Armonógrafo (intervalos pitagóricos). Síntesis Web Audio API completa con fade out, claroscuro volumétrico y progresión didáctica de pasos sin saltos. 19 patrones en total. |
 
 ---
 
@@ -940,6 +940,20 @@ Al probar la preparación de negativos sobre acetato transparente para la insola
      donde la superposición de armónicos engendra coronas iridiscentes y rosetones psicodélicos donde los colores de las notas puras se funden dinámicamente según la fase acústica.
   5. **Síntesis Acústica Web Audio API en Tiempo Real**: Reproducción sonora simultánea de las frecuencias fundamentales puras (afinación temperada en Hertz) y sobretonos cálidos mientras el alumnado observa la génesis de las ondas con el botón `▶️ Animar`. Al alcanzar el Paso 10, el acorde se sostiene 2 segundos y se desvanece suavemente mediante una rampa exponencial de atenuación (*fade out*).
   6. **Modo CymaScope Azul de Prusia**: Simulación del agua fotográfica original con cáusticas luminosas blancas sobre fondo azul, óptimo para la exposición en cianotipia.
+
+### 🔹 Hito 39: Generalización Sonora, Claroscuro Volumétrico y Progresión Matemática Rigurosa en Toda la Cimática
+- **Motivación Pedagógica**: Tras el éxito del CymaScope, el docente solicitó extender la riqueza plástica (notas de color, claroscuro de crestas/valles) y la experiencia acústica con Web Audio API a los restantes 3 subtipos de cimática (*Chladni*, *Bessel* y *Armonógrafo*), además de auditar a fondo la progresión matemática de pasos para asegurar que ningún patrón "salte directamente al final" sin mostrar su génesis.
+- **Acciones y Desarrollos Realizados**:
+  1. **Síntesis Sonora Específica por Timbre y Física**:
+     - *Placa de Chladni*: Timbre de chapa metálica frotada con arco de violín, empleando oscilador de onda de sierra (`sawtooth`) filtrado con un filtro pasa-bajo de 2º orden en $3.5 f_0$.
+     - *Cuenco Tibetano (Bessel)*: Timbre acampanado mediante onda senoidal pura y sobretono no armónico ($2.76 f_0$), modulado por un oscilador de baja frecuencia (LFO a $2.2\text{ Hz}$) que genera el batimiento acústico característico del frotado ritual.
+     - *Armonógrafo*: Acordes polifónicos puros según la afinación pitagórica exacta del intervalo seleccionado (Unísono, Octava, Quinta justa, Cuarta justa, Tercera mayor o Tríada mayor).
+     - *Control y Desvanecimiento*: Interruptor interactivo de sonido en todos los patrones con sostenido de 2 segundos tras el Paso 10 y *fade out* suave de 2.5 segundos mediante rampa exponencial.
+  2. **Auditoría y Corrección de la Progresión Matemática de Pasos**:
+     - *Armonógrafo*: En versiones preliminares, el paso 1 arrancaba con $T=25\text{ s}$ (unas 15 órbitas superpuestas), lo que daba sensación de figura ya acabada. Se reescribió la física para que el Paso 1 trace exactamente **1 órbita primordial limpia y cerrada** ($T=3.5\text{ s}$), desplegando una progresión cuadrática suave hasta el tapiz armónico completo en $T=329\text{ s}$ (Paso 10).
+     - *Placa de Chladni*: El modo "Ondas" y "Líneas" ahora escala dinámicamente el radio del frente de onda activo $R_{\text{activo}} = 900 \cdot (0.35 + 0.65 \cdot \frac{\text{paso}}{10})$ y hace crecer la densidad de arena de $4.000$ a $115.000$ partículas, incorporando isoclinas armónicas sucesivas en los pasos 4 a 10.
+     - *Resonancia Circular (Bessel)*: El Paso 1 muestra el modo fundamental puro $J_0$ (1 anillo nodal concéntrico y 0 rayos diametrales), el Paso 2 introduce el modo dipolar, los Pasos 3-4 alcanzan los parámetros fijados por el usuario y los Pasos 5 a 10 añaden progresivamente sobretonos concéntricos y perturbaciones de Faraday perimetrales.
+  3. **Claroscuro y Paletas Armónicas**: Integración de sombreado bajo trazo, gradaciones tonales y paletas cromáticas espectrales en Chladni, Bessel y Armonógrafo, manteniendo absoluta fidelidad al revelado químico en cianotipia.
 
 ---
 

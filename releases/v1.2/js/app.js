@@ -1146,6 +1146,12 @@
                 { value: "pastel", label: "Nórdico Pastel (Lavanda, Menta, Rosa, Vainilla)" },
                 { value: "custom", label: "Personalizada (Elegir colores a tu gusto)" }
               ]
+            },
+            {
+              id: "cymaticAudioEnable",
+              type: "checkbox",
+              label: "🔊 Sonido de la placa metálica con la animación",
+              default: true
             }
           ]
         },
@@ -1204,6 +1210,12 @@
                 { value: "pastel", label: "Nórdico Pastel (Lavanda, Menta, Rosa, Vainilla)" },
                 { value: "custom", label: "Personalizada (Elegir colores a tu gusto)" }
               ]
+            },
+            {
+              id: "cymaticAudioEnable",
+              type: "checkbox",
+              label: "🔊 Sonido del cuenco tibetano con la animación",
+              default: true
             }
           ]
         },
@@ -1270,6 +1282,12 @@
                 { value: "pastel", label: "Nórdico Pastel (Lavanda, Menta, Rosa, Vainilla)" },
                 { value: "custom", label: "Personalizada (Elegir colores a tu gusto)" }
               ]
+            },
+            {
+              id: "cymaticAudioEnable",
+              type: "checkbox",
+              label: "🔊 Sonido del intervalo musical con la animación",
+              default: true
             }
           ]
         }
@@ -1544,8 +1562,8 @@
             if (pSel) pSel.value = "free";
             state.patternParams.besselPreset = "free";
           }
-          if (state.isAnimating && state.currentPatternId === "cymatic_notes" && ctrl.id === "cymaticOctave") {
-            if (state.patternParams.cymaticAudioEnable !== false) playCymaticAudio(state.patternParams);
+          if (state.isAnimating && state.currentCategory === "cymatics" && (ctrl.id === "cymaticOctave" || ctrl.id === "chladniN" || ctrl.id === "chladniM" || ctrl.id === "besselM" || ctrl.id === "besselN" || ctrl.id === "harmoDamping")) {
+            if (state.patternParams.cymaticAudioEnable !== false) playCymaticAudio(state.currentPatternId, state.patternParams);
           }
           render();
         });
@@ -1613,8 +1631,8 @@
               pItem.style.display = (e.target.value === "colors" || e.target.value === "gradient") ? "flex" : "none";
             });
           }
-          if (state.isAnimating && state.currentPatternId === "cymatic_notes" && (ctrl.id === "noteMode" || ctrl.id === "noteSelect" || ctrl.id === "chordSelect")) {
-            if (state.patternParams.cymaticAudioEnable !== false) playCymaticAudio(state.patternParams);
+          if (state.isAnimating && state.currentCategory === "cymatics" && (ctrl.id === "noteMode" || ctrl.id === "noteSelect" || ctrl.id === "chordSelect" || ctrl.id === "chladniPreset" || ctrl.id === "besselPreset" || ctrl.id === "harmoInterval")) {
+            if (state.patternParams.cymaticAudioEnable !== false) playCymaticAudio(state.currentPatternId, state.patternParams);
           }
           render();
         });
@@ -1682,8 +1700,8 @@
           if (ctrl.id === "cymaticAudioEnable") {
             if (!e.target.checked) {
               stopCymaticAudio(0.1);
-            } else if (state.isAnimating && state.currentPatternId === "cymatic_notes") {
-              playCymaticAudio(state.patternParams);
+            } else if (state.isAnimating && state.currentCategory === "cymatics") {
+              playCymaticAudio(state.currentPatternId, state.patternParams);
             }
           }
           render();
@@ -2517,31 +2535,33 @@
       }
     } else if (pattern.id === "chladni") {
       if (state.currentStep === 1) {
-        dom.stepCounter.textContent = "Paso 1: Tono fundamental (Primer modo acústico)";
+        dom.stepCounter.textContent = "Paso 1: Modo fundamental primordial (1 cruz nodal en placa)";
       } else if (state.currentStep <= 4) {
-        dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + (state.currentStep * 8) + "k partículas en resonancia)";
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Expansión de onda armónica " + (state.currentStep * 25) + "% de la placa)";
       } else {
-        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Filigrana de Chladni nivel " + (state.currentStep - 4) + ")";
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Filigrana de Chladni nivel " + (state.currentStep - 4) + ", isoclinas secundarias)";
       }
     } else if (pattern.id === "bessel") {
       if (state.currentStep === 1) {
-        dom.stepCounter.textContent = "Paso 1: Tono fundamental del cuenco (1 anillo central)";
+        dom.stepCounter.textContent = "Paso 1: Tono fundamental del cuenco (1 anillo central J₀)";
       } else if (state.currentStep === 2) {
         dom.stepCounter.textContent = "Paso 2: Modo dipolar (2 anillos y 1 eje nodal)";
       } else if (state.currentStep === 3) {
-        dom.stepCounter.textContent = "Paso 3: Emergencia de rayos nodales radiales";
+        dom.stepCounter.textContent = "Paso 3: Emergencia de rayos nodales y cuadrupolo";
       } else if (state.currentStep === 4) {
-        dom.stepCounter.textContent = "Paso 4: Modo resonante completo (Configuración base)";
+        dom.stepCounter.textContent = "Paso 4: Modo resonante completo del cuenco";
       } else {
-        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Mandala de sobretonos nivel " + (state.currentStep - 4) + ")";
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Mandala de sobretonos y rizos de Faraday nivel " + (state.currentStep - 4) + ")";
       }
     } else if (pattern.id === "harmonograph") {
       if (state.currentStep === 1) {
-        dom.stepCounter.textContent = "Paso 1: Ciclo primordial del intervalo armónico";
-      } else if (state.currentStep <= 4) {
-        dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + state.currentStep + " órbitas de resonancia)";
+        dom.stepCounter.textContent = "Paso 1: 1ª órbita primordial limpia (1 ciclo cerrado único)";
+      } else if (state.currentStep <= 3) {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Precesión elíptica y desfase armónico inicial)";
+      } else if (state.currentStep <= 6) {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Entrelazado de péndulos: " + Math.round(state.currentStep * 3.5) + " órbitas)";
       } else {
-        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Filigrana poliarmónica envolvente nivel " + (state.currentStep - 4) + ")";
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Filigrana poliarmónica envolvente con amortiguamiento)";
       }
     } else {
       dom.stepCounter.textContent = "Paso " + state.currentStep;
@@ -2562,9 +2582,10 @@
       const min = parseInt(dom.stepSlider.min, 10);
       const max = parseInt(dom.stepSlider.max, 10);
 
-      // Si es cymatic_notes, iniciamos la reproducción del tono o acorde
-      if (state.currentPatternId === "cymatic_notes" && state.patternParams.cymaticAudioEnable !== false) {
-        playCymaticAudio(state.patternParams);
+      // Si estamos en la categoría de cimática, iniciamos la reproducción acústica
+      const isCymatic = (state.currentCategory === "cymatics");
+      if (isCymatic && state.patternParams.cymaticAudioEnable !== false) {
+        playCymaticAudio(state.currentPatternId, state.patternParams);
       }
 
       // Si ya estábamos en el paso máximo, reiniciamos desde el mínimo
@@ -2586,8 +2607,8 @@
           state.isAnimating = false;
           dom.btnStepAnimate.textContent = "▶️ Animar";
           dom.btnStepAnimate.classList.remove("active");
-          // Si es cymatic_notes: mantener el acorde unos segundos y hacer fade out suave
-          if (state.currentPatternId === "cymatic_notes") {
+          // Si es cimática: mantener el sonido resonando unos segundos y hacer fade out suave
+          if (isCymatic) {
             cymaticAudio.fadeTimeout = setTimeout(() => {
               fadeOutCymaticAudio(2.5);
             }, 2000);
@@ -6786,29 +6807,50 @@
     ctx.fillStyle = isNegative ? (isInv ? "#000000" : "#ffffff") : (isCyano ? "#0d3153" : "#ffffff");
     ctx.fill();
 
+    // Progresión acústica paso a paso (1 a 10):
+    // Paso 1: Tono fundamental simple (n=1, m=1)
+    // Pasos 2 a 4: Transición armónica y propagación del frente de onda
+    // Pasos 5 a 10: Filigrana de sobretonos e isoclinas secundarias
+    let activeN, activeM;
+    if (step === 1) {
+      activeN = 1;
+      activeM = 1;
+    } else if (step === 2) {
+      activeN = Math.min(2, n);
+      activeM = Math.min(2, m);
+    } else if (step === 3) {
+      activeN = Math.min(Math.max(2, n - 1), n);
+      activeM = Math.min(Math.max(2, Math.round(m * 0.7)), m);
+    } else {
+      activeN = n;
+      activeM = m;
+    }
+
+    const waveRadius = (step <= 4) ? (halfL * (0.35 + 0.65 * (step / 4))) : halfL;
+
     function evalW(x, y) {
-      const nx = n * Math.PI * x / L;
-      const my = m * Math.PI * y / L;
-      const mx = m * Math.PI * x / L;
-      const ny = n * Math.PI * y / L;
+      const nx = activeN * Math.PI * x / L;
+      const my = activeM * Math.PI * y / L;
+      const mx = activeM * Math.PI * x / L;
+      const ny = activeN * Math.PI * y / L;
       return coupling * Math.cos(nx) * Math.cos(my) - Math.cos(mx) * Math.cos(ny);
     }
 
     function evalGrad(x, y) {
-      const nx = n * Math.PI * x / L;
-      const my = m * Math.PI * y / L;
-      const mx = m * Math.PI * x / L;
-      const ny = n * Math.PI * y / L;
-      const dwdx = -coupling * (n * Math.PI / L) * Math.sin(nx) * Math.cos(my) + (m * Math.PI / L) * Math.sin(mx) * Math.cos(ny);
-      const dwdy = -coupling * (m * Math.PI / L) * Math.cos(nx) * Math.sin(my) + (n * Math.PI / L) * Math.cos(nx) * Math.sin(ny);
+      const nx = activeN * Math.PI * x / L;
+      const my = activeM * Math.PI * y / L;
+      const mx = activeM * Math.PI * x / L;
+      const ny = activeN * Math.PI * y / L;
+      const dwdx = -coupling * (activeN * Math.PI / L) * Math.sin(nx) * Math.cos(my) + (activeM * Math.PI / L) * Math.sin(mx) * Math.cos(ny);
+      const dwdy = -coupling * (activeM * Math.PI / L) * Math.cos(nx) * Math.sin(my) + (activeN * Math.PI / L) * Math.cos(nx) * Math.sin(ny);
       return { dwdx, dwdy };
     }
 
     if (style === "sand") {
       // Modo Arena Chladni: Partículas estocásticas fotoquímicas
-      const particleCounts = [4000, 8000, 14000, 22000, 32000, 44000, 58000, 72000, 88000, 105000];
+      const particleCounts = [4000, 9000, 16000, 26000, 38000, 52000, 68000, 82000, 95000, 110000];
       const nParticles = particleCounts[Math.min(Math.max(1, step) - 1, particleCounts.length - 1)];
-      const rng = createLCG(1337 + n * 101 + m * 37);
+      const rng = createLCG(1337 + activeN * 101 + activeM * 37 + step * 43);
 
       const sandColor = (isNegative)
         ? (isInv ? "#ffffff" : "#000000")
@@ -6818,10 +6860,9 @@
       const grainSize = Math.max(1.8, state.strokeWidth * 0.7);
 
       for (let i = 0; i < nParticles; i++) {
-        let px = (rng() - 0.5) * (L - 40);
-        let py = (rng() - 0.5) * (L - 40);
+        let px = (rng() - 0.5) * (waveRadius * 2 - 40);
+        let py = (rng() - 0.5) * (waveRadius * 2 - 40);
 
-        // Descenso de Newton hacia la línea nodal w = 0
         for (let s = 0; s < 2; s++) {
           const val = evalW(px, py);
           const grad = evalGrad(px, py);
@@ -6830,7 +6871,6 @@
           py -= (val / gsq) * grad.dwdy;
         }
 
-        // Jitter gaussiano de acumulación granular
         const jx = (rng() + rng() - 1) * 7.0;
         const jy = (rng() + rng() - 1) * 7.0;
         px += jx;
@@ -6841,19 +6881,22 @@
         }
       }
     } else if (style === "waves") {
-      // Modo Campo de Ondas Continuas: Sombreado de amplitud con escala Zinc
+      // Modo Campo de Ondas Continuas con gradación de energía
       const res = 110;
       const cellSize = (L - 44) / res;
       const startX = -halfL + 22;
       const startY = -halfL + 22;
+      const maxDist = (step <= 4) ? (halfL * (0.35 + 0.65 * (step / 4))) : halfL;
 
       for (let j = 0; j < res; j++) {
         const cy = startY + (j + 0.5) * cellSize;
         for (let i = 0; i < res; i++) {
           const cx = startX + (i + 0.5) * cellSize;
+          if (Math.hypot(cx, cy) > maxDist * 1.3) continue;
+
           const w = evalW(cx, cy);
           const amp = Math.min(1.0, Math.abs(w) / (1 + coupling));
-          const alpha = Math.pow(amp, 1.2) * 0.85;
+          const alpha = Math.pow(amp, 1.2) * (0.40 + 0.55 * (step / 10));
 
           if (alpha > 0.05) {
             ctx.globalAlpha = alpha;
@@ -6866,7 +6909,7 @@
       }
       ctx.globalAlpha = 1.0;
     } else {
-      // Modo Vectorial / Líneas Nodales nítidas (Marching Squares con curvas Bézier)
+      // Modo Vectorial / Líneas Nodales nítidas con curvas Bézier e isoclinas
       const res = 150;
       const cellStep = (L - 44) / res;
       const startCoord = -halfL + 22;
@@ -6887,8 +6930,10 @@
       };
 
       const isoclines = [0];
-      if (step >= 5) isoclines.push(0.35, -0.35);
-      if (step >= 8) isoclines.push(0.70, -0.70);
+      if (step >= 4) isoclines.push(0.20);
+      if (step >= 6) isoclines.push(-0.20, 0.45);
+      if (step >= 8) isoclines.push(-0.45, 0.70);
+      if (step >= 10) isoclines.push(-0.70, 0.90);
 
       isoclines.forEach((iso, isoIdx) => {
         ctx.beginPath();
@@ -7299,8 +7344,10 @@
     const A3 = 780;
     const A4 = (fy2 > 0) ? 220 : 0;
 
-    const baseT = 25;
-    const maxT = (step === 1) ? baseT : (baseT + (step - 1) * 32);
+    // Duración estrictamente creciente de 1 a 10:
+    // Paso 1: 3.5s (1 órbita primordial limpia para que no vaya directo a la última)
+    // Pasos 2 a 10: expansión armónica de 17s a 330s
+    const maxT = (step === 1) ? 3.5 : (8 + Math.pow(step - 1, 2) * 3.3 + (step - 1) * 6);
     const dt = 0.015;
 
     const pts = [];
@@ -7327,7 +7374,7 @@
         };
 
         const segCount = pts.length - 1;
-        const numBands = 8;
+        const numBands = Math.min(32, Math.max(8, step * 3));
         const bandSize = Math.floor(segCount / numBands);
 
         for (let b = 0; b < numBands; b++) {
@@ -7337,7 +7384,8 @@
 
           let segColor;
           if (style === "colors" || style === "gradient") {
-            segColor = palette[b % palette.length];
+            const h = (b / numBands) * 360 + (step * 20);
+            segColor = `hsl(${h % 360}, 90%, 55%)`;
           } else if (style === "grayscale") {
             const gList = isInv ? VELADURA_GRAYS_INV : VELADURA_GRAYS;
             segColor = gList[b % gList.length];
@@ -7438,6 +7486,33 @@
     "sol_s": 415.30, "la": 440.00, "la_s": 466.16, "si": 493.88
   };
 
+  const CHLADNI_PRESET_FREQS = {
+    violin: [440, 880, 1320],
+    cross: [180, 360],
+    diamond: [280, 560],
+    hyperbolic: [520, 1040],
+    gothic: [740, 1480],
+    bell: [620, 1240]
+  };
+
+  const BESSEL_PRESET_FREQS = {
+    tibetan: [196, 540],
+    drum: [130, 298],
+    water_drop: [330, 780],
+    mandala: [261.63, 600],
+    crystal: [523.25, 1200]
+  };
+
+  const HARMO_INTERVAL_FREQS = {
+    fifth: [220, 330],
+    octave: [220, 440],
+    fourth: [220, 293.33],
+    major_third: [220, 275],
+    major_chord: [220, 275, 330],
+    unison: [220, 221],
+    pythagorean_scale: [220, 247.5]
+  };
+
   function getCymaticFrequencies(mode, noteKey, chordKey, octave) {
     const octOffset = Math.max(-1, Math.min(1, octave - 3));
     const mult = Math.pow(2, octOffset);
@@ -7452,6 +7527,37 @@
     });
   }
 
+  function getCymaticPatternFrequencies(patternId, params) {
+    if (patternId === "chladni") {
+      const preset = params.chladniPreset || "violin";
+      if (preset !== "free" && CHLADNI_PRESET_FREQS[preset]) {
+        return CHLADNI_PRESET_FREQS[preset];
+      }
+      const n = params.chladniN || 3;
+      const m = params.chladniM || 5;
+      const baseF = Math.round(40 * Math.sqrt(n * n + m * m) + 80);
+      return [baseF, baseF * 2];
+    } else if (patternId === "bessel") {
+      const preset = params.besselPreset || "tibetan";
+      if (preset !== "free" && BESSEL_PRESET_FREQS[preset]) {
+        return BESSEL_PRESET_FREQS[preset];
+      }
+      const m = params.besselM || 4;
+      const n = params.besselN || 2;
+      const baseF = Math.round(110 + m * 25 + n * 35);
+      return [baseF, Math.round(baseF * 2.3)];
+    } else if (patternId === "harmonograph") {
+      const interval = params.harmoInterval || "fifth";
+      return HARMO_INTERVAL_FREQS[interval] || [220, 330];
+    } else {
+      const mode = params.noteMode || "single";
+      const noteKey = params.noteSelect || "do";
+      const chordKey = params.chordSelect || "do_mayor";
+      const octave = parseInt(params.cymaticOctave || "2", 10);
+      return getCymaticFrequencies(mode, noteKey, chordKey, octave);
+    }
+  }
+
   // Sintetizador acústico Web Audio API para notas y acordes de cimática
   const cymaticAudio = {
     ctx: null,
@@ -7461,7 +7567,7 @@
     isPlaying: false
   };
 
-  function playCymaticAudio(patternParams) {
+  function playCymaticAudio(patternId, patternParams) {
     try {
       const AudioContext = (typeof window !== "undefined") ? (window.AudioContext || window.webkitAudioContext) : null;
       if (!AudioContext) return;
@@ -7479,14 +7585,10 @@
       const masterGain = actx.createGain();
       masterGain.connect(actx.destination);
       masterGain.gain.setValueAtTime(0.0001, actx.currentTime);
-      masterGain.gain.exponentialRampToValueAtTime(0.26, actx.currentTime + 0.30);
+      masterGain.gain.exponentialRampToValueAtTime(0.24, actx.currentTime + 0.30);
 
-      const mode = patternParams.noteMode || "single";
-      const noteKey = patternParams.noteSelect || "do";
-      const chordKey = patternParams.chordSelect || "do_mayor";
-      const octave = parseInt(patternParams.cymaticOctave || "2", 10);
-
-      const freqs = getCymaticFrequencies(mode, noteKey, chordKey, octave);
+      const pId = patternId || state.currentPatternId;
+      const freqs = getCymaticPatternFrequencies(pId, patternParams);
 
       cymaticAudio.oscillators = [];
       cymaticAudio.masterGain = masterGain;
@@ -7494,28 +7596,57 @@
 
       const perVoiceGain = 1.0 / Math.max(1, freqs.length);
 
-      freqs.forEach(f => {
-        // Tono fundamental senoidal puro (onda de Faraday)
+      freqs.forEach((f, fIdx) => {
         const osc = actx.createOscillator();
         const vGain = actx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(f, actx.currentTime);
-        vGain.gain.setValueAtTime(perVoiceGain * 0.75, actx.currentTime);
-        osc.connect(vGain);
+
+        if (pId === "chladni") {
+          // Timbre de placa metálica frotada con arco
+          osc.type = "sawtooth";
+          const filter = actx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(Math.min(2200, f * 3.5), actx.currentTime);
+          vGain.gain.setValueAtTime(perVoiceGain * 0.40, actx.currentTime);
+          osc.connect(filter);
+          filter.connect(vGain);
+        } else if (pId === "bessel") {
+          // Timbre cuenco tibetano meditativo con batido LFO
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, actx.currentTime);
+          vGain.gain.setValueAtTime(perVoiceGain * 0.65, actx.currentTime);
+
+          if (fIdx === 0) {
+            const lfo = actx.createOscillator();
+            const lfoGain = actx.createGain();
+            lfo.frequency.setValueAtTime(2.2, actx.currentTime);
+            lfoGain.gain.setValueAtTime(perVoiceGain * 0.15, actx.currentTime);
+            lfo.connect(vGain.gain);
+            lfo.start();
+            cymaticAudio.oscillators.push(lfo);
+          }
+          osc.connect(vGain);
+        } else {
+          // Senoidal puro (notas CymaScope y armonógrafo pitagórico)
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, actx.currentTime);
+          vGain.gain.setValueAtTime(perVoiceGain * 0.70, actx.currentTime);
+          osc.connect(vGain);
+
+          // Segundo armónico suave para calidez
+          const oscHarm = actx.createOscillator();
+          const harmGain = actx.createGain();
+          oscHarm.type = "sine";
+          oscHarm.frequency.setValueAtTime(f * 2, actx.currentTime);
+          harmGain.gain.setValueAtTime(perVoiceGain * 0.22, actx.currentTime);
+          oscHarm.connect(harmGain);
+          harmGain.connect(masterGain);
+          oscHarm.start();
+          cymaticAudio.oscillators.push(oscHarm);
+        }
+
         vGain.connect(masterGain);
         osc.start();
         cymaticAudio.oscillators.push(osc);
-
-        // Segundo armónico cálido para resonancia acústica
-        const oscHarm = actx.createOscillator();
-        const harmGain = actx.createGain();
-        oscHarm.type = "sine";
-        oscHarm.frequency.setValueAtTime(f * 2, actx.currentTime);
-        harmGain.gain.setValueAtTime(perVoiceGain * 0.25, actx.currentTime);
-        oscHarm.connect(harmGain);
-        harmGain.connect(masterGain);
-        oscHarm.start();
-        cymaticAudio.oscillators.push(oscHarm);
       });
     } catch (err) {
       console.warn("Web Audio API cymatics:", err);
