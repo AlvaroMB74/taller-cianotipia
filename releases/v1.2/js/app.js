@@ -1074,12 +1074,19 @@
               type: "select",
               label: "Estilo visual:",
               options: [
-                { value: "cymaprussian", label: "CymaScope Azul de Prusia (Agua real)" },
-                { value: "colors", label: "Sinestesia musical (1 color por nota)" },
-                { value: "vector", label: "Líneas de contorno limpias" },
-                { value: "caustics", label: "Cáusticas luminosas de difracción" }
+                { value: "cymaprussian", label: "CymaScope Azul de Prusia (Relieve y claroscuro de agua)" },
+                { value: "colors", label: "Sinestesia musical (Claroscuro de color por nota)" },
+                { value: "psychedelic", label: "Psicodelia armónica (Mapeo espectral e interferencia)" },
+                { value: "caustics", label: "Cáusticas luminosas de difracción" },
+                { value: "vector", label: "Líneas de contorno limpias (Negativo puro)" }
               ],
               default: "cymaprussian"
+            },
+            {
+              id: "cymaticAudioEnable",
+              type: "checkbox",
+              label: "🔊 Reproducir tono o acorde con la animación",
+              default: true
             }
           ]
         },
@@ -1466,6 +1473,7 @@
   }
 
   function selectPattern(patternId) {
+    stopCymaticAudio(0.1);
     state.currentPatternId = patternId;
     const pattern = PATTERN_CATALOG[state.currentCategory].patterns[patternId];
 
@@ -1536,6 +1544,9 @@
             if (pSel) pSel.value = "free";
             state.patternParams.besselPreset = "free";
           }
+          if (state.isAnimating && state.currentPatternId === "cymatic_notes" && ctrl.id === "cymaticOctave") {
+            if (state.patternParams.cymaticAudioEnable !== false) playCymaticAudio(state.patternParams);
+          }
           render();
         });
       } else if (ctrl.type === "select") {
@@ -1602,6 +1613,9 @@
               pItem.style.display = (e.target.value === "colors" || e.target.value === "gradient") ? "flex" : "none";
             });
           }
+          if (state.isAnimating && state.currentPatternId === "cymatic_notes" && (ctrl.id === "noteMode" || ctrl.id === "noteSelect" || ctrl.id === "chordSelect")) {
+            if (state.patternParams.cymaticAudioEnable !== false) playCymaticAudio(state.patternParams);
+          }
           render();
         });
       } else if (ctrl.type === "palette-picker") {
@@ -1665,6 +1679,13 @@
         const chk = item.querySelector("input");
         chk.addEventListener("change", (e) => {
           state.patternParams[ctrl.id] = e.target.checked;
+          if (ctrl.id === "cymaticAudioEnable") {
+            if (!e.target.checked) {
+              stopCymaticAudio(0.1);
+            } else if (state.isAnimating && state.currentPatternId === "cymatic_notes") {
+              playCymaticAudio(state.patternParams);
+            }
+          }
           render();
         });
       }
@@ -2533,12 +2554,18 @@
       state.isAnimating = false;
       dom.btnStepAnimate.textContent = "▶️ Animar";
       dom.btnStepAnimate.classList.remove("active");
+      stopCymaticAudio(0.15);
     } else {
       state.isAnimating = true;
       dom.btnStepAnimate.textContent = "⏸️ Pausar";
       dom.btnStepAnimate.classList.add("active");
       const min = parseInt(dom.stepSlider.min, 10);
       const max = parseInt(dom.stepSlider.max, 10);
+
+      // Si es cymatic_notes, iniciamos la reproducción del tono o acorde
+      if (state.currentPatternId === "cymatic_notes" && state.patternParams.cymaticAudioEnable !== false) {
+        playCymaticAudio(state.patternParams);
+      }
 
       // Si ya estábamos en el paso máximo, reiniciamos desde el mínimo
       if (state.currentStep >= max) {
@@ -2559,6 +2586,12 @@
           state.isAnimating = false;
           dom.btnStepAnimate.textContent = "▶️ Animar";
           dom.btnStepAnimate.classList.remove("active");
+          // Si es cymatic_notes: mantener el acorde unos segundos y hacer fade out suave
+          if (state.currentPatternId === "cymatic_notes") {
+            cymaticAudio.fadeTimeout = setTimeout(() => {
+              fadeOutCymaticAudio(2.5);
+            }, 2000);
+          }
         }
       }, 700);
     }
@@ -7376,18 +7409,18 @@
   // =========================================================================
 
   const NOTE_DEFS = {
-    "do":    { name: "Do",   m: 8,  k1: 3.2, k2: 7.2,  eyeR: 0.24, sharp: 2.2, color: "#e11d48", desc: "8 pétalos con pupila central" },
-    "do_s":  { name: "Do#",  m: 8,  k1: 4.2, k2: 8.4,  eyeR: 0.16, sharp: 1.6, color: "#ea580c", desc: "Rosetón octogonal de 8 lóbulos" },
-    "re":    { name: "Re",   m: 8,  k1: 3.0, k2: 6.4,  eyeR: 0.18, sharp: 2.6, color: "#d97706", desc: "Estrella de 8 puntas con núcleo radiante" },
-    "re_s":  { name: "Re#",  m: 0,  k1: 5.5, k2: 11.0, eyeR: 0.08, sharp: 1.0, color: "#ca8a04", desc: "Anillos concéntricos puros de Faraday" },
-    "mi":    { name: "Mi",   m: 6,  k1: 3.2, k2: 6.8,  eyeR: 0.12, sharp: 3.0, color: "#65a30d", desc: "Estrella cristalina de 6 vértices" },
-    "fa":    { name: "Fa",   m: 6,  k1: 2.8, k2: 6.0,  eyeR: 0.22, sharp: 2.4, color: "#16a34a", desc: "Tríada y hexágono de espinas de agua" },
-    "fa_s":  { name: "Fa#",  m: 12, k1: 4.2, k2: 9.0,  eyeR: 0.28, sharp: 1.8, color: "#0d9488", desc: "Corona de 12 pétalos finos" },
-    "sol":   { name: "Sol",  m: 10, k1: 4.0, k2: 8.0,  eyeR: 0.16, sharp: 2.0, color: "#0284c7", desc: "Rosetón denso de 10 lóbulos" },
-    "sol_s": { name: "Sol#", m: 10, k1: 4.5, k2: 9.5,  eyeR: 0.14, sharp: 2.4, color: "#1d4ed8", desc: "Margarita sónica de 10 pétalos" },
-    "la":    { name: "La",   m: 2,  k1: 2.5, k2: 5.0,  eyeR: 0.26, sharp: 1.6, color: "#4f46e5", desc: "Simetría bilateral de 2 lóbulos (La 440 Hz)" },
-    "la_s":  { name: "La#",  m: 10, k1: 3.8, k2: 7.5,  eyeR: 0.32, sharp: 1.8, color: "#7c3aed", desc: "Corona radiante de 10 aspas" },
-    "si":    { name: "Si",   m: 6,  k1: 3.5, k2: 7.5,  eyeR: 0.18, sharp: 2.0, color: "#c026d3", desc: "Flor hexagonal de 6 pétalos de agua" }
+    "do":    { name: "Do",   m: 8,  k1: 3.2, k2: 7.2,  eyeR: 0.24, sharp: 2.2, color: "#e11d48", hue: 350, desc: "8 pétalos con pupila central" },
+    "do_s":  { name: "Do#",  m: 8,  k1: 4.2, k2: 8.4,  eyeR: 0.16, sharp: 1.6, color: "#ea580c", hue: 25,  desc: "Rosetón octogonal de 8 lóbulos" },
+    "re":    { name: "Re",   m: 8,  k1: 3.0, k2: 6.4,  eyeR: 0.18, sharp: 2.6, color: "#d97706", hue: 42,  desc: "Estrella de 8 puntas con núcleo radiante" },
+    "re_s":  { name: "Re#",  m: 0,  k1: 5.5, k2: 11.0, eyeR: 0.08, sharp: 1.0, color: "#ca8a04", hue: 58,  desc: "Anillos concéntricos puros de Faraday" },
+    "mi":    { name: "Mi",   m: 6,  k1: 3.2, k2: 6.8,  eyeR: 0.12, sharp: 3.0, color: "#65a30d", hue: 92,  desc: "Estrella cristalina de 6 vértices" },
+    "fa":    { name: "Fa",   m: 6,  k1: 2.8, k2: 6.0,  eyeR: 0.22, sharp: 2.4, color: "#16a34a", hue: 142, desc: "Tríada y hexágono de espinas de agua" },
+    "fa_s":  { name: "Fa#",  m: 12, k1: 4.2, k2: 9.0,  eyeR: 0.28, sharp: 1.8, color: "#0d9488", hue: 175, desc: "Corona de 12 pétalos finos" },
+    "sol":   { name: "Sol",  m: 10, k1: 4.0, k2: 8.0,  eyeR: 0.16, sharp: 2.0, color: "#0284c7", hue: 205, desc: "Rosetón denso de 10 lóbulos" },
+    "sol_s": { name: "Sol#", m: 10, k1: 4.5, k2: 9.5,  eyeR: 0.14, sharp: 2.4, color: "#1d4ed8", hue: 235, desc: "Margarita sónica de 10 pétalos" },
+    "la":    { name: "La",   m: 2,  k1: 2.5, k2: 5.0,  eyeR: 0.26, sharp: 1.6, color: "#4f46e5", hue: 265, desc: "Simetría bilateral de 2 lóbulos (La 440 Hz)" },
+    "la_s":  { name: "La#",  m: 10, k1: 3.8, k2: 7.5,  eyeR: 0.32, sharp: 1.8, color: "#7c3aed", hue: 290, desc: "Corona radiante de 10 aspas" },
+    "si":    { name: "Si",   m: 6,  k1: 3.5, k2: 7.5,  eyeR: 0.18, sharp: 2.0, color: "#c026d3", hue: 320, desc: "Flor hexagonal de 6 pétalos de agua" }
   };
 
   const CHORD_DEFS = {
@@ -7398,6 +7431,150 @@
     "quinta_do_sol":{ name: "Quinta Justa", notes: ["do", "sol"] },
     "octava_do":    { name: "Octava Do",    notes: ["do", "do"] }
   };
+
+  const NOTE_FREQS = {
+    "do": 261.63, "do_s": 277.18, "re": 293.66, "re_s": 311.13,
+    "mi": 329.63, "fa": 349.23, "fa_s": 369.99, "sol": 392.00,
+    "sol_s": 415.30, "la": 440.00, "la_s": 466.16, "si": 493.88
+  };
+
+  function getCymaticFrequencies(mode, noteKey, chordKey, octave) {
+    const octOffset = Math.max(-1, Math.min(1, octave - 3));
+    const mult = Math.pow(2, octOffset);
+    const notes = (mode === "chord")
+      ? (CHORD_DEFS[chordKey] ? CHORD_DEFS[chordKey].notes : ["do", "mi", "sol"])
+      : [noteKey];
+
+    return notes.map((k, idx) => {
+      let base = NOTE_FREQS[k] || 261.63;
+      if (chordKey === "octava_do" && idx === 1) base *= 2;
+      return +(base * mult).toFixed(2);
+    });
+  }
+
+  // Sintetizador acústico Web Audio API para notas y acordes de cimática
+  const cymaticAudio = {
+    ctx: null,
+    oscillators: [],
+    masterGain: null,
+    fadeTimeout: null,
+    isPlaying: false
+  };
+
+  function playCymaticAudio(patternParams) {
+    try {
+      const AudioContext = (typeof window !== "undefined") ? (window.AudioContext || window.webkitAudioContext) : null;
+      if (!AudioContext) return;
+
+      stopCymaticAudio(0.08);
+
+      if (!cymaticAudio.ctx) {
+        cymaticAudio.ctx = new AudioContext();
+      }
+      if (cymaticAudio.ctx.state === "suspended") {
+        cymaticAudio.ctx.resume();
+      }
+
+      const actx = cymaticAudio.ctx;
+      const masterGain = actx.createGain();
+      masterGain.connect(actx.destination);
+      masterGain.gain.setValueAtTime(0.0001, actx.currentTime);
+      masterGain.gain.exponentialRampToValueAtTime(0.26, actx.currentTime + 0.30);
+
+      const mode = patternParams.noteMode || "single";
+      const noteKey = patternParams.noteSelect || "do";
+      const chordKey = patternParams.chordSelect || "do_mayor";
+      const octave = parseInt(patternParams.cymaticOctave || "2", 10);
+
+      const freqs = getCymaticFrequencies(mode, noteKey, chordKey, octave);
+
+      cymaticAudio.oscillators = [];
+      cymaticAudio.masterGain = masterGain;
+      cymaticAudio.isPlaying = true;
+
+      const perVoiceGain = 1.0 / Math.max(1, freqs.length);
+
+      freqs.forEach(f => {
+        // Tono fundamental senoidal puro (onda de Faraday)
+        const osc = actx.createOscillator();
+        const vGain = actx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, actx.currentTime);
+        vGain.gain.setValueAtTime(perVoiceGain * 0.75, actx.currentTime);
+        osc.connect(vGain);
+        vGain.connect(masterGain);
+        osc.start();
+        cymaticAudio.oscillators.push(osc);
+
+        // Segundo armónico cálido para resonancia acústica
+        const oscHarm = actx.createOscillator();
+        const harmGain = actx.createGain();
+        oscHarm.type = "sine";
+        oscHarm.frequency.setValueAtTime(f * 2, actx.currentTime);
+        harmGain.gain.setValueAtTime(perVoiceGain * 0.25, actx.currentTime);
+        oscHarm.connect(harmGain);
+        harmGain.connect(masterGain);
+        oscHarm.start();
+        cymaticAudio.oscillators.push(oscHarm);
+      });
+    } catch (err) {
+      console.warn("Web Audio API cymatics:", err);
+    }
+  }
+
+  function fadeOutCymaticAudio(fadeDuration = 2.5) {
+    if (!cymaticAudio.isPlaying || !cymaticAudio.masterGain || !cymaticAudio.ctx) return;
+    try {
+      const actx = cymaticAudio.ctx;
+      const mg = cymaticAudio.masterGain;
+      const now = actx.currentTime;
+      mg.gain.cancelScheduledValues(now);
+      mg.gain.setValueAtTime(mg.gain.value, now);
+      mg.gain.linearRampToValueAtTime(0.0001, now + fadeDuration);
+
+      setTimeout(() => {
+        stopCymaticAudio(0);
+      }, fadeDuration * 1000 + 40);
+    } catch (e) {
+      stopCymaticAudio(0);
+    }
+  }
+
+  function stopCymaticAudio(immediateFade = 0.1) {
+    if (cymaticAudio.fadeTimeout) {
+      clearTimeout(cymaticAudio.fadeTimeout);
+      cymaticAudio.fadeTimeout = null;
+    }
+    if (!cymaticAudio.isPlaying) return;
+    cymaticAudio.isPlaying = false;
+
+    if (cymaticAudio.masterGain && cymaticAudio.ctx && immediateFade > 0) {
+      try {
+        const actx = cymaticAudio.ctx;
+        const mg = cymaticAudio.masterGain;
+        const now = actx.currentTime;
+        mg.gain.cancelScheduledValues(now);
+        mg.gain.setValueAtTime(mg.gain.value, now);
+        mg.gain.linearRampToValueAtTime(0.0001, now + immediateFade);
+        setTimeout(() => {
+          cleanupOscillators();
+        }, immediateFade * 1000 + 20);
+        return;
+      } catch (e) {}
+    }
+    cleanupOscillators();
+  }
+
+  function cleanupOscillators() {
+    cymaticAudio.oscillators.forEach(osc => {
+      try { osc.stop(); osc.disconnect(); } catch (e) {}
+    });
+    cymaticAudio.oscillators = [];
+    if (cymaticAudio.masterGain) {
+      try { cymaticAudio.masterGain.disconnect(); } catch (e) {}
+      cymaticAudio.masterGain = null;
+    }
+  }
 
   function drawCymaticNotes(ctx, step, noteMode_param, noteSelect_param, chordSelect_param, octave_param, detail_param, style_param, inkColor, bgColor) {
     if (step === 0) return;
@@ -7418,16 +7595,20 @@
       : [noteKey];
 
     ctx.save();
-
     const maxR = 800;
 
-    // 1. Plato circular del cimascopio (recipiente de agua)
-    ctx.lineWidth = Math.max(2.2, state.strokeWidth * 1.5);
-    ctx.strokeStyle = (style === "colors")
-      ? NOTE_DEFS[activeNotes[0]].color
-      : (isNegative ? (isInv ? "#ffffff" : "#000000") : (isCyano ? "#dcf4ff" : inkColor));
+    // 1. Plato circular del cimascopio
+    if (style === "psychedelic") {
+      ctx.strokeStyle = "hsl(280, 100%, 75%)";
+    } else if (style === "colors") {
+      ctx.strokeStyle = NOTE_DEFS[activeNotes[0]].color;
+    } else if (isCyano || style === "cymaprussian") {
+      ctx.strokeStyle = "#dcf4ff";
+    } else {
+      ctx.strokeStyle = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+    }
 
-    // Aro exterior del cuenco con dientes capilares de Faraday
+    ctx.lineWidth = Math.max(2.2, state.strokeWidth * 1.5);
     ctx.beginPath();
     const rimSteps = 360;
     const primM = NOTE_DEFS[activeNotes[0]].m || 8;
@@ -7443,7 +7624,7 @@
     ctx.closePath();
     ctx.stroke();
 
-    // Borde externo concéntrico del cimascopio
+    // Borde concéntrico exterior
     ctx.lineWidth = Math.max(0.8, state.strokeWidth * 0.4);
     ctx.globalAlpha = 0.40;
     ctx.beginPath();
@@ -7451,128 +7632,236 @@
     ctx.stroke();
     ctx.globalAlpha = 1.0;
 
-    // Progresión de pasos (1 a 10):
-    // Paso 1: Núcleo y pupila de la nota fundamental
-    // Pasos 2 a 4: Despliegue de los pétalos nodales principales de cada nota
-    // Pasos 5 a 10: Ondulaciones de interferencia de Faraday y armónicos concéntricos
+    // Progresión de pasos (1 a 10)
     const ringsCount = Math.min(detail, Math.max(2, Math.round(detail * (step / 10))));
     const angularResolution = 240;
 
-    activeNotes.forEach((nKey, nIdx) => {
-      const nDef = NOTE_DEFS[nKey] || NOTE_DEFS["do"];
-      const m = nDef.m;
-      const noteColor = (style === "colors")
-        ? nDef.color
-        : (isNegative ? (isInv ? "#ffffff" : "#000000") : (isCyano ? "#dcf4ff" : inkColor));
+    // Evaluación de la altura y color compuesto en coordenadas polares
+    function evalWavePoint(rFrac, th) {
+      let totalH = 0;
+      let vx = 0;
+      let vy = 0;
 
-      const phaseOffset = (nIdx * Math.PI) / (activeNotes.length * (m || 2));
+      activeNotes.forEach((nKey, nIdx) => {
+        const nDef = NOTE_DEFS[nKey] || NOTE_DEFS["do"];
+        const m = nDef.m;
+        const phaseOffset = (nIdx * Math.PI) / (activeNotes.length * (m || 2));
+        const thMod = th + phaseOffset;
 
-      ctx.strokeStyle = noteColor;
-      ctx.fillStyle = noteColor;
+        let waveH;
+        if (m === 0) {
+          waveH = 0.045 * Math.cos(24 * thMod) + 0.02 * Math.cos(48 * thMod);
+        } else if (m === 2) {
+          const cos2 = Math.cos(2 * thMod);
+          waveH = 0.18 * Math.pow(Math.abs(cos2), nDef.sharp) * Math.sign(cos2) + 0.05 * Math.cos(6 * thMod);
+        } else {
+          const cosM = Math.cos(m * thMod);
+          const petalEnv = Math.pow(Math.abs(cosM), nDef.sharp) * Math.sign(cosM);
+          waveH = 0.14 * petalEnv + Math.cos(m * 2 * thMod) * 0.04;
+        }
+        const octMod = (octave > 2) ? 0.03 * Math.cos(m * octave * thMod) : 0;
+        const hContrib = waveH + octMod;
+        totalH += hContrib;
 
-      // A) Anillos y pétalos de cresta de onda (Lóbulos característicos de la nota)
-      for (let rIdx = 1; rIdx <= ringsCount; rIdx++) {
-        const fracR = rIdx / ringsCount;
-        const baseR = maxR * (0.10 + 0.86 * fracR);
+        const hRad = ((nDef.hue || 0) * Math.PI) / 180;
+        const w = 0.5 + 0.5 * (m === 0 ? Math.cos(16 * thMod) : Math.cos(m * thMod));
+        vx += Math.cos(hRad) * w;
+        vy += Math.sin(hRad) * w;
+      });
 
+      const avgH = totalH / activeNotes.length;
+      let hue = (Math.atan2(vy, vx) * 180) / Math.PI;
+      if (hue < 0) hue += 360;
+
+      return { avgH, hue };
+    }
+
+    // A) ANILLOS Y PÉTALOS CON CLAROSCURO VOLUMÉTRICO Y MEZCLA PSICODÉLICA
+    for (let rIdx = 1; rIdx <= ringsCount; rIdx++) {
+      const fracR = rIdx / ringsCount;
+      const baseR = maxR * (0.10 + 0.86 * fracR);
+
+      const ringPts = [];
+      for (let a = 0; a <= angularResolution; a++) {
+        const th = (a / angularResolution) * 2 * Math.PI;
+        const wave = evalWavePoint(fracR, th);
+        const totalR = baseR * (1 + wave.avgH * Math.sin(fracR * Math.PI));
+        ringPts.push({
+          x: totalR * Math.cos(th),
+          y: totalR * Math.sin(th),
+          waveH: wave.avgH,
+          hue: wave.hue,
+          th: th
+        });
+      }
+
+      if (style === "cymaprussian" || style === "caustics") {
+        // 1. Valle en sombra (Trough) - Azul de Prusia profundo (volumen de agua)
+        ctx.lineWidth = Math.max(12, state.strokeWidth * 4.2);
+        ctx.strokeStyle = "rgba(3, 16, 38, 0.65)";
         ctx.beginPath();
-        ctx.lineWidth = (rIdx % 2 === 0)
-          ? Math.max(1.6, state.strokeWidth * (1.2 - fracR * 0.4))
-          : Math.max(0.9, state.strokeWidth * 0.6);
+        ctx.moveTo(ringPts[0].x, ringPts[0].y);
+        for (let i = 1; i < ringPts.length; i++) ctx.lineTo(ringPts[i].x, ringPts[i].y);
+        ctx.closePath();
+        ctx.stroke();
 
-        if (style === "cymaprussian" || style === "caustics") {
-          ctx.globalAlpha = 0.55 + 0.45 * Math.sin(fracR * Math.PI);
+        // 2. Flanco ascendente (Slope) - Azul medio de agua viva
+        ctx.lineWidth = Math.max(5.5, state.strokeWidth * 2.0);
+        ctx.strokeStyle = "rgba(28, 105, 175, 0.70)";
+        ctx.beginPath();
+        ctx.moveTo(ringPts[0].x, ringPts[0].y);
+        for (let i = 1; i < ringPts.length; i++) ctx.lineTo(ringPts[i].x, ringPts[i].y);
+        ctx.closePath();
+        ctx.stroke();
+
+        // 3. Cresta reflectante (Peak highlight) - Blanco puro de cáustica
+        ctx.lineWidth = (rIdx % 2 === 0) ? Math.max(1.8, state.strokeWidth * 1.1) : Math.max(1.0, state.strokeWidth * 0.6);
+        ctx.strokeStyle = "rgba(235, 250, 255, 0.95)";
+        ctx.beginPath();
+        ctx.moveTo(ringPts[0].x, ringPts[0].y);
+        for (let i = 1; i < ringPts.length; i++) ctx.lineTo(ringPts[i].x, ringPts[i].y);
+        ctx.closePath();
+        ctx.stroke();
+
+      } else if (style === "psychedelic") {
+        // Mapeo cromático psicodélico por segmentos armónicos continuos
+        const segCount = 48;
+        const ptsPerSeg = Math.floor(ringPts.length / segCount);
+
+        for (let s = 0; s < segCount; s++) {
+          const startIdx = s * ptsPerSeg;
+          const endIdx = (s === segCount - 1) ? ringPts.length - 1 : (s + 1) * ptsPerSeg;
+          const midPt = ringPts[Math.floor((startIdx + endIdx) / 2)];
+
+          const hShift = (midPt.hue + fracR * 140) % 360;
+          const light = 50 + midPt.waveH * 35;
+          const sat = 95;
+
+          // Valle profundo saturado
+          ctx.lineWidth = Math.max(10, state.strokeWidth * 3.8);
+          ctx.strokeStyle = `hsla(${hShift}, ${sat}%, ${Math.max(15, light - 30)}%, 0.50)`;
+          ctx.beginPath();
+          ctx.moveTo(ringPts[startIdx].x, ringPts[startIdx].y);
+          for (let i = startIdx + 1; i <= endIdx; i++) ctx.lineTo(ringPts[i].x, ringPts[i].y);
+          ctx.stroke();
+
+          // Cresta de luz iridiscente
+          ctx.lineWidth = Math.max(2.0, state.strokeWidth * 1.2);
+          ctx.strokeStyle = `hsla(${hShift}, 80%, ${Math.min(95, light + 20)}%, 0.95)`;
+          ctx.beginPath();
+          ctx.moveTo(ringPts[startIdx].x, ringPts[startIdx].y);
+          for (let i = startIdx + 1; i <= endIdx; i++) ctx.lineTo(ringPts[i].x, ringPts[i].y);
+          ctx.stroke();
         }
 
-        for (let a = 0; a <= angularResolution; a++) {
-          const th = (a / angularResolution) * 2 * Math.PI;
-          const thMod = th + phaseOffset;
+      } else if (style === "colors") {
+        const primHue = NOTE_DEFS[activeNotes[0]].hue || 350;
 
-          // Modulación polar característica de la nota
-          let waveH;
-          if (m === 0) {
-            // Re# (concentric)
-            waveH = 0.045 * Math.cos(24 * thMod) + 0.02 * Math.cos(48 * thMod);
-          } else if (m === 2) {
-            // La (bilateral - 2 lóbulos elípticos alargados)
-            const cos2 = Math.cos(2 * thMod);
-            waveH = 0.18 * Math.pow(Math.abs(cos2), nDef.sharp) * Math.sign(cos2)
-                  + 0.05 * Math.cos(6 * thMod);
-          } else {
-            // Do, Re, Mi, Fa, Sol, Si, etc.
-            const cosM = Math.cos(m * thMod);
-            const petalEnv = Math.pow(Math.abs(cosM), nDef.sharp) * Math.sign(cosM);
-            const subFreq = Math.cos(m * 2 * thMod) * 0.04;
-            waveH = 0.14 * petalEnv + subFreq;
-          }
+        // Valle en sombra del mismo tono
+        ctx.lineWidth = Math.max(9, state.strokeWidth * 3.2);
+        ctx.strokeStyle = `hsla(${primHue}, 85%, 20%, 0.60)`;
+        ctx.beginPath();
+        ctx.moveTo(ringPts[0].x, ringPts[0].y);
+        for (let i = 1; i < ringPts.length; i++) ctx.lineTo(ringPts[i].x, ringPts[i].y);
+        ctx.closePath();
+        ctx.stroke();
 
-          // Torsión y sobretonos según la octava
-          const octMod = (octave > 2) ? 0.03 * Math.cos(m * octave * thMod) : 0;
-          const totalR = baseR * (1 + (waveH + octMod) * Math.sin(fracR * Math.PI));
+        // Flanco saturado
+        ctx.lineWidth = Math.max(4.5, state.strokeWidth * 1.8);
+        ctx.strokeStyle = `hsla(${primHue}, 90%, 50%, 0.75)`;
+        ctx.beginPath();
+        ctx.moveTo(ringPts[0].x, ringPts[0].y);
+        for (let i = 1; i < ringPts.length; i++) ctx.lineTo(ringPts[i].x, ringPts[i].y);
+        ctx.closePath();
+        ctx.stroke();
 
-          const px = totalR * Math.cos(th);
-          const py = totalR * Math.sin(th);
+        // Cresta luminosa
+        ctx.lineWidth = Math.max(1.6, state.strokeWidth * 1.0);
+        ctx.strokeStyle = `hsla(${primHue}, 70%, 88%, 0.95)`;
+        ctx.beginPath();
+        ctx.moveTo(ringPts[0].x, ringPts[0].y);
+        for (let i = 1; i < ringPts.length; i++) ctx.lineTo(ringPts[i].x, ringPts[i].y);
+        ctx.closePath();
+        ctx.stroke();
 
-          if (a === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
+      } else {
+        // Vector limpio para negativo fotográfico láser
+        ctx.lineWidth = (rIdx % 2 === 0) ? Math.max(1.8, state.strokeWidth * 1.1) : Math.max(1.0, state.strokeWidth * 0.6);
+        ctx.strokeStyle = isNegative ? (isInv ? "#ffffff" : "#000000") : inkColor;
+        ctx.beginPath();
+        ctx.moveTo(ringPts[0].x, ringPts[0].y);
+        for (let i = 1; i < ringPts.length; i++) ctx.lineTo(ringPts[i].x, ringPts[i].y);
         ctx.closePath();
         ctx.stroke();
       }
+    }
 
-      // B) Pupila / Rosetón central de la nota (el "ojo" del cimascopio)
-      const eyeRadius = maxR * nDef.eyeR;
-      ctx.lineWidth = Math.max(1.8, state.strokeWidth * 1.3);
-      ctx.beginPath();
-      if (m === 0) {
-        ctx.arc(0, 0, eyeRadius, 0, 2 * Math.PI);
-      } else {
-        const eyePts = 120;
-        for (let i = 0; i <= eyePts; i++) {
-          const th = (i / eyePts) * 2 * Math.PI + phaseOffset;
-          const r = eyeRadius * (1 + 0.18 * Math.cos(m * th));
-          const px = r * Math.cos(th);
-          const py = r * Math.sin(th);
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
+    // B) Pupila / Rosetón central con relieve y claroscuro
+    const primDef = NOTE_DEFS[activeNotes[0]];
+    const eyeRadius = maxR * primDef.eyeR;
+    const primM2 = primDef.m;
+
+    ctx.lineWidth = Math.max(2.0, state.strokeWidth * 1.4);
+    ctx.strokeStyle = (style === "cymaprussian" || isCyano)
+      ? "#ffffff"
+      : (style === "colors" ? primDef.color : (style === "psychedelic" ? "hsl(50, 100%, 80%)" : inkColor));
+
+    ctx.beginPath();
+    if (primM2 === 0) {
+      ctx.arc(0, 0, eyeRadius, 0, 2 * Math.PI);
+    } else {
+      const eyePts = 120;
+      for (let i = 0; i <= eyePts; i++) {
+        const th = (i / eyePts) * 2 * Math.PI;
+        const r = eyeRadius * (1 + 0.18 * Math.cos(primM2 * th));
+        const px = r * Math.cos(th);
+        const py = r * Math.sin(th);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       }
-      ctx.stroke();
+      ctx.closePath();
+    }
+    ctx.stroke();
 
-      // Pequeño núcleo brillante en el centro
-      ctx.beginPath();
-      ctx.arc(0, 0, Math.max(4, eyeRadius * 0.28), 0, 2 * Math.PI);
-      ctx.stroke();
+    // Núcleo brillante central
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(4, eyeRadius * 0.28), 0, 2 * Math.PI);
+    ctx.stroke();
 
-      // C) Crestas de agua radiales (aristas de los pétalos para pasos 4 a 10)
-      if (step >= 4 && m > 0) {
-        const nSpokes = (step >= 7) ? (2 * m) : m;
-        ctx.lineWidth = Math.max(1.0, state.strokeWidth * 0.65);
-        ctx.globalAlpha = 0.70;
+    // C) Crestas de agua radiales con relieve
+    if (step >= 4 && primM2 > 0) {
+      const nSpokes = (step >= 7) ? (2 * primM2) : primM2;
+      for (let s = 0; s < nSpokes; s++) {
+        const ang = (s * 2 * Math.PI / nSpokes);
+        const midR = maxR * 0.55;
+        const endR = maxR * 0.95;
+        const waveOffset = (s % 2 === 0 ? 0.04 : -0.04);
+        const midX = midR * Math.cos(ang + waveOffset);
+        const midY = midR * Math.sin(ang + waveOffset);
+        const endX = endR * Math.cos(ang);
+        const endY = endR * Math.sin(ang);
 
-        for (let s = 0; s < nSpokes; s++) {
-          const ang = (s * 2 * Math.PI / nSpokes) + phaseOffset;
-          ctx.beginPath();
-          ctx.moveTo(eyeRadius * 0.8 * Math.cos(ang), eyeRadius * 0.8 * Math.sin(ang));
+        // Flanco sombra
+        ctx.lineWidth = Math.max(4, state.strokeWidth * 1.5);
+        ctx.globalAlpha = 0.40;
+        ctx.strokeStyle = (style === "cymaprussian" || isCyano) ? "rgba(10, 40, 90, 0.6)" : "rgba(0,0,0,0.3)";
+        ctx.beginPath();
+        ctx.moveTo(eyeRadius * 0.8 * Math.cos(ang), eyeRadius * 0.8 * Math.sin(ang));
+        ctx.quadraticCurveTo(midX, midY, endX, endY);
+        ctx.stroke();
 
-          // Curva ondulada hacia el borde del cuenco
-          const midR = maxR * 0.55;
-          const endR = maxR * 0.95;
-          const waveOffset = (s % 2 === 0 ? 0.04 : -0.04);
-          const midX = midR * Math.cos(ang + waveOffset);
-          const midY = midR * Math.sin(ang + waveOffset);
-          const endX = endR * Math.cos(ang);
-          const endY = endR * Math.sin(ang);
-
-          ctx.quadraticCurveTo(midX, midY, endX, endY);
-          ctx.stroke();
-        }
+        // Cresta de luz
+        ctx.lineWidth = Math.max(1.2, state.strokeWidth * 0.7);
+        ctx.globalAlpha = 0.85;
+        ctx.strokeStyle = (style === "cymaprussian" || isCyano) ? "#ffffff" : (style === "psychedelic" ? "hsl(180, 100%, 85%)" : primDef.color);
+        ctx.beginPath();
+        ctx.moveTo(eyeRadius * 0.8 * Math.cos(ang), eyeRadius * 0.8 * Math.sin(ang));
+        ctx.quadraticCurveTo(midX, midY, endX, endY);
+        ctx.stroke();
       }
+    }
 
-      ctx.globalAlpha = 1.0;
-    });
-
+    ctx.globalAlpha = 1.0;
     ctx.restore();
   }
 

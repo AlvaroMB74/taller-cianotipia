@@ -204,8 +204,10 @@ La técnica del **CymaScope** permite hacer visible el sonido imprimiendo la vib
 ##### Opciones en la aplicación:
 1. **Modo Monofónico vs. Polifónico**: Generación de notas individuales o acordes completos (*Do Mayor*, *La Menor*, *Sol 7ª*, *Fa Mayor*, *Quinta Justa*, etc.) donde las ondas de cada nota interfieren armónicamente en el mismo cuenco de agua.
 2. **Notación Musical Española**: Denominación tradicional estricta (*Do, Do#, Re, Re#, Mi, Fa, Fa#, Sol, Sol#, La, La#, Si*) acorde al currículo escolar de música.
-3. **Sinestesia Musical (Color por Nota)**: Modo visual donde cada nota posee su propio color espectral asociado (Do: Carmín, Re: Ámbar, Mi: Lima, Fa: Verde, Sol: Celeste, La: Índigo/Violeta, Si: Magenta), permitiendo apreciar visualmente cómo se funden los colores en los acordes.
-4. **Estilo CymaScope Azul de Prusia**: Reproduce la estética fotográfica original del agua iluminada, ideal para el revelado en cianotipia con crestas nodales blancas luminosas sobre fondo azul profundo.
+3. **Relieve Volumétrico y Claroscuro (Crestas y Valles)**: Separación tonal continua en tres niveles (valles en sombra profunda, flancos ascendentes saturados y crestas nodales blancas hiperluminosas) que confiere profundidad tridimensional al agua.
+4. **Psicodelia Armónica e Interferencia Cromática**: Mapeo vectorial de la interferencia armónica de acordes en un espacio de color espectral propio, donde las frecuencias consonantes originan coronas y rosetones con iridiscencias dinámicas.
+5. **Síntesis de Audio Web Audio API en Tiempo Real**: Al activar la animación (`▶️ Animar`), los altavoces reproducen las frecuencias senoidales puras de la nota o acorde acompañadas de sobretonos cálidos, sosteniendo la vibración sonora al terminar el Paso 10 y realizando un suave desvanecimiento (*fade out*).
+6. **Estilo CymaScope Azul de Prusia**: Reproduce la estética fotográfica original del agua iluminada, ideal para el revelado en cianotipia con crestas nodales blancas luminosas sobre fondo azul profundo.
 
 #### **Patrones Complementarios de la Categoría 6:**
 * **Placa de Chladni (Ondas Estacionarias 2D)**: Figuras acústicas descubiertas por Ernst Chladni (1787). Al frotar una placa metálica con un arco de violín, las partículas de arena son expulsadas de los antinodos y se concentran en las líneas nodales inmóviles. Incluye simulación estocástica de hasta 105.000 granos de arena, líneas vectoriales por Marching Squares y presets clásicos (*Violín*, *Cruz Armónica*, *Rombo*, *Encaje*, *Rosetón* y *Campana*).

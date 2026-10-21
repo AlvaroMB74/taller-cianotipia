@@ -934,8 +934,12 @@ Al probar la preparación de negativos sobre acetato transparente para la insola
 - **Características Educativas y Artísticas**:
   1. **Notación Musical Tradicional Española**: Estricto uso de *Do, Do#, Re, Re#, Mi, Fa, Fa#, Sol, Sol#, La, La#, Si*.
   2. **Monofonía y Acordes Polifónicos**: Posibilidad de conmutar dinámicamente entre notas individuales y acordes mayores, menores o de séptima (*Do Mayor*, *La Menor*, *Sol 7ª*, *Fa Mayor*, *Quinta Justa*, etc.), calculando la interferencia constructiva de sus ondas componentes en el cuenco.
-  3. **Sinestesia Cromática (Color por Nota)**: Asignación de una longitud de onda cromática a cada nota musical, permitiendo apreciar visualmente la superposición armónica de colores.
-  4. **Modo CymaScope Azul de Prusia**: Simulación del agua fotográfica original con cáusticas luminosas blancas sobre fondo azul, óptimo para la exposición en cianotipia.
+  3. **Relieve Volumétrico y Claroscuro (Crestas y Valles)**: Gradación tonal física en 3 niveles que reproduce fielmente el agua iluminada: valles en sombra profunda (depresión acústica), flancos ascendentes saturados y crestas nodales en destello cáustico blanco de alta reflectividad.
+  4. **Psicodelia Armónica en Acordes (Espacio Vectorial Cromático Propio)**: Mapeo de la interferencia constructiva/destructiva en un espacio de color vectorial polar:
+     $$\vec{V}_{\text{acorde}}(\theta) = \sum_{k} w_k(\theta) \cdot e^{i H_k}$$
+     donde la superposición de armónicos engendra coronas iridiscentes y rosetones psicodélicos donde los colores de las notas puras se funden dinámicamente según la fase acústica.
+  5. **Síntesis Acústica Web Audio API en Tiempo Real**: Reproducción sonora simultánea de las frecuencias fundamentales puras (afinación temperada en Hertz) y sobretonos cálidos mientras el alumnado observa la génesis de las ondas con el botón `▶️ Animar`. Al alcanzar el Paso 10, el acorde se sostiene 2 segundos y se desvanece suavemente mediante una rampa exponencial de atenuación (*fade out*).
+  6. **Modo CymaScope Azul de Prusia**: Simulación del agua fotográfica original con cáusticas luminosas blancas sobre fondo azul, óptimo para la exposición en cianotipia.
 
 ---
 
