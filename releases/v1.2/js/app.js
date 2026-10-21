@@ -1013,10 +1013,80 @@
     cymatics: {
       name: "Cimática y Música (Patrones del Sonido)",
       patterns: {
+        cymatic_notes: {
+          id: "cymatic_notes",
+          name: "Notas Musicales y Acordes (CymaScope en Agua)",
+          isBase: true,
+          description: "Representación visual de las notas musicales y acordes mediante cimática de agua en un CymaScope. Al vibrar una fina película de agua a la frecuencia exacta de cada nota del piano, surgen ondas estacionarias de Faraday y cáusticas circulares con simetrías matemáticas únicas (bilateral en La, hexagonal en Mi/Fa/Si, octogonal en Do/Re, decagonal en Sol y concéntrica en Re#).",
+          formula: "r(\\theta) = R_0 \\cdot \\left[ 1 + A \\cdot \\text{sgn}(\\cos(m\\theta)) |\\cos(m\\theta)|^p \\right], \\quad m \\in \\{0, 2, 6, 8, 10, 12\\}",
+          minStep: 0,
+          defaultStep: 0,
+          maxSteps: 10,
+          controls: [
+            {
+              id: "noteMode",
+              type: "select",
+              label: "Modo de afinación:",
+              options: [
+                { value: "single", label: "Nota individual (Monofónica)" },
+                { value: "chord", label: "Acorde armónico (Polifónico)" }
+              ],
+              default: "single"
+            },
+            {
+              id: "noteSelect",
+              type: "select",
+              label: "Nota musical (Español):",
+              options: [
+                { value: "do", label: "Do (8 pétalos con pupila central)" },
+                { value: "do_s", label: "Do# (Rosetón octogonal denso)" },
+                { value: "re", label: "Re (Estrella de 8 puntas radiante)" },
+                { value: "re_s", label: "Re# (Anillos concéntricos puros)" },
+                { value: "mi", label: "Mi (Estrella cristalina de 6 vértices)" },
+                { value: "fa", label: "Fa (Hexágono con tríadas de agua)" },
+                { value: "fa_s", label: "Fa# (Corona de 12 pétalos finos)" },
+                { value: "sol", label: "Sol (Rosetón denso de 10 lóbulos)" },
+                { value: "sol_s", label: "Sol# (Margarita sónica de 10 pétalos)" },
+                { value: "la", label: "La (Simetría bilateral - 2 lóbulos)" },
+                { value: "la_s", label: "La# (Corona radiante de 10 aspas)" },
+                { value: "si", label: "Si (Flor hexagonal de 6 pétalos)" }
+              ],
+              default: "do"
+            },
+            {
+              id: "chordSelect",
+              type: "select",
+              label: "Acorde polifónico:",
+              options: [
+                { value: "do_mayor", label: "Do Mayor (Do - Mi - Sol)" },
+                { value: "la_menor", label: "La Menor (La - Do - Mi)" },
+                { value: "sol_septima", label: "Sol 7ª (Sol - Si - Re - Fa)" },
+                { value: "fa_mayor", label: "Fa Mayor (Fa - La - Do)" },
+                { value: "quinta_do_sol", label: "Quinta Justa (Do - Sol)" },
+                { value: "octava_do", label: "Octava Completa (Do - Do)" }
+              ],
+              default: "do_mayor"
+            },
+            { id: "cymaticOctave", type: "range", label: "Octava acústica:", min: 1, max: 4, step: 1, default: 2, unit: "ª" },
+            { id: "cymaticDetail", type: "range", label: "Densidad de crestas capilares:", min: 5, max: 25, step: 1, default: 12, unit: " crestas" },
+            {
+              id: "cymaticStyle",
+              type: "select",
+              label: "Estilo visual:",
+              options: [
+                { value: "cymaprussian", label: "CymaScope Azul de Prusia (Agua real)" },
+                { value: "colors", label: "Sinestesia musical (1 color por nota)" },
+                { value: "vector", label: "Líneas de contorno limpias" },
+                { value: "caustics", label: "Cáusticas luminosas de difracción" }
+              ],
+              default: "cymaprussian"
+            }
+          ]
+        },
         chladni: {
           id: "chladni",
           name: "Placa de Chladni (Ondas Estacionarias 2D)",
-          isBase: true,
+          isBase: false,
           description: "Figuras acústicas descubiertas por Ernst Chladni (1787). Al frotar una placa con un arco de violín, las ondas mecánicas interfieren formando nodos inmóviles donde se acumula la arena, dibujando complejas geometrías simétricas según los armónicos n y m.",
           formula: "w(x, y) = a \\cos\\left(\\frac{n \\pi x}{L}\\right) \\cos\\left(\\frac{m \\pi y}{L}\\right) - b \\cos\\left(\\frac{m \\pi x}{L}\\right) \\cos\\left(\\frac{n \\pi y}{L}\\right) = 0",
           minStep: 0,
@@ -1440,6 +1510,7 @@
 
       const item = document.createElement("div");
       item.className = "control-item";
+      item.id = "controlItem_" + ctrl.id;
 
       if (ctrl.type === "range") {
         item.innerHTML = `
@@ -1518,6 +1589,13 @@
               if (inpR) { inpR.value = p.rim; const v = inpR.parentElement.querySelector(".val-tag"); if (v) v.textContent = p.rim + " %"; }
             }
           }
+          if (ctrl.id === "noteMode") {
+            const isChord = (e.target.value === "chord");
+            const itemNote = dom.dynamicControls.querySelector("#controlItem_noteSelect");
+            const itemChord = dom.dynamicControls.querySelector("#controlItem_chordSelect");
+            if (itemNote) itemNote.style.display = isChord ? "none" : "flex";
+            if (itemChord) itemChord.style.display = isChord ? "flex" : "none";
+          }
           if (ctrl.id.endsWith("Style") || ctrl.id.endsWith("Fill")) {
             const paletteItems = dom.dynamicControls.querySelectorAll("[id^='controlItem_'][id$='Palette']");
             paletteItems.forEach(pItem => {
@@ -1593,6 +1671,14 @@
 
       dom.dynamicControls.appendChild(item);
     });
+
+    if (pattern.id === "cymatic_notes") {
+      const isChord = (state.patternParams.noteMode === "chord");
+      const itemNote = dom.dynamicControls.querySelector("#controlItem_noteSelect");
+      const itemChord = dom.dynamicControls.querySelector("#controlItem_chordSelect");
+      if (itemNote) itemNote.style.display = isChord ? "none" : "flex";
+      if (itemChord) itemChord.style.display = isChord ? "flex" : "none";
+    }
   }
 
   function setupEventListeners() {
@@ -2400,6 +2486,14 @@
       } else {
         dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + rows[idx] + " generaciones)";
       }
+    } else if (pattern.id === "cymatic_notes") {
+      if (state.currentStep === 1) {
+        dom.stepCounter.textContent = "Paso 1: Núcleo y pupila de la nota fundamental";
+      } else if (state.currentStep <= 4) {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (" + state.currentStep + " anillos nodales de resonancia)";
+      } else {
+        dom.stepCounter.textContent = "Paso " + state.currentStep + " (Filigrana de agua CymaScope nivel " + (state.currentStep - 4) + ")";
+      }
     } else if (pattern.id === "chladni") {
       if (state.currentStep === 1) {
         dom.stepCounter.textContent = "Paso 1: Tono fundamental (Primer modo acústico)";
@@ -2572,6 +2666,9 @@
         case "penrose_p2":
           drawPenroseP2Tessellation(targetCtx, state.currentStep, state.patternParams.p2Style, inkColor, bgColor);
           break;
+        case "cymatic_notes":
+          drawCymaticNotes(targetCtx, state.currentStep, state.patternParams.noteMode, state.patternParams.noteSelect, state.patternParams.chordSelect, state.patternParams.cymaticOctave, state.patternParams.cymaticDetail, state.patternParams.cymaticStyle, inkColor, bgColor);
+          break;
         case "chladni":
           drawChladniPlate(targetCtx, state.currentStep, state.patternParams.chladniN, state.patternParams.chladniM, state.patternParams.chladniCoupling, state.patternParams.chladniStyle, inkColor, bgColor);
           break;
@@ -2604,6 +2701,7 @@
         case "semiregular": return { w: 1800, h: 1800 };
         case "penrose": return { w: 1800, h: 1800 };
         case "penrose_p2": return { w: 1800, h: 1800 };
+        case "cymatic_notes": return { w: 1750, h: 1750 };
         case "chladni": return { w: 1750, h: 1750 };
         case "bessel": return { w: 1750, h: 1750 };
         case "harmonograph": return { w: 1750, h: 1750 };
@@ -7269,6 +7367,211 @@
         ctx.stroke();
       }
     }
+
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // CIMÁTICA Y MÚSICA: NOTAS MUSICALES Y ACORDES (CYMASCOPE EN AGUA)
+  // =========================================================================
+
+  const NOTE_DEFS = {
+    "do":    { name: "Do",   m: 8,  k1: 3.2, k2: 7.2,  eyeR: 0.24, sharp: 2.2, color: "#e11d48", desc: "8 pétalos con pupila central" },
+    "do_s":  { name: "Do#",  m: 8,  k1: 4.2, k2: 8.4,  eyeR: 0.16, sharp: 1.6, color: "#ea580c", desc: "Rosetón octogonal de 8 lóbulos" },
+    "re":    { name: "Re",   m: 8,  k1: 3.0, k2: 6.4,  eyeR: 0.18, sharp: 2.6, color: "#d97706", desc: "Estrella de 8 puntas con núcleo radiante" },
+    "re_s":  { name: "Re#",  m: 0,  k1: 5.5, k2: 11.0, eyeR: 0.08, sharp: 1.0, color: "#ca8a04", desc: "Anillos concéntricos puros de Faraday" },
+    "mi":    { name: "Mi",   m: 6,  k1: 3.2, k2: 6.8,  eyeR: 0.12, sharp: 3.0, color: "#65a30d", desc: "Estrella cristalina de 6 vértices" },
+    "fa":    { name: "Fa",   m: 6,  k1: 2.8, k2: 6.0,  eyeR: 0.22, sharp: 2.4, color: "#16a34a", desc: "Tríada y hexágono de espinas de agua" },
+    "fa_s":  { name: "Fa#",  m: 12, k1: 4.2, k2: 9.0,  eyeR: 0.28, sharp: 1.8, color: "#0d9488", desc: "Corona de 12 pétalos finos" },
+    "sol":   { name: "Sol",  m: 10, k1: 4.0, k2: 8.0,  eyeR: 0.16, sharp: 2.0, color: "#0284c7", desc: "Rosetón denso de 10 lóbulos" },
+    "sol_s": { name: "Sol#", m: 10, k1: 4.5, k2: 9.5,  eyeR: 0.14, sharp: 2.4, color: "#1d4ed8", desc: "Margarita sónica de 10 pétalos" },
+    "la":    { name: "La",   m: 2,  k1: 2.5, k2: 5.0,  eyeR: 0.26, sharp: 1.6, color: "#4f46e5", desc: "Simetría bilateral de 2 lóbulos (La 440 Hz)" },
+    "la_s":  { name: "La#",  m: 10, k1: 3.8, k2: 7.5,  eyeR: 0.32, sharp: 1.8, color: "#7c3aed", desc: "Corona radiante de 10 aspas" },
+    "si":    { name: "Si",   m: 6,  k1: 3.5, k2: 7.5,  eyeR: 0.18, sharp: 2.0, color: "#c026d3", desc: "Flor hexagonal de 6 pétalos de agua" }
+  };
+
+  const CHORD_DEFS = {
+    "do_mayor":     { name: "Do Mayor", notes: ["do", "mi", "sol"] },
+    "la_menor":     { name: "La Menor", notes: ["la", "do", "mi"] },
+    "sol_septima":  { name: "Sol 7ª",   notes: ["sol", "si", "re", "fa"] },
+    "fa_mayor":     { name: "Fa Mayor", notes: ["fa", "la", "do"] },
+    "quinta_do_sol":{ name: "Quinta Justa", notes: ["do", "sol"] },
+    "octava_do":    { name: "Octava Do",    notes: ["do", "do"] }
+  };
+
+  function drawCymaticNotes(ctx, step, noteMode_param, noteSelect_param, chordSelect_param, octave_param, detail_param, style_param, inkColor, bgColor) {
+    if (step === 0) return;
+
+    const mode = noteMode_param || "single";
+    const noteKey = noteSelect_param || "do";
+    const chordKey = chordSelect_param || "do_mayor";
+    const octave = Math.max(1, Math.min(4, parseInt(octave_param || "2", 10)));
+    const detail = Math.max(5, Math.min(25, parseInt(detail_param || "12", 10)));
+    const style = style_param || "cymaprussian";
+
+    const isNegative = (state.viewMode === "negative");
+    const isCyano = (state.viewMode === "cyanotype");
+    const isInv = state.invert;
+
+    const activeNotes = (mode === "chord")
+      ? (CHORD_DEFS[chordKey] ? CHORD_DEFS[chordKey].notes : ["do", "mi", "sol"])
+      : [noteKey];
+
+    ctx.save();
+
+    const maxR = 800;
+
+    // 1. Plato circular del cimascopio (recipiente de agua)
+    ctx.lineWidth = Math.max(2.2, state.strokeWidth * 1.5);
+    ctx.strokeStyle = (style === "colors")
+      ? NOTE_DEFS[activeNotes[0]].color
+      : (isNegative ? (isInv ? "#ffffff" : "#000000") : (isCyano ? "#dcf4ff" : inkColor));
+
+    // Aro exterior del cuenco con dientes capilares de Faraday
+    ctx.beginPath();
+    const rimSteps = 360;
+    const primM = NOTE_DEFS[activeNotes[0]].m || 8;
+    for (let i = 0; i <= rimSteps; i++) {
+      const th = (i / rimSteps) * 2 * Math.PI;
+      const rimWave = 0.025 * Math.cos(primM * th) + 0.012 * Math.cos(primM * 3 * th);
+      const r = maxR * (1 + rimWave);
+      const px = r * Math.cos(th);
+      const py = r * Math.sin(th);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+
+    // Borde externo concéntrico del cimascopio
+    ctx.lineWidth = Math.max(0.8, state.strokeWidth * 0.4);
+    ctx.globalAlpha = 0.40;
+    ctx.beginPath();
+    ctx.arc(0, 0, maxR + 16, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.globalAlpha = 1.0;
+
+    // Progresión de pasos (1 a 10):
+    // Paso 1: Núcleo y pupila de la nota fundamental
+    // Pasos 2 a 4: Despliegue de los pétalos nodales principales de cada nota
+    // Pasos 5 a 10: Ondulaciones de interferencia de Faraday y armónicos concéntricos
+    const ringsCount = Math.min(detail, Math.max(2, Math.round(detail * (step / 10))));
+    const angularResolution = 240;
+
+    activeNotes.forEach((nKey, nIdx) => {
+      const nDef = NOTE_DEFS[nKey] || NOTE_DEFS["do"];
+      const m = nDef.m;
+      const noteColor = (style === "colors")
+        ? nDef.color
+        : (isNegative ? (isInv ? "#ffffff" : "#000000") : (isCyano ? "#dcf4ff" : inkColor));
+
+      const phaseOffset = (nIdx * Math.PI) / (activeNotes.length * (m || 2));
+
+      ctx.strokeStyle = noteColor;
+      ctx.fillStyle = noteColor;
+
+      // A) Anillos y pétalos de cresta de onda (Lóbulos característicos de la nota)
+      for (let rIdx = 1; rIdx <= ringsCount; rIdx++) {
+        const fracR = rIdx / ringsCount;
+        const baseR = maxR * (0.10 + 0.86 * fracR);
+
+        ctx.beginPath();
+        ctx.lineWidth = (rIdx % 2 === 0)
+          ? Math.max(1.6, state.strokeWidth * (1.2 - fracR * 0.4))
+          : Math.max(0.9, state.strokeWidth * 0.6);
+
+        if (style === "cymaprussian" || style === "caustics") {
+          ctx.globalAlpha = 0.55 + 0.45 * Math.sin(fracR * Math.PI);
+        }
+
+        for (let a = 0; a <= angularResolution; a++) {
+          const th = (a / angularResolution) * 2 * Math.PI;
+          const thMod = th + phaseOffset;
+
+          // Modulación polar característica de la nota
+          let waveH;
+          if (m === 0) {
+            // Re# (concentric)
+            waveH = 0.045 * Math.cos(24 * thMod) + 0.02 * Math.cos(48 * thMod);
+          } else if (m === 2) {
+            // La (bilateral - 2 lóbulos elípticos alargados)
+            const cos2 = Math.cos(2 * thMod);
+            waveH = 0.18 * Math.pow(Math.abs(cos2), nDef.sharp) * Math.sign(cos2)
+                  + 0.05 * Math.cos(6 * thMod);
+          } else {
+            // Do, Re, Mi, Fa, Sol, Si, etc.
+            const cosM = Math.cos(m * thMod);
+            const petalEnv = Math.pow(Math.abs(cosM), nDef.sharp) * Math.sign(cosM);
+            const subFreq = Math.cos(m * 2 * thMod) * 0.04;
+            waveH = 0.14 * petalEnv + subFreq;
+          }
+
+          // Torsión y sobretonos según la octava
+          const octMod = (octave > 2) ? 0.03 * Math.cos(m * octave * thMod) : 0;
+          const totalR = baseR * (1 + (waveH + octMod) * Math.sin(fracR * Math.PI));
+
+          const px = totalR * Math.cos(th);
+          const py = totalR * Math.sin(th);
+
+          if (a === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      // B) Pupila / Rosetón central de la nota (el "ojo" del cimascopio)
+      const eyeRadius = maxR * nDef.eyeR;
+      ctx.lineWidth = Math.max(1.8, state.strokeWidth * 1.3);
+      ctx.beginPath();
+      if (m === 0) {
+        ctx.arc(0, 0, eyeRadius, 0, 2 * Math.PI);
+      } else {
+        const eyePts = 120;
+        for (let i = 0; i <= eyePts; i++) {
+          const th = (i / eyePts) * 2 * Math.PI + phaseOffset;
+          const r = eyeRadius * (1 + 0.18 * Math.cos(m * th));
+          const px = r * Math.cos(th);
+          const py = r * Math.sin(th);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+      }
+      ctx.stroke();
+
+      // Pequeño núcleo brillante en el centro
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(4, eyeRadius * 0.28), 0, 2 * Math.PI);
+      ctx.stroke();
+
+      // C) Crestas de agua radiales (aristas de los pétalos para pasos 4 a 10)
+      if (step >= 4 && m > 0) {
+        const nSpokes = (step >= 7) ? (2 * m) : m;
+        ctx.lineWidth = Math.max(1.0, state.strokeWidth * 0.65);
+        ctx.globalAlpha = 0.70;
+
+        for (let s = 0; s < nSpokes; s++) {
+          const ang = (s * 2 * Math.PI / nSpokes) + phaseOffset;
+          ctx.beginPath();
+          ctx.moveTo(eyeRadius * 0.8 * Math.cos(ang), eyeRadius * 0.8 * Math.sin(ang));
+
+          // Curva ondulada hacia el borde del cuenco
+          const midR = maxR * 0.55;
+          const endR = maxR * 0.95;
+          const waveOffset = (s % 2 === 0 ? 0.04 : -0.04);
+          const midX = midR * Math.cos(ang + waveOffset);
+          const midY = midR * Math.sin(ang + waveOffset);
+          const endX = endR * Math.cos(ang);
+          const endY = endR * Math.sin(ang);
+
+          ctx.quadraticCurveTo(midX, midY, endX, endY);
+          ctx.stroke();
+        }
+      }
+
+      ctx.globalAlpha = 1.0;
+    });
 
     ctx.restore();
   }

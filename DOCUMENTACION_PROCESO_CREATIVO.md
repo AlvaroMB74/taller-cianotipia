@@ -900,7 +900,7 @@ Al probar la preparación de negativos sobre acetato transparente para la insola
 - **Fundamentación Científico-Artística**:
   - La **cimática** (*cymatics*, Hans Jenny, 1967; Ernst Chladni, 1787) estudia la visualización del sonido mediante ondas estacionarias en placas metálicas y membranas elásticas.
   - **La analogía fotoquímica perfecta**: En los experimentos con arena sobre placas en vibración, las zonas inmóviles (**líneas nodales**) acumulan el grano, mientras que los antinodos expulsan la materia. En el negativo de cianotipia, esto se traduce de forma natural en zonas transparentes (que darán Azul de Prusia intenso) y líneas de arena blanca donde se preserva el papel virgen.
-- **Los 3 Patrones Implementados (Total de 18 algoritmos en la aplicación)**:
+- **Patrones Implementados**:
   1. **Placa de Chladni (Ondas Estacionarias 2D)**:
      - Ecuación de Chladni bidimensional en placa cuadrada con marco metálico, remaches y transductor central:
        $$w(x, y) = a \cos\left(\frac{n\pi x}{L}\right) \cos\left(\frac{m\pi y}{L}\right) - b \cos\left(\frac{m\pi x}{L}\right) \cos\left(\frac{n\pi x}{L}\right) = 0$$
@@ -910,11 +910,32 @@ Al probar la preparación de negativos sobre acetato transparente para la insola
      - Ondas acústicas polares gobernadas por la ecuación de Helmholtz y **funciones de Bessel de primer orden $J_m$**:
        $$w(r, \theta) = J_m\left(k_{m,n} \frac{r}{R}\right) \cos(m\theta + \phi) = 0$$
      - Cálculo exacto de raíces de Bessel para generar anillos concéntricos nodales y radios diametrales, complementados con modulación perimetral de ondas de Faraday en gotas de agua.
+     - Progresión paso a paso visible: desde el tono fundamental (1 anillo central) en Paso 1, hasta mandalas de sobretonos complejos en Paso 10.
      - Presets: *Cuenco Tibetano Meditativo*, *Timbal de Orquesta*, *Gota de Faraday*, *Mandala Sónico Solar* y *Copa de Cristal*.
   3. **Armonógrafo Musical (Intervalos de Pitágoras)**:
      - Osciladores armónicos acoplados con amortiguamiento exponencial que recrean el aparato de péndulos del siglo XIX:
        $$x(t) = A_1 \sin(2\pi f_x t + p_1) e^{-d t}, \quad y(t) = A_3 \sin(2\pi f_y t + p_2) e^{-d t}$$
      - Afinaciones pitagóricas directas: *Quinta Justa (3:2)*, *Octava (2:1)*, *Cuarta Justa (4:3)*, *Tercera Mayor (5:4)*, *Acorde Mayor Tríada Do-Mi-Sol (4:5:6)*, *Unísono (1:1)* y *Segunda Mayor (9:8)*, con trazo caligráfico de cinta y suavizado continuo Bézier.
+
+### 🔹 Hito 38: Cimática de Agua: Notas Musicales en Español, Acordes Polifónicos y Sinestesia Cromática (CymaScope)
+- **Fundamentación Científico-Artística**:
+  - A partir de registros fotográficos reales de **CymaScope** de las 12 notas del piano sobre agua, se modelan las ondas estacionarias capilares de Faraday y cáusticas circulares.
+  - El patrón se sitúa como **Patrón Base (`isBase: true`)** de la Categoría 6, sirviendo de puerta de entrada intuitiva y fascinante para el alumnado.
+- **Modelado Matemático de las Simetrías Modales del Piano**:
+  - Se implementa la ecuación polar de cresta de onda con agudeza no-lineal y acoplamiento radial:
+    $$r(\theta) = R_0 \cdot \left[ 1 + A \cdot \text{sgn}(\cos(m\theta)) |\cos(m\theta)|^p \right]$$
+  - Simetrías modales identificadas en el piano:
+    * **La ($m=2$)**: Simetría bilateral alargada (2 lóbulos principales).
+    * **Mi, Fa, Si ($m=6$)**: Simetría hexagonal de 6 pétalos de agua y estrellas cristalinas.
+    * **Do, Do#, Re ($m=8$)**: Simetría octogonal con rosetón gótico y estrellas de 8 puntas.
+    * **Re# ($m=0$)**: Ondas de Faraday concéntricas circulares puras.
+    * **Sol, Sol#, La# ($m=10$)**: Margaritas sónicas y coronas radiantes de 10 lóbulos.
+    * **Fa# ($m=12$)**: Corona armónica fina de 12 pétalos.
+- **Características Educativas y Artísticas**:
+  1. **Notación Musical Tradicional Española**: Estricto uso de *Do, Do#, Re, Re#, Mi, Fa, Fa#, Sol, Sol#, La, La#, Si*.
+  2. **Monofonía y Acordes Polifónicos**: Posibilidad de conmutar dinámicamente entre notas individuales y acordes mayores, menores o de séptima (*Do Mayor*, *La Menor*, *Sol 7ª*, *Fa Mayor*, *Quinta Justa*, etc.), calculando la interferencia constructiva de sus ondas componentes en el cuenco.
+  3. **Sinestesia Cromática (Color por Nota)**: Asignación de una longitud de onda cromática a cada nota musical, permitiendo apreciar visualmente la superposición armónica de colores.
+  4. **Modo CymaScope Azul de Prusia**: Simulación del agua fotográfica original con cáusticas luminosas blancas sobre fondo azul, óptimo para la exposición en cianotipia.
 
 ---
 
@@ -975,6 +996,7 @@ El valor de esta experiencia va mucho más allá del código informático. Demue
   5. 👾 **5. Autómatas Celulares**:
      - Autómata 1D de Stephen Wolfram (Reglas 30 de caracoles marinos, 90 de Sierpinski, 110 Turing-completa, 182, 150; mallas de nácar de *Conus textile* y celosía hexagonal).
   6. 🎵 **6. Cimática y Música (Patrones del Sonido)**:
+     - Notas Musicales y Acordes en Agua (CymaScope: 12 notas de piano en notación española, acordes polifónicos, ondas de Faraday y sinestesia de color).
      - Placa de Chladni (ondas 2D con simulación de arena estocástica de 105k partículas y líneas nodales por Marching Squares).
      - Resonancia Circular & Cuenco Tibetano (mandalas acústicos basados en raíces de Bessel $J_m$ y modulación perimetral de Faraday).
      - Armonógrafo Musical (osciladores armónicos acoplados afinados en intervalos pitagóricos y acordes tríada mayores).

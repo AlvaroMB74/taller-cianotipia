@@ -190,22 +190,25 @@ Popularizado por Stephen Wolfram en los años 80, demuestra que reglas locales e
 ---
 
 ### Categoría 6: Cimática y Música (Patrones del Sonido)
-*Conceptos clave de ESO: Ondas mecánicas y acústicas, interferencia constructiva y destructiva, nodos y antinodos, funciones armónicas, funciones de Bessel en coordenadas polares, intervalos de consonancia pitagórica y amortiguamiento por fricción.*
+*Conceptos clave de ESO: Ondas mecánicas y acústicas, interferencia constructiva y destructiva, nodos y antinodos, funciones armónicas, funciones de Bessel en coordenadas polares, ondas de Faraday en fluidos, intervalos de consonancia pitagórica y sinestesia color-sonido.*
 
-#### **Patrón Base: Placa de Chladni (Ondas Estacionarias 2D)**
-Ernst Chladni (1787), padre de la acústica moderna, demostró que el sonido tiene forma física. Al frotar con un arco de violín una placa metálica espolvoreada con arena fina, las partículas saltan de las zonas en vibración (antinodos) y se depositan pacíficamente en las líneas que permanecen inmóviles (**líneas nodales**).
-
-##### La analogía perfecta con la cianotipia:
-* **Líneas nodales de arena**: Bloquean la luz solar UV en el acetato fotográfico $\rightarrow$ Dejan líneas blancas puras en el papel de acuarela.
-* **Antinodos en vibración libre**: La arena sale despedida, dejando la superficie transparente $\rightarrow$ La luz solar pasa libremente, generando el característico **Azul de Prusia profundo**.
+#### **Patrón Base: Notas Musicales y Acordes (CymaScope en Agua)**
+La técnica del **CymaScope** permite hacer visible el sonido imprimiendo la vibración acústica exacta de cada nota musical sobre una fina película circular de agua. La tensión superficial del agua y la aceleración vertical inducen ondas estacionarias capilares de Faraday y patrones cáusticos de luz con simetrías matemáticas únicas según la frecuencia fundamental y la envolvente armónica de cada nota:
+* **Simetría Bilateral ($m=2$)**: Nota **La** (nota de referencia internacional, 440 Hz), manifestando 2 lóbulos principales elípticos.
+* **Simetría Hexagonal ($m=6$)**: Notas **Mi**, **Fa** y **Si**, con geometrías cristalinas y flores de agua de 6 pétalos.
+* **Simetría Octogonal ($m=8$)**: Notas **Do**, **Do#** y **Re**, desplegando rosetones góticos y estrellas radiantes de 8 puntas.
+* **Simetría Concéntrica Pura ($m=0$)**: Nota **Re#**, caracterizada por anillos nodales esféricos de Faraday sin partición angular.
+* **Simetría Decagonal ($m=10$)**: Notas **Sol**, **Sol#** y **La#**, con margaritas y coronas sónicas de 10 lóbulos entrelazados.
+* **Simetría Dodecagonal ($m=12$)**: Nota **Fa#**, corona de alta vibración armónica con 12 pétalos finos.
 
 ##### Opciones en la aplicación:
-1. **Arena Chladni (Partículas estocásticas)**: Simulación de hasta 105.000 granos que convergen a las líneas nodales mediante optimización de gradiente, produciendo una textura orgánica de grano fotográfico.
-2. **Líneas nodales vectoriales nítidas**: Extracción continua mediante el algoritmo de *Marching Squares* para negativos láser de altísima definición.
-3. **Campo de ondas con veladuras**: Gradaciones en escala Zinc proporcionales a la energía de vibración acústica.
-4. **Presets sonoros**: *Cuerda de Violín*, *Cruz Armónica*, *Rombo de Chladni*, *Encaje Hiperbólico*, *Rosetón Gótico* y *Campana Catedralicia*.
+1. **Modo Monofónico vs. Polifónico**: Generación de notas individuales o acordes completos (*Do Mayor*, *La Menor*, *Sol 7ª*, *Fa Mayor*, *Quinta Justa*, etc.) donde las ondas de cada nota interfieren armónicamente en el mismo cuenco de agua.
+2. **Notación Musical Española**: Denominación tradicional estricta (*Do, Do#, Re, Re#, Mi, Fa, Fa#, Sol, Sol#, La, La#, Si*) acorde al currículo escolar de música.
+3. **Sinestesia Musical (Color por Nota)**: Modo visual donde cada nota posee su propio color espectral asociado (Do: Carmín, Re: Ámbar, Mi: Lima, Fa: Verde, Sol: Celeste, La: Índigo/Violeta, Si: Magenta), permitiendo apreciar visualmente cómo se funden los colores en los acordes.
+4. **Estilo CymaScope Azul de Prusia**: Reproduce la estética fotográfica original del agua iluminada, ideal para el revelado en cianotipia con crestas nodales blancas luminosas sobre fondo azul profundo.
 
 #### **Patrones Complementarios de la Categoría 6:**
+* **Placa de Chladni (Ondas Estacionarias 2D)**: Figuras acústicas descubiertas por Ernst Chladni (1787). Al frotar una placa metálica con un arco de violín, las partículas de arena son expulsadas de los antinodos y se concentran en las líneas nodales inmóviles. Incluye simulación estocástica de hasta 105.000 granos de arena, líneas vectoriales por Marching Squares y presets clásicos (*Violín*, *Cruz Armónica*, *Rombo*, *Encaje*, *Rosetón* y *Campana*).
 * **Resonancia Circular & Cuenco Tibetano**: Ondas estacionarias en membranas circulares y cuencos tibetanos regidas por **funciones de Bessel de primer orden $J_m$**. Genera mandalas acústicos con anillos concéntricos y radios diametrales, complementados con rizos perimetrales de ondas de Faraday en gotas de agua.
 * **Armonógrafo Musical (Intervalos de Pitágoras)**: Aparato del siglo XIX que traduce los intervalos musicales puros (Quinta justa 3:2, Octava 2:1, Cuarta justa 4:3, Tercera mayor 5:4 y Tríadas de acordes mayores) en filigranas caligráficas continuas mediante péndulos acoplados con amortiguamiento exponencial.
 
@@ -247,7 +250,7 @@ Para que la experiencia en el aula sea fluida con los alumnos, la aplicación:
    - Pestaña 3: Fractales Geométricos (Copo de Koch, Sierpinski y Dragón).
    - Pestaña 4: Patrones de Ramificación (Helecho de Barnsley, Árbol y L-Systems).
    - Pestaña 5: Autómatas celulares (Stephen Wolfram, concha Conus textile).
-   - Pestaña 6: Cimática & Música (Placa de Chladni, Cuencos de Bessel y Armonógrafo).
+   - Pestaña 6: Cimática & Música (Notas Musicales y Acordes CymaScope, Placa de Chladni, Cuencos de Bessel y Armonógrafo).
 3. **Modo Didáctico de Construcción**: Un control deslizante ("Paso 1, Paso 2, Paso 3...") para ver cómo crece la figura desde el origen.
 4. **Herramientas de negativo fotográfico**:
    - Invertir colores (Negro sobre transparente / Transparente sobre fondo negro).
