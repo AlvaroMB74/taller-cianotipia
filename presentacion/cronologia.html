@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Cronología de una Co-Creación | Diálogo Docente-IA</title>
+
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Estilos personalizados (Tema Oscuro Cálido) -->
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- SLIDE 1: LA SEMILLA Y EL PACTO INICIAL -->
+            <section>
+                <span class="badge">Hito 1 • La Semilla</span>
+                <h2>1. Del Taller Analógico al Lienzo Interactivo</h2>
+                <p class="slide-subtitle">La intención didáctica define la arquitectura sin tocar una sola línea de código</p>
+
+                <div class="grid-2" style="align-items: stretch; margin-top: 1rem;">
+                    <div class="card" style="border-left: 4px solid var(--gold-bright);">
+                        <h4 style="color: #fde047;">👨‍🏫 Petición del Docente</h4>
+                        <div class="dialogue-box" style="margin-top: 0.8rem;">
+                            <div class="dialogue-prompt" style="font-size: 1rem; line-height: 1.45; color: #fef08a;">
+                                *«Vamos a realizar un taller de cianotipia con motivos matemáticos para alumnos de ESO... Creemos directamente una aplicación web interactiva que corra en el navegador de los ordenadores del aula, donde los alumnos puedan seleccionar la figura, ajustar parámetros (iteraciones, radios, grosores) y exportarla a tamaño real A4 lista para imprimir en acetato.»*
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--coral-accent);">
+                        <h4 style="color: #fdba74;">🤖 Interpretación del Agente</h4>
+                        <ul style="margin-top: 0.8rem;">
+                            <li>Descarta software privativo o instalaciones previas en los equipos del centro.</li>
+                            <li>Construye un motor en <strong>HTML5 Canvas nativo</strong> escalado a resolución de impresión 300 DPI (2480 × 3508 px).</li>
+                            <li>Estructura una navegación modular por categorías curriculares (Fractales, Polígonos, Curvas, Rosetones).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-footer-inline" style="margin-top: 2rem;">
+                    <span>Cronología 1/6 • Génesis</span>
+                    <span>Navega con [→] • Notas de orador con [S] • Pantalla completa con [F]</span>
+                </div>
+
+                <aside class="notes">
+                    <strong>Contexto para el orador:</strong><br>
+                    - El proyecto no parte de una reunión técnica ni de un pliego de condiciones de software.<br>
+                    - Nace de un problema real de aula: hacer cianotipia con alumnos de secundaria sin perder horas buscando imágenes borrosas en internet.<br>
+                    - Fijaos en la petición: describe una experiencia de usuario ("que corra en el navegador", "exportar a A4"). El agente asume el 100% de la arquitectura técnica inicial.
+                </aside>
+            </section>
+
+            <!-- SLIDE 2: RETROALIMENTACIÓN E ISOMETRÍAS -->
+            <section>
+                <span class="badge badge-orange">Hito 7 • Retroalimentación Iterativa</span>
+                <h2>2. De la Figura Aislada a las Isometrías</h2>
+                <p class="slide-subtitle">El resultado técnico de la primera versión inspira un salto curricular no previsto</p>
+
+                <div class="grid-2" style="align-items: stretch; margin-top: 1rem;">
+                    <div class="card" style="border-left: 4px solid var(--gold-bright);">
+                        <h4 style="color: #fde047;">👨‍🏫 Petición del Docente</h4>
+                        <div class="dialogue-box" style="margin-top: 0.8rem;">
+                            <div class="dialogue-prompt" style="font-size: 0.95rem; line-height: 1.45; color: #fef08a;">
+                                *«Bien, el resultado del calco es bastante bueno, pero tenemos un problema y es que las figuras se solapan. Quiero que regules la distancia entre repetición de la misma figura, tanto en horizontal como en vertical, para que no se solape... y en el caso de muchas de ellas, creo que sería estéticamente bonito que la fila superior e inferior inviertan la figura... que cuando repartes la figura en el plano, una, no se solape y dos, las filas alternas estén invertidas. A ver si puedes hacer eso.»*
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--coral-accent);">
+                        <h4 style="color: #fdba74;">🤖 Interpretación del Agente</h4>
+                        <ul style="margin-top: 0.8rem;">
+                            <li>Desarrolla el cálculo analítico de envolventes (<em>bounding boxes</em> periódicas).</li>
+                            <li>Aplica matrices de transformación afín para invertir filas impares con giro de 180º alrededor del centroide.</li>
+                            <li>Garantiza <strong>0 solapes</strong> en figuras asimétricas complejas como el triángulo de Sierpinski.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-footer-inline" style="margin-top: 2rem;">
+                    <span>Cronología 2/6 • Expansión Geométrica</span>
+                    <span>Co-creación dialéctica: el software sugiere nuevos caminos didácticos</span>
+                </div>
+
+                <aside class="notes">
+                    <strong>Contexto para el orador:</strong><br>
+                    - Aquí se rompe el mito del desarrollo lineal en cascada.<br>
+                    - El docente no había planificado cenefas con giros en el boceto de la semana anterior.<br>
+                    - Al manipular el prototipo, descubre el potencial para explicar frisos y movimientos en el plano de 2º y 3º de ESO. La respuesta técnica alimenta la creatividad pedagógica.
+                </aside>
+            </section>
+
+            <!-- SLIDE 3: EL OJO CRÍTICO HUMANO Y EL RIGOR IA -->
+            <section>
+                <span class="badge">Hitos 9, 11 y 12 • El Ojo Crítico Humano</span>
+                <h2>3. La Vanguardia Matemática y la Auditoría Ocular</h2>
+                <p class="slide-subtitle">La máquina genera el patrón; el ojo humano detecta el fallo y exige rigor</p>
+
+                <div class="grid-2" style="align-items: stretch; margin-top: 1rem;">
+                    <div class="card" style="border-left: 4px solid var(--gold-bright);">
+                        <h4 style="color: #fde047;">👨‍🏫 Petición del Docente</h4>
+                        <div class="dialogue-box" style="margin-top: 0.8rem;">
+                            <div class="dialogue-prompt" style="font-size: 0.92rem; line-height: 1.45; color: #fef08a;">
+                                *«Viendo ahora lo de las teselas, me gustaría incluir teselaciones del plano... las clásicas, y también las que resolvieron el problema de Einstein, que hace dos o tres años fueron una revolución...»*<br><br>
+                                *«...en la teselación 4 de las semiregulares, los triángulos están rotados 60º y por tanto no encajan.»*<br><br>
+                                *«...los puntos 3, 5, 7, 8 y 9 tienen problemas similares de giro de teselas. /goal: Revisa bien hasta que lo hagan.»*
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--coral-accent);">
+                        <h4 style="color: #fdba74;">🤖 Interpretación del Agente</h4>
+                        <ul style="margin-top: 0.8rem;">
+                            <li>Modela el <strong>Monotile "The Hat" (2023)</strong> y cuasicristales de Penrose P3.</li>
+                            <li>Ejecuta derivación matemática formal a partir de grupos cristalográficos ($p4g$, $p6$).</li>
+                            <li>Aplica el algoritmo <strong>DSatur (Teorema de los 4 Colores)</strong> sobre 526 teselas y programa tests automatizados en Node.js para verificar <strong>0 solapes</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-footer-inline" style="margin-top: 2rem;">
+                    <span>Cronología 3/6 • Rigor y Auditoría</span>
+                    <span>El criterio visual del docente es el filtro de calidad insustituible</span>
+                </div>
+
+                <aside class="notes">
+                    <strong>Contexto para el orador:</strong><br>
+                    - Momento cumbre de colaboración: el "Monotile aperiódico" fue noticia científica mundial en 2023.<br>
+                    - El docente se atrevió a pedirlo para sus alumnos de secundaria.<br>
+                    - La IA generó la geometría, pero el ojo crítico del profesor vio que los triángulos no encajaban. Con la directiva `/goal`, forzó al agente a programar scripts de verificación formal hasta lograr error cero.
+                </aside>
+            </section>
+
+            <!-- SLIDE 4: LENGUAJE METAFÓRICO Y BIOMATEMÁTICAS -->
+            <section>
+                <span class="badge badge-coral">Hito 28 • Expresiones Ambiguas</span>
+                <h2>4. De la Metáfora Poética a los Atractores Caóticos</h2>
+                <p class="slide-subtitle">Traducir la emoción estética e interdisciplinar en modelos algorítmicos</p>
+
+                <div class="grid-2" style="align-items: stretch; margin-top: 1rem;">
+                    <div class="card" style="border-left: 4px solid var(--gold-bright);">
+                        <h4 style="color: #fde047;">👨‍🏫 Petición del Docente</h4>
+                        <div class="dialogue-box" style="margin-top: 0.8rem;">
+                            <div class="dialogue-prompt" style="font-size: 0.94rem; line-height: 1.45; color: #fef08a;">
+                                *«...me gustaría que además de poder usarlas como solo-bordes para cianotipia, tengamos una vista en colores en lugar del relleno contrastado en B/N, prefiero colores vivos para visualizar las figuras ya que eso no lo cianotipamos...»*<br><br>
+                                *«...enriquecer la rosa polar con espíritu artístico, dinamismo visual, variedad morfológica, trazos expresivos y paletas cromáticas... homenaje botánico a Anna Atkins y texturas de la naturaleza...»*
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--coral-accent);">
+                        <h4 style="color: #fdba74;">🤖 Interpretación del Agente</h4>
+                        <ul style="margin-top: 0.8rem;">
+                            <li>Codifica el <strong>Helecho de Barnsley</strong> con 4 matrices afines reales (incluyendo la especie autóctona <em>Culcita macrocarpa</em>).</li>
+                            <li>Genera árboles fractales basados en la ley alométrica de Leonardo da Vinci ($d^2 = \sum d_i^2$).</li>
+                            <li>Incorpora autómatas celulares 1D de Wolfram modelando los patrones de la caracola <em>Conus textile</em>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-footer-inline" style="margin-top: 2rem;">
+                    <span>Cronología 4/6 • Expresividad Botánica</span>
+                    <span>El lenguaje natural permite tender puentes entre plástica, biología e informática</span>
+                </div>
+
+                <aside class="notes">
+                    <strong>Contexto para el orador:</strong><br>
+                    - Anna Atkins fue la primera persona en publicar un libro ilustrado con fotografías (cianotipias de algas y helechos en 1843).<br>
+                    - El docente quería rendirle homenaje. En lugar de una orden técnica seca, usó una evocación estética.<br>
+                    - El agente entendió el marco y conectó sistemas de funciones iteradas (IFS), teoría del caos y botánica real.
+                </aside>
+            </section>
+
+            <!-- SLIDE 5: EL GIRO PEDAGÓGICO GLOBAL -->
+            <section>
+                <span class="badge badge-orange">Hito 32 • Giro Pedagógico</span>
+                <h2>5. La Génesis desde el Vacío: El Paso 0 Universal</h2>
+                <p class="slide-subtitle">Una reflexión sobre la mente del estudiante reestructura toda la aplicación</p>
+
+                <div class="grid-2" style="align-items: stretch; margin-top: 1rem;">
+                    <div class="card" style="border-left: 4px solid var(--gold-bright);">
+                        <h4 style="color: #fde047;">👨‍🏫 Petición del Docente</h4>
+                        <div class="dialogue-box" style="margin-top: 0.8rem;">
+                            <div class="dialogue-prompt" style="font-size: 0.92rem; line-height: 1.45; color: #fef08a;">
+                                *«He mirado toda la app, y creo que por motivos pedagógicos sería importantísimo que todos los patrones comiencen con una página en blanco (Paso 0), y luego venga un paso 1 con una primera visión de los elementos (la tesela o teselas básicas, la primera curva espirográfica, el elemento repetitivo básico del fractal... etc etc).*<br><br>
+                                *Me interesa que el alumno vea siempre que partimos de cero, luego aparece una unidad básica... y luego mediante repetición aparece la complejidad y organicidad.*<br><br>
+                                *Revisa de nuevo todas las pantallas para que este paso 0 y 1 estén siempre presentes, se comience en el 0 siempre... Eso sí, en el Ein-Stein mantenemos el paso 2 con los 4 sombreros de 4 colores.»*
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--coral-accent);">
+                        <h4 style="color: #fdba74;">🤖 Interpretación del Agente</h4>
+                        <ul style="margin-top: 0.8rem;">
+                            <li>Refactoriza transversalmente los <strong>36 generadores de la app</strong>.</li>
+                            <li>Define el <em>Paso 0</em> didáctico universal (lienzo virgen para erradicar la sobrecarga cognitiva en el aula).</li>
+                            <li>Establece el <em>Paso 1</em> analítico: célula madre aislada (vértice Kepler elemental, rombo áureo de Penrose, lazo espirográfico).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-footer-inline" style="margin-top: 2rem;">
+                    <span>Cronología 5/6 • Arquitectura Cognitiva</span>
+                    <span>Reescribir 36 módulos de código con una única instrucción docente</span>
+                </div>
+
+                <aside class="notes">
+                    <strong>Contexto para el orador:</strong><br>
+                    - Este es el ejemplo definitivo de autoridad pedagógica.<br>
+                    - Muchos programas educativos muestran directamente el fractal terminado: el alumno se deslumbra pero no aprende cómo se genera.<br>
+                    - El docente obligó a "desnudar" la aplicación: primero la nada, luego una pieza, luego la repetición. El agente ejecutó el cambio masivo en cuestión de minutos.
+                </aside>
+            </section>
+
+            <!-- SLIDE 6: REFINAMIENTO FINAL Y PULIDO DE DETALLES -->
+            <section>
+                <span class="badge">Hitos 33 y 35 • Refinamiento Final</span>
+                <h2>6. El Pulido Fino: De la Pantalla al Papel Químico</h2>
+                <p class="slide-subtitle">Cuando el grueso del software está listo, la colaboración se centra en micro-detalles</p>
+
+                <div class="grid-2" style="align-items: stretch; margin-top: 1rem;">
+                    <div class="card" style="border-left: 4px solid var(--gold-bright);">
+                        <h4 style="color: #fde047;">👨‍🏫 Petición del Docente</h4>
+                        <div class="dialogue-box" style="margin-top: 0.8rem;">
+                            <div class="dialogue-prompt" style="font-size: 0.92rem; line-height: 1.45; color: #fef08a;">
+                                *«Me gustaría que el patrón se dibuje sobre la hoja en blanco, sin encabezado ni pie de página y que esto se pueda elegir a la hora de la impresión, o en su lugar se imprima/exporte solo el patrón limpio, y que esta última sea la opción por defecto.*<br><br>
+                                *Perfecto, pues ya tenemos la versión 1.1, guárdala como tal y es la que usaremos con los alumnos.»*<br><br>
+                                *«...en las rosas polares y espirógrafo, quita los segmentos poligonales rectos: que sean curvas continuas suaves Bézier y cierren con 0 px de holgura...»*
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--coral-accent);">
+                        <h4 style="color: #fdba74;">🤖 Interpretación del Agente</h4>
+                        <ul style="margin-top: 0.8rem;">
+                            <li>Introduce modal contextual de impresión y reglas CSS <code>@media print</code> para negativos fotográficos inmaculados.</li>
+                            <li>Sustituye trazados poligonales discretos por <strong>curvas cuadráticas de Bézier continuas</strong> con muestreo $\Delta\theta$ adaptativo.</li>
+                            <li>Asegura cierre analítico exacto ($0\text{ px}$ de holgura) y empaqueta la <strong>Versión 1.2 oficial</strong> instalable offline (PWA + ejecutable `.bat`).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-footer-inline" style="margin-top: 2rem;">
+                    <span>Cronología 6/6 • Refinamiento de Aula</span>
+                    <span>Del prototipo inicial al producto didáctico depurado</span>
+                </div>
+
+                <aside class="notes">
+                    <strong>Contexto para el orador y conclusión:</strong><br>
+                    - El software estaba casi terminado, pero el docente conocía la química del taller: cualquier letra impresa en el acetato se "quema" en el papel de acuarela con el sol.<br>
+                    - Y en la geometría, una línea quebrada desmerece el diseño. Exigió suavizado analítico.<br>
+                    - Mensaje de cierre para los profesores: no tengáis miedo a ser minuciosos con la IA al final del proyecto. El refinamiento de detalles es donde se consolida la calidad profesional de la herramienta.
+                </aside>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Scripts de Reveal.js y Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/highlight/highlight.min.js"></script>
+
+    <script>
+        Reveal.initialize({
+            width: 1280,
+            height: 800,
+            margin: 0.04,
+            minScale: 0.2,
+            maxScale: 2.0,
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true,
+            slideNumber: 'c/t',
+            transition: 'slide',
+            transitionSpeed: 'default',
+            plugins: [ RevealNotes, RevealHighlight ]
+        });
+    </script>
+</body>
+</html>
